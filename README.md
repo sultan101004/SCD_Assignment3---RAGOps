@@ -227,6 +227,36 @@ recall@3, recall@5, MRR, and nDCG@5 to a timestamped file:
 CHROMA_COLLECTION=rahbar-part-b-baseline python eval/retrieval_eval.py --seed 42
 ```
 
+### End-to-end evaluation
+
+`run_eval.py` sends every golden question to the running API and scores the answers. It
+needs real Ollama and Chroma behind the API; do not use the stub provider for assignment
+evidence. Set `TEMPERATURE: "0"` in the live ConfigMap and restart the api pods first, and
+flush Redis (`kubectl exec -n rahbar deploy/redis -- redis-cli FLUSHALL`) so a repeat run is
+not served from the semantic cache.
+
+```bash
+python eval/run_eval.py --api http://<ingress> --host rahbar.local   --golden eval/golden.jsonl --seed 42 --results-dir eval/results --request-timeout 300
+CHROMA_HOST=localhost CHROMA_PORT=8001 CHROMA_COLLECTION=<collection> python eval/faithfulness.py judge --run eval/results/part-b-e2e-<UTC>.json   --model llama3.2:3b --ollama-url http://localhost:11434 --floor 0.70 --seed 42
+```
+
+What is reported, besides recall, MRR and nDCG:
+
+- `citation_validity`: the citation matches a passage that was retrieved for that request.
+- `citation_page_accuracy` and `answers_with_all_citation_pages_correct`: the cited
+  (source, page) is one of the golden pages. This is a separate measure: a citation can be
+  valid and still name the wrong page.
+- `flag_and_wording_disagree`: ids where `answered_from_context` and the reply's wording
+  disagree (a canned "could not find" reply with the flag true, or a real answer with the
+  flag false). It recognises only the API's own canned wording.
+- `latency_p50_s`, `latency_p95_s`: nearest-rank percentiles; semantic-cache HITs (the
+  `X-Cache` header) are left out and counted in `cache_hits_excluded_from_latency`.
+- `expect_hit_rate` is a literal substring check, so a correct answer in other words counts
+  as a miss.
+- `--seed` shuffles the question order and is recorded; it does not seed the model.
+  `faithfulness.py` has the subcommands `judge`, `sheet` (a sample for hand labelling) and
+  `agree` (agreement and kappa against the hand labels).
+
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):
