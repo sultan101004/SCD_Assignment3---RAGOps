@@ -36,6 +36,12 @@ class FakeClient:
         self.collections[name] = FakeCollection(name, metadata)
         return self.collections[name]
 
+    def list_collections(self) -> list[str]:
+        return list(self.collections)
+
+    def get_collection(self, name: str) -> FakeCollection:
+        return self.collections[name]
+
 
 def test_dummy_index_writes_three_chunks_and_records_the_model() -> None:
     client = FakeClient()

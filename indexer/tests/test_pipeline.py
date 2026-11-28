@@ -335,7 +335,7 @@ def test_completeness_counts_pages_before_cleaning(
     ])
     monkeypatch.setattr(pipeline.extract, "extract", lambda *_: document)
 
-    accepted = verify_inputs(get_settings())
+    accepted = verify_inputs(get_settings()).documents
     assert len(accepted) == 1
     assert [page.page for page in accepted[0].pages] == [1]
 
@@ -363,7 +363,7 @@ def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
         [1.0, 0.0] if "deadline" in text else [0.0, 1.0] for text in texts
     ])
 
-    accepted = verify_inputs(get_settings())
+    accepted = verify_inputs(get_settings()).documents
     assert {doc.source for doc in accepted} == {"handbook-v2.md", "fees.md"}
     (report_path,) = (tmp_path / "_ingestion" / "verification").glob("*/report.json")
     records = {row["file"]: row for row in json.loads(report_path.read_text())["documents"]}
@@ -374,3 +374,39 @@ def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
     assert near["status"] == "quarantined" and Path(near["quarantine_path"]).is_file()
     assert near["checks"]["uniqueness"]["reason"].startswith("Near duplicate of fees.md")
     assert near["sha256"] != records["fees.md"]["sha256"]
+
+
+def test_unchanged_rerun_keeps_the_live_collection_and_calls_no_embedder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.embed
+    import pipeline.store
+
+    corpus = tmp_path / "corpus"
+    shutil.copytree(FIXTURES, corpus)
+    monkeypatch.setenv("CORPUS_DIR", str(corpus))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(corpus / "_ingestion"))
+    client = SwapClient()
+    monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
+    monkeypatch.setattr(pipeline.embed, "embed",
+                        lambda texts, settings: [fake_vector(text, dim=32) for text in texts])
+    settings = get_settings()
+    count = run_pipeline(settings)
+    original = client.get_collection(settings.collection)
+    run = original.metadata["verification_run"]
+    index_id = original.metadata["index_id"]
+
+    def unexpected_embed(*_args):
+        pytest.fail("The unchanged corpus sent text to the embedder")
+
+    monkeypatch.setattr(pipeline.embed, "embed", unexpected_embed)
+    assert run_pipeline(settings) == count
+    assert client.get_collection(settings.collection) is original
+    assert original.metadata["index_id"] == index_id
+    reports = list((corpus / "_ingestion" / "verification").glob("*/report.json"))
+    assert len(reports) == 2
+    replay = next(path for path in reports if path.parent.name != run)
+    report = json.loads(replay.read_text())
+    assert report["reused_verification_run"] == run
+    assert report["chunks_embedded"] == 0
+    assert report["chunks_reused"] == count

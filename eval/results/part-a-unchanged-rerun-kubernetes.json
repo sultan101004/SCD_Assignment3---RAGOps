@@ -1,0 +1,201 @@
+{
+  "context": "rahbar-a3-verify",
+  "namespace": "rahbar",
+  "collection": "rahbar-a2-1795883228",
+  "runs": [
+    {
+      "job": "part-a2-first-1795883228",
+      "finished": "Complete",
+      "index_id": "20261128T162727Z-98271641",
+      "chunks_embedded": 3,
+      "chunks_reused": 0,
+      "embedding_events": 2,
+      "verification": {
+        "run_id": "20261128T162727Z-6fzdix18",
+        "near_duplicate_threshold": 0.97,
+        "max_damaged_text_fraction": 0.02,
+        "document_sample_chars": 4000,
+        "documents": [
+          {
+            "file": "withdrawal-v1.md",
+            "sha256": "5eb9dcbf3ab94b0b1ef58082ab0614bed2201825ac282c3d40190cbf55c27b9f",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "withdrawal",
+            "version": "1",
+            "near_duplicate_score": null,
+            "status": "accepted"
+          },
+          {
+            "file": "fee-payment.md",
+            "sha256": "6975570261175538010f8fd4265ccf08b5d91441d89db64b4c08d32c74ba2748",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "fee-payment",
+            "version": "1",
+            "near_duplicate_score": 0.7196466278748629,
+            "status": "accepted"
+          },
+          {
+            "file": "lab-equipment.md",
+            "sha256": "80dc7396ab28cd14de2affc281470e4b7c016172f5c4d5e76912f7a5ad4fd952",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "lab-equipment",
+            "version": "1",
+            "near_duplicate_score": 0.6945998887938557,
+            "status": "accepted"
+          }
+        ],
+        "chunks_embedded": 3,
+        "chunks_reused": 0
+      }
+    },
+    {
+      "job": "part-a2-same-1795883228",
+      "finished": "Complete",
+      "index_id": "20261128T162727Z-98271641",
+      "chunks_embedded": 0,
+      "chunks_reused": 3,
+      "embedding_events": 0,
+      "verification": {
+        "run_id": "20261128T162735Z-siw5iy7o",
+        "near_duplicate_threshold": 0.97,
+        "max_damaged_text_fraction": 0.02,
+        "document_sample_chars": 4000,
+        "documents": [
+          {
+            "file": "withdrawal-v1.md",
+            "sha256": "5eb9dcbf3ab94b0b1ef58082ab0614bed2201825ac282c3d40190cbf55c27b9f",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "withdrawal",
+            "version": "1",
+            "near_duplicate_score": null,
+            "status": "accepted"
+          },
+          {
+            "file": "fee-payment.md",
+            "sha256": "6975570261175538010f8fd4265ccf08b5d91441d89db64b4c08d32c74ba2748",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "fee-payment",
+            "version": "1",
+            "near_duplicate_score": 0.7196466278748629,
+            "status": "accepted"
+          },
+          {
+            "file": "lab-equipment.md",
+            "sha256": "80dc7396ab28cd14de2affc281470e4b7c016172f5c4d5e76912f7a5ad4fd952",
+            "checks": {
+              "quality": {
+                "passed": true,
+                "reason": "Text contains letters or numbers and passes the character check"
+              },
+              "completeness": {
+                "passed": true,
+                "reason": "Required metadata present and all 1 pages extracted"
+              },
+              "uniqueness": {
+                "passed": true,
+                "reason": "No accepted document in this run has the same SHA-256"
+              },
+              "recency": {
+                "passed": true,
+                "reason": "No newer accepted version"
+              }
+            },
+            "doc_id": "lab-equipment",
+            "version": "1",
+            "near_duplicate_score": 0.6945998887938557,
+            "status": "accepted"
+          }
+        ],
+        "chunks_embedded": 0,
+        "chunks_reused": 3,
+        "reused_verification_run": "20261128T162727Z-6fzdix18",
+        "index_id": "20261128T162727Z-98271641"
+      }
+    }
+  ]
+}

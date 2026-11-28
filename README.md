@@ -143,6 +143,13 @@ kubectl logs job/verification-batch-b -n rahbar
 Batch B adds ten files. The document with the harmless instruction is deliberately
 eligible for indexing so it can exercise the query-time guardrail in Part D.
 
+Run `make index` again with the same corpus and settings to exercise the unchanged
+path. The Job compares the current corpus fingerprint with the receipt stored on the
+live Chroma collection. When they match, it keeps that collection and records
+`chunks_embedded=0` and the reused chunk count. The new verification report links to
+the previous run. Changing a file, its declared metadata, or an indexing setting
+causes a fresh build.
+
 ## API
 
 | Method | Path | Purpose |

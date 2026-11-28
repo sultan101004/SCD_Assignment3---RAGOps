@@ -12,6 +12,7 @@ import json
 import re
 import time
 from typing import Any
+from uuid import uuid4
 
 from .config import IndexerSettings
 from .models import Chunk
@@ -31,7 +32,7 @@ def index_metadata(settings: IndexerSettings, dimension: int, count: int) -> dic
         "hnsw:space": "cosine",
         "embed_model": settings.embed_model,
         "dimension": dimension,
-        "index_id": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()),
+        "index_id": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + uuid4().hex[:8],
         "chunk_size": settings.chunk_size,
         "chunk_overlap": settings.chunk_overlap,
         "chunks": count,
@@ -39,7 +40,7 @@ def index_metadata(settings: IndexerSettings, dimension: int, count: int) -> dic
 
 
 def store(chunks: list[Chunk], vectors: list[list[float]], settings: IndexerSettings,
-          client: Any | None = None) -> int:
+          client: Any | None = None, *, receipt: dict[str, str] | None = None) -> int:
     """Write every chunk with its vector and metadata, and record the embedding model
     and vector dimension in the collection metadata (section 4.4). Return the count."""
     if len(chunks) != len(vectors):
@@ -57,6 +58,8 @@ def store(chunks: list[Chunk], vectors: list[list[float]], settings: IndexerSett
     except Exception:
         pass
     meta = index_metadata(settings, len(vectors[0]), len(chunks))
+    if receipt:
+        meta.update(receipt)
     current_years = [
         int(match[1]) for chunk in chunks if not chunk.superseded
         if (match := re.match(r"([0-9]{4})(?:[.-]|$)", chunk.doc_version))

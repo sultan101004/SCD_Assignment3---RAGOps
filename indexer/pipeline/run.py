@@ -10,6 +10,7 @@ Kubernetes retries it up to the Job's backoffLimit.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -19,9 +20,11 @@ import time
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Any
 
 from .config import IndexerSettings, get_settings
 from .models import Chunk, Document
+from .snapshot import capture_corpus, signature
 from .verify import (
     Check,
     check_completeness,
@@ -43,6 +46,12 @@ class Candidate:
     document: Document | None
     quality: Check
     completeness: Check
+
+
+@dataclass
+class VerificationResult:
+    documents: list[Document]
+    report: Path
 
 
 def log(msg: str, **fields: object) -> None:
@@ -135,7 +144,19 @@ def scan_candidate(path: Path, metadata: Mapping[str, object], settings: Indexer
                      else None, quality, completeness)
 
 
-def verify_inputs(settings: IndexerSettings) -> list[Document]:
+def state_directory(settings: IndexerSettings) -> Path:
+    return Path(os.environ.get("INGEST_STATE_DIR",
+                               str(Path(settings.corpus_dir).resolve() / "_ingestion")))
+
+
+def report_path(state: Path) -> Path:
+    directory = state / "verification"
+    directory.mkdir(parents=True, exist_ok=True)
+    timestamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    return Path(tempfile.mkdtemp(prefix=f"{timestamp}-", dir=directory)) / "report.json"
+
+
+def verify_inputs(settings: IndexerSettings) -> VerificationResult:
     from .embed import embed
 
     threshold = settings.near_duplicate_threshold
@@ -158,11 +179,9 @@ def verify_inputs(settings: IndexerSettings) -> list[Document]:
         vectors = {digest: normalize_vector(vector) for digest, vector in
                    zip(samples, embed(list(samples.values()), settings), strict=True)}
 
-    state = Path(os.environ.get("INGEST_STATE_DIR", str(corpus / "_ingestion")))
-    report_dir = state / "verification"
-    report_dir.mkdir(parents=True, exist_ok=True)
-    timestamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-    run = Path(tempfile.mkdtemp(prefix=f"{timestamp}-", dir=report_dir))
+    state = state_directory(settings)
+    report = report_path(state)
+    run = report.parent
     rows = []
     verified = []
     originals_by_hash: dict[str, str] = {}
@@ -226,7 +245,6 @@ def verify_inputs(settings: IndexerSettings) -> list[Document]:
         rows.append(row)
         log("document verification", **row)
 
-    report = run / "report.json"
     report.write_text(json.dumps({"run_id": run.name, "near_duplicate_threshold": threshold,
                                   "max_damaged_text_fraction": settings.max_damaged_fraction,
                                   "document_sample_chars": settings.document_sample_chars,
@@ -236,15 +254,62 @@ def verify_inputs(settings: IndexerSettings) -> list[Document]:
         archived=sum(row["status"] == "archived" for row in rows),
         quarantined=sum(row["status"] == "quarantined" for row in rows),
         unavailable=sum(row["status"] == "unavailable" for row in rows))
-    return verified
+    return VerificationResult(verified, report)
+
+
+def reuse_unchanged_index(settings: IndexerSettings, client: Any, fingerprint: str) -> int | None:
+    names = {item if isinstance(item, str) else item.name for item in client.list_collections()}
+    if settings.collection not in names:
+        return None
+    collection = client.get_collection(settings.collection)
+    metadata = collection.metadata or {}
+    if (metadata.get("corpus_signature") != fingerprint
+            or collection.count() != metadata.get("chunks")):
+        return None
+    previous_run = metadata.get("verification_run")
+    if not isinstance(previous_run, str) or Path(previous_run).name != previous_run:
+        return None
+    state = state_directory(settings)
+    previous = state / "verification" / previous_run / "report.json"
+    try:
+        data = json.loads(previous.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("run_id") != previous_run:
+        return None
+    current = report_path(state)
+    count = int(metadata["chunks"])
+    data.update(run_id=current.parent.name, reused_verification_run=previous_run,
+                chunks_embedded=0, chunks_reused=count, index_id=metadata["index_id"])
+    current.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    log("verification report", path=str(current), reused_verification_run=previous_run)
+    log("incremental indexing", collection=settings.collection, unchanged=True,
+        chunks_embedded=0, chunks_reused=count, index_id=metadata["index_id"])
+    return count
 
 
 def run_pipeline(settings: IndexerSettings) -> int:
+    state = state_directory(settings)
+    state.mkdir(parents=True, exist_ok=True)
+    with (state / "ingestion.lock").open("a", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return update_index(settings)
+
+
+def update_index(settings: IndexerSettings) -> int:
     from .chunk import chunk, fixed_chunks
     from .embed import embed
-    from .store import store
+    from .store import get_client, store
 
-    documents = verify_inputs(settings)
+    corpus = Path(settings.corpus_dir).resolve()
+    before = capture_corpus(corpus, discover(settings.corpus_dir))
+    client = get_client(settings)
+    reused = reuse_unchanged_index(settings, client, signature(before, settings))
+    if reused is not None:
+        return reused
+
+    verification = verify_inputs(settings)
+    documents = verification.documents
     if not documents:
         raise SystemExit(f"no documents passed verification in {settings.corpus_dir}")
     all_chunks: list[Chunk] = []
@@ -263,7 +328,28 @@ def run_pipeline(settings: IndexerSettings) -> int:
         stored_words=stored_words,
         amplification=round(stored_words / max(1, original_words), 3))
     vectors = embed([c.text for c in all_chunks], settings)
-    return store(all_chunks, vectors, settings)
+    data = json.loads(verification.report.read_text(encoding="utf-8"))
+    observed_digests = {row["file"]: row["sha256"] for row in data["documents"]}
+    if observed_digests != {name: digest for name, _, digest in before}:
+        raise RuntimeError("Corpus changed during verification; retry with a stable input snapshot")
+    moved = {row["file"] for row in data["documents"]
+             if row["status"] in {"archived", "quarantined"}}
+    expected = [(name, metadata, None if name in moved else digest)
+                for name, metadata, digest in before]
+    if not (corpus / "_index.json").exists():
+        expected = [entry for entry in expected if entry[0] not in moved]
+    after = capture_corpus(corpus, discover(settings.corpus_dir))
+    if after != expected:
+        raise RuntimeError("Corpus changed during ingestion; retry with a stable input snapshot")
+    count = store(all_chunks, vectors, settings, client=client, receipt={
+        "corpus_signature": signature(after, settings),
+        "verification_run": verification.report.parent.name,
+    })
+    data.update(chunks_embedded=count, chunks_reused=0)
+    verification.report.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    log("incremental indexing", collection=settings.collection, unchanged=False,
+        chunks_embedded=count, chunks_reused=0)
+    return count
 
 
 def main() -> int:
