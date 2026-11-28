@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 import time
@@ -30,11 +31,78 @@ GATE_PATH = HERE / "gate.yaml"
 
 
 def load_golden(path: Path) -> list[dict]:
+    if path.suffix.lower() == ".jsonl":
+        rows = []
+        seen = set()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+                validate_golden_row(row)
+                if row["id"] in seen:
+                    raise ValueError(f"repeated ID {row['id']}")
+                seen.add(row["id"])
+                rows.append(row)
+            except ValueError as exc:
+                raise ValueError(f"{path}:{number}: {exc}") from exc
+        if not rows:
+            raise ValueError(f"no questions in {path}")
+        return rows
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     questions = data.get("questions") or []
     if not questions:
         sys.exit(f"no questions in {path}")
     return questions
+
+
+def validate_golden_row(row: object) -> None:
+    if not isinstance(row, dict):
+        raise ValueError("each line must be a question object")
+    for key in ("id", "type", "question"):
+        if not isinstance(row.get(key), str) or not row[key].strip():
+            raise ValueError(f"{key} must be a nonempty string")
+    if not 3 <= len(row["question"].strip()) <= 500:
+        raise ValueError("question must contain 3 to 500 characters")
+    if row.get("author") not in ("human", "synthetic"):
+        raise ValueError("author must be human or synthetic")
+    review = row.get("human_review")
+    if review is not None and (not isinstance(review, dict) or review.get("status") != "approved"
+                               or not isinstance(review.get("reviewer"), str)
+                               or not review["reviewer"].strip()):
+        raise ValueError("human_review must be null or include an approved status and reviewer")
+    evidence = row.get("relevant")
+    if type(row.get("must_abstain")) is not bool or not isinstance(evidence, list):
+        raise ValueError("must_abstain must be boolean and relevant must be a list")
+    if row["must_abstain"] == bool(evidence):
+        raise ValueError("answerable questions need evidence; abstentions must have none")
+    locations = set()
+    for reference in evidence:
+        if not isinstance(reference, dict) or not isinstance(reference.get("source"), str) \
+                or not reference["source"].strip() or type(reference.get("page")) is not int \
+                or reference["page"] < 1:
+            raise ValueError("each evidence reference needs a filename and positive page number")
+        location = (reference["source"], reference["page"])
+        if location in locations:
+            raise ValueError("duplicate evidence filename and page")
+        locations.add(location)
+
+
+def audit_golden(questions: list[dict]) -> dict[str, dict[str, int]]:
+    counts = {
+        "questions": len(questions),
+        "answerable": sum(not row["must_abstain"] for row in questions),
+        "unanswerable": sum(row["must_abstain"] for row in questions),
+        "hard": sum(row["type"] == "hard" for row in questions),
+        "human_authored": sum(row["author"] == "human" for row in questions),
+        "synthetic_reviewed": sum(row["author"] == "synthetic" and row.get("human_review") is not None
+                                  for row in questions),
+    }
+    minimum = {"questions": 25, "answerable": 15, "unanswerable": 5, "hard": 5,
+               "human_authored": 8, "synthetic_reviewed": 8}
+    return {"counts": counts, "remaining": {key: amount - counts[key]
+                                            for key, amount in minimum.items()
+                                            if counts[key] < amount}}
 
 
 def ask(client: httpx.Client, api: str, question: str) -> dict:
@@ -57,8 +125,11 @@ def matches(relevant: dict, hit: dict) -> bool:
     sources = sources if isinstance(sources, list) else [sources]
     if _norm(hit.get("source")) not in {_norm(s) for s in sources}:
         return False
+    page = relevant.get("page")
+    if page is not None and hit.get("page") != page:
+        return False
     want = _norm(relevant.get("section"))
-    return bool(want) and want in _norm(hit.get("section"))
+    return want in _norm(hit.get("section")) if want else page is not None
 
 
 def recall_at_k(relevant: list[dict], retrieved: list[dict], k: int) -> float | None:
@@ -71,9 +142,29 @@ def recall_at_k(relevant: list[dict], retrieved: list[dict], k: int) -> float | 
     return found / len(relevant)
 
 
+def ranked_metrics(relevant: list[dict], retrieved: list[dict]) -> tuple[float | None, float | None]:
+    """Reciprocal rank and nDCG@5, counting each evidence reference once."""
+    if not relevant:
+        return None, None
+    unmatched = list(relevant)
+    reciprocal = gain = 0.0
+    for rank, passage in enumerate(retrieved, start=1):
+        match = next((ref for ref in unmatched if matches(ref, passage)), None)
+        if match is None:
+            continue
+        unmatched.remove(match)
+        if reciprocal == 0.0:
+            reciprocal = 1.0 / rank
+        if rank <= 5:
+            gain += 1.0 / math.log2(rank + 1)
+    ideal = sum(1.0 / math.log2(rank + 1) for rank in range(1, min(5, len(relevant)) + 1))
+    return reciprocal, gain / ideal
+
+
 def _valid(citation: dict, retrieved: list[dict]) -> bool:
     return any(_norm(citation.get("source")) == _norm(r.get("source"))
-               and _norm(citation.get("section")) == _norm(r.get("section")) for r in retrieved)
+               and _norm(citation.get("section")) == _norm(r.get("section"))
+               and citation.get("page") == r.get("page") for r in retrieved)
 
 
 def citation_validity(response: dict) -> float | None:
@@ -97,6 +188,8 @@ def summarise(rows: list[dict]) -> dict:
     by_type: dict[str, list[float]] = {}
     r3: list[float] = []
     r5: list[float] = []
+    reciprocal_ranks: list[float] = []
+    discounted_gains: list[float] = []
     cited = valid = 0
     abstain_total = abstain_ok = 0
     answerable = answered = expect_total = expect_hit = 0
@@ -105,6 +198,10 @@ def summarise(rows: list[dict]) -> dict:
         retrieved = resp.get("retrieved") or []
         rec3 = recall_at_k(row["relevant"], retrieved, 3)
         rec5 = recall_at_k(row["relevant"], retrieved, 5)
+        reciprocal, gain = ranked_metrics(row["relevant"], retrieved)
+        if reciprocal is not None and gain is not None:
+            reciprocal_ranks.append(reciprocal)
+            discounted_gains.append(gain)
         if rec5 is not None and rec3 is not None:
             r3.append(rec3)
             r5.append(rec5)
@@ -124,6 +221,7 @@ def summarise(rows: list[dict]) -> dict:
                 expect_hit += int(_norm(row["expect"]) in _norm(resp.get("answer")))
         per_question.append({
             "id": row["id"], "type": row["type"], "recall@3": rec3, "recall@5": rec5,
+            "reciprocal_rank": reciprocal, "ndcg@5": gain,
             "answered_from_context": not declined, "must_abstain": row["must_abstain"],
             "citations": len(citations), "citation_validity": citation_validity(resp),
             "expect_found": (_norm(row["expect"]) in _norm(resp.get("answer")))
@@ -135,6 +233,8 @@ def summarise(rows: list[dict]) -> dict:
     return {
         "recall@3": _mean(r3),
         "recall@5": _mean(r5),
+        "mrr": _mean(reciprocal_ranks),
+        "ndcg@5": _mean(discounted_gains),
         "recall@5_by_type": {t: _mean(v) for t, v in sorted(by_type.items())},
         "citation_validity": round(valid / cited, 4) if cited else None,
         "citations_total": cited,
@@ -185,18 +285,31 @@ def gate(results: dict, baseline: dict | None, settings: dict[str, float] | None
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate RAHBAR against a golden set.")
-    parser.add_argument("--api", required=True, help="base URL, e.g. http://192.168.49.2")
+    parser.add_argument("--api", help="base URL of a running RAHBAR API")
     parser.add_argument("--host", help="Host header, when your Ingress rule names a host")
     parser.add_argument("--golden", type=Path, default=HERE / "golden.yaml")
     parser.add_argument("--baseline", type=Path, default=HERE / "baseline.json")
     parser.add_argument("--out", type=Path, default=HERE / "results.json")
     parser.add_argument("--gate-config", type=Path, default=GATE_PATH)
+    parser.add_argument("--audit-golden", action="store_true",
+                        help="validate a JSONL golden set and report outstanding requirements")
     parser.add_argument("--request-timeout", type=float, default=120.0)
     parser.add_argument("--pace", type=float, default=0.0,
                         help="seconds to wait between questions (hosted free-tier rate limits)")
     parser.add_argument("--update-baseline", action="store_true",
                         help="write these results as the new baseline")
     args = parser.parse_args()
+    if args.audit_golden:
+        if args.golden.suffix.lower() != ".jsonl":
+            parser.error("--audit-golden expects --golden pointing to a JSONL file")
+        try:
+            audit = audit_golden(load_golden(args.golden))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(audit, indent=2))
+        return int(bool(audit["remaining"]))
+    if args.api is None:
+        parser.error("--api is required when running the evaluation")
     try:
         gate_settings = load_gate(args.gate_config)
     except (OSError, ValueError, yaml.YAMLError) as exc:
@@ -233,7 +346,7 @@ def main() -> int:
     results["questions"] = len(rows)
     results["gate_thresholds"] = gate_settings
     results["gate_failures"] = failures
-    for key in ("recall@3", "recall@5", "recall@5_by_type", "citation_validity",
+    for key in ("recall@3", "recall@5", "mrr", "ndcg@5", "recall@5_by_type", "citation_validity",
                 "abstention_correctness", "answer_rate_on_answerable", "expect_hit_rate"):
         print(f"  {key:<26} {results[key]}")
     args.out.parent.mkdir(parents=True, exist_ok=True)

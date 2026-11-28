@@ -48,7 +48,7 @@ def evaluate(collection: str, questions: list[dict], ks: tuple[int, ...]) -> dic
         rows = []
         for q in questions:
             passages = retriever.retrieve(q["question"], k)
-            retrieved = [{"source": p.source, "section": p.section, "score": p.score}
+            retrieved = [{"source": p.source, "section": p.section, "page": p.page, "score": p.score}
                          for p in passages]
             rows.append({"id": q["id"], "type": q.get("type", "ordinary"),
                          "must_abstain": bool(q.get("must_abstain")),

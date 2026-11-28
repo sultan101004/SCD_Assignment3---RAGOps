@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import math
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("run_eval", ROOT / "eval" / "run_eval.py")
@@ -78,3 +82,29 @@ def test_gate_uses_thresholds_loaded_from_the_selected_file(tmp_path: Path) -> N
     baseline = {"recall@5": 0.9}
     failures = run_eval.gate(results, baseline, run_eval.load_gate(path))
     assert len(failures) == 1 and failures[0].startswith("recall@5")
+
+
+def test_page_relevance_discounts_low_ranks_without_counting_duplicate_chunks() -> None:
+    gold = [{"source": "handbook.pdf", "page": 22}, {"source": "handbook.pdf", "page": 23}]
+    hits = [{"source": "handbook.pdf", "page": page} for page in (21, 22, 22, 23)]
+    assert run_eval.recall_at_k(gold, hits, 3) == 0.5
+    assert run_eval.recall_at_k(gold, hits, 5) == 1.0
+    reciprocal, gain = run_eval.ranked_metrics(gold, hits)
+    assert reciprocal == 0.5
+    assert gain == pytest.approx((1 / math.log2(3) + 1 / math.log2(5))
+                                 / (1 + 1 / math.log2(3)))
+
+
+def test_jsonl_requires_ground_truth_page_and_preserves_human_review(tmp_path: Path) -> None:
+    path = tmp_path / "golden.jsonl"
+    row = {"id": "test", "type": "hard", "author": "synthetic",
+           "question": "Who approves a course withdrawal?", "must_abstain": False,
+           "relevant": [{"source": "handbook.pdf", "page": 22}],
+           "human_review": {"status": "approved", "reviewer": "Reviewer"}}
+    path.write_text(json.dumps(row) + "\n")
+    questions = run_eval.load_golden(path)
+    assert run_eval.audit_golden(questions)["counts"]["synthetic_reviewed"] == 1
+    del row["relevant"][0]["page"]
+    path.write_text(json.dumps(row) + "\n")
+    with pytest.raises(ValueError, match="positive page"):
+        run_eval.load_golden(path)

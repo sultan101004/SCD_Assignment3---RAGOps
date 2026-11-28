@@ -190,7 +190,33 @@ python scripts/evidence/part-a2.py --case rollback --context "$KUBE_CONTEXT" \
 | GET | `/readyz` | Readiness: Chroma reachable, collection non-empty, embedding model matches `EMBED_MODEL`, Redis reachable; 503 naming the failed check otherwise |
 | GET | `/metrics` | Prometheus: requests, latency, retrieval and generation latency, cache hits, abstentions, fallbacks, tokens in/out |
 
-## Results (golden set, 21 questions, `eval/results.json`)
+## Part B evaluation
+
+The Assignment 03 [golden set](eval/golden.jsonl) uses one JSON question per line.
+Each answerable question lists the source filename and physical page number.
+Web pages count as page 1. For a question that needs two pages, include both
+references. For a question the corpus cannot answer, use `"must_abstain": true`
+and an empty `"relevant"` list.
+
+Use `"author": "human"` only for questions actually written by a team member.
+Once a team member checks a synthetic question and its source pages, they can
+record `"human_review": {"status": "approved", "reviewer": "<name>"}`. The audit
+reports remaining requirements:
+
+```bash
+python eval/run_eval.py --audit-golden --golden eval/golden.jsonl
+```
+
+Run the retrieval check from an environment that can reach the configured
+Chroma collection and Ollama endpoint (for example, from the API image). It
+compares the clean questions against the same questions with seeded typos and writes
+recall@3, recall@5, MRR, and nDCG@5 to a timestamped file:
+
+```bash
+CHROMA_COLLECTION=rahbar-part-b-baseline python eval/retrieval_eval.py --seed 42
+```
+
+## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):
 
