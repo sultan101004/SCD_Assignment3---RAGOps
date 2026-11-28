@@ -250,6 +250,21 @@ in a JSONL file, using `false` for unsupported answers. Run
 to compare those labels with the judge without sending the questions again.
 Review at least eight judged answers.
 
+To run all three checks twice on the same baseline, use the same API evaluation
+settings as above and point the suite at its Chroma collection. Set `OLLAMA_URL`,
+`CHROMA_HOST`, and `CHROMA_PORT` for the environment running the suite.
+
+```bash
+python eval/part_b_suite.py --api "$RAHBAR_API_URL" \
+  --collection rahbar-part-b-baseline --judge-model llama3.2:3b --seed 42
+```
+
+The command prints run 1, run 2, and their difference for every metric. It saves
+each check's detailed results and `summary.json` in a timestamped directory
+under `eval/results/`. The suite checks that both runs used the same Chroma
+index and input files. Use `--include-context` for a local answer review or
+`--human-labels` to include completed reviews in the scores.
+
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):
