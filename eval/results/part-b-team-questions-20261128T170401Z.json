@@ -1,0 +1,228 @@
+{
+  "timestamp": "2026-11-28T17:04:01.698451+00:00",
+  "kubernetes": {
+    "context": "rahbar-a3-verify",
+    "namespace": "rahbar",
+    "pod": "part-b-three-questions-869cb0df"
+  },
+  "collection": "rahbar-part-b-baseline",
+  "embedding_model": "nomic-embed-text",
+  "language_model": "llama3.2:3b",
+  "top_k": 5,
+  "relevance_floor": 0.7,
+  "requests": [
+    {
+      "id": "team-direct-01",
+      "type": "direct",
+      "author": "human",
+      "question": "What is the last date of course withdrawl?",
+      "http_status": 200,
+      "cache": "MISS",
+      "seconds": 47.258,
+      "response": {
+        "request_id": "701a9cf59c674cffb7cd07fe7893f1ff",
+        "answer": "The last day of course withdrawal is the last day of the makeup week of every semester.[1/4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7358
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.6964
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6292
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6266
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6164
+          }
+        ],
+        "provider": "ollama"
+      },
+      "assessment": {
+        "outcome": "correct_rule_citation_page_mismatch",
+        "expected": "The last day of the makeup week. A calendar date would require a particular term calendar.",
+        "finding": "The returned chunk contains rule 4.25 and is tagged page 22 in Chroma. The rule itself is on physical PDF page 23.",
+        "source_checks": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 23,
+            "rule": "4.25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "team-hard-01",
+      "type": "hard",
+      "author": "human",
+      "question": "What is fee for 1 credit hour and how much credits can we take at max in 1 semester?",
+      "http_status": 200,
+      "cache": "MISS",
+      "seconds": 44.102,
+      "response": {
+        "request_id": "cba7d3b390ff4058afcfaee4cfec60a9",
+        "answer": "The fee for 1 credit hour is Rs. 12,000. The maximum course load for undergraduate students is not specified, but it is implied to be as prescribed in the study plan.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.7858
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.7593
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7564
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6831
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6819
+          }
+        ],
+        "provider": "ollama"
+      },
+      "assessment": {
+        "outcome": "partial_answer_without_citations",
+        "expected": "Rs. 12,000 per credit hour for the 2026–27 fee schedule. The regular undergraduate load follows the degree study plan. The handbook describes the normal load as five courses, with a final-year exception, and gives no single universal credit-hour maximum.",
+        "finding": "The amount and study-plan reference are supported. The response omitted the course-load context, returned no citations, and set answered_from_context=false despite answering part of the question.",
+        "source_checks": [
+          {
+            "source": "fee-structure-page.html",
+            "page": 1
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 9,
+            "rule": "1.17–1.19"
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "page": 19,
+            "rule": "4.2–4.4"
+          },
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "team-abstain-01",
+      "type": "unanswerable",
+      "author": "human",
+      "question": "Will i get free coupons for cheezious if i do assignments on time?",
+      "http_status": 200,
+      "cache": "MISS",
+      "seconds": 0.122,
+      "response": {
+        "request_id": "3875adc9ed6540ee9d5f43a65aaac24a",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0050",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 49,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0066",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 56,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.57
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5517
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5406
+          }
+        ],
+        "provider": "ollama"
+      },
+      "assessment": {
+        "outcome": "correct_abstention",
+        "expected": "Say the indexed documents do not provide enough information about coupons for submitting assignments on time.",
+        "finding": "The response declined to guess and gave no citations. The highest retrieval score was 0.575, below the configured 0.70 evidence cutoff.",
+        "source_checks": []
+      }
+    }
+  ],
+  "index_id": "20261128T165354Z-db22b336",
+  "assessment_method": "Assistant source check against the indexed 2026 corpus and captured API responses. Page numbers are physical PDF pages; web pages count as page 1."
+}
