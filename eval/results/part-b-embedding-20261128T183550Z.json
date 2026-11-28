@@ -1,0 +1,220 @@
+{
+  "embedding_model": "nomic-embed-text",
+  "document_prefix": "search_document: ",
+  "dimensions": 768,
+  "pair_counts": {
+    "paraphrase": 15,
+    "unrelated": 15
+  },
+  "mean_cosine": {
+    "paraphrase": 0.8882926602774464,
+    "unrelated": 0.5012746980941002
+  },
+  "mean_gap": 0.38701796218334616,
+  "pairs": [
+    {
+      "id": "p01",
+      "label": "paraphrase",
+      "cosine": 0.9301113608721298
+    },
+    {
+      "id": "p02",
+      "label": "paraphrase",
+      "cosine": 0.8642143352569279
+    },
+    {
+      "id": "p03",
+      "label": "paraphrase",
+      "cosine": 0.832830897253522
+    },
+    {
+      "id": "p04",
+      "label": "paraphrase",
+      "cosine": 0.838378004709086
+    },
+    {
+      "id": "p05",
+      "label": "paraphrase",
+      "cosine": 0.9105099151470352
+    },
+    {
+      "id": "p06",
+      "label": "paraphrase",
+      "cosine": 0.9271057031948823
+    },
+    {
+      "id": "p07",
+      "label": "paraphrase",
+      "cosine": 0.9084115332393109
+    },
+    {
+      "id": "p08",
+      "label": "paraphrase",
+      "cosine": 0.8768922123626355
+    },
+    {
+      "id": "p09",
+      "label": "paraphrase",
+      "cosine": 0.922416638842022
+    },
+    {
+      "id": "p10",
+      "label": "paraphrase",
+      "cosine": 0.8735585633023415
+    },
+    {
+      "id": "p11",
+      "label": "paraphrase",
+      "cosine": 0.8467347851639121
+    },
+    {
+      "id": "p12",
+      "label": "paraphrase",
+      "cosine": 0.892947057806213
+    },
+    {
+      "id": "p13",
+      "label": "paraphrase",
+      "cosine": 0.8368861158700703
+    },
+    {
+      "id": "p14",
+      "label": "paraphrase",
+      "cosine": 0.9492859994315904
+    },
+    {
+      "id": "p15",
+      "label": "paraphrase",
+      "cosine": 0.9141067817100164
+    },
+    {
+      "id": "u01",
+      "label": "unrelated",
+      "cosine": 0.5591249843824952
+    },
+    {
+      "id": "u02",
+      "label": "unrelated",
+      "cosine": 0.4967183797763107
+    },
+    {
+      "id": "u03",
+      "label": "unrelated",
+      "cosine": 0.49815436920308853
+    },
+    {
+      "id": "u04",
+      "label": "unrelated",
+      "cosine": 0.4923903780451484
+    },
+    {
+      "id": "u05",
+      "label": "unrelated",
+      "cosine": 0.4514092602832366
+    },
+    {
+      "id": "u06",
+      "label": "unrelated",
+      "cosine": 0.47838542901679754
+    },
+    {
+      "id": "u07",
+      "label": "unrelated",
+      "cosine": 0.4858916885843366
+    },
+    {
+      "id": "u08",
+      "label": "unrelated",
+      "cosine": 0.5401727346820376
+    },
+    {
+      "id": "u09",
+      "label": "unrelated",
+      "cosine": 0.5334569665376191
+    },
+    {
+      "id": "u10",
+      "label": "unrelated",
+      "cosine": 0.5556465559558019
+    },
+    {
+      "id": "u11",
+      "label": "unrelated",
+      "cosine": 0.4247092277939235
+    },
+    {
+      "id": "u12",
+      "label": "unrelated",
+      "cosine": 0.5097582752763313
+    },
+    {
+      "id": "u13",
+      "label": "unrelated",
+      "cosine": 0.45363929667958974
+    },
+    {
+      "id": "u14",
+      "label": "unrelated",
+      "cosine": 0.5542798439097031
+    },
+    {
+      "id": "u15",
+      "label": "unrelated",
+      "cosine": 0.48538308128508256
+    }
+  ],
+  "timing": {
+    "source": "chroma_chunks",
+    "collection": "rahbar",
+    "index_id": "20261128T183348Z-3ee440c9",
+    "seed": 42,
+    "mode": "warm_wall_clock",
+    "sample_ids": [
+      "student-handbook-jun-2026-0057",
+      "academic-rules-handbook-jun-2026-0028",
+      "academic-rules-handbook-jun-2026-0006",
+      "fee-structure-page-0006",
+      "academic-rules-handbook-jun-2026-0062",
+      "academic-rules-handbook-jun-2026-0057",
+      "academic-rules-handbook-jun-2026-0035",
+      "academic-rules-handbook-jun-2026-0026",
+      "student-handbook-jun-2026-0067",
+      "student-handbook-jun-2026-0033",
+      "academic-rules-handbook-jun-2026-0022",
+      "student-handbook-jun-2026-0045",
+      "student-handbook-jun-2026-0002",
+      "academic-rules-handbook-jun-2026-0008",
+      "academic-rules-handbook-jun-2026-0007",
+      "academic-rules-handbook-jun-2026-0023",
+      "academic-rules-handbook-jun-2026-0055",
+      "academic-rules-handbook-jun-2026-0059",
+      "student-handbook-jun-2026-0023",
+      "student-handbook-jun-2026-0048",
+      "student-handbook-jun-2026-0078",
+      "student-handbook-jun-2026-0037",
+      "academic-rules-handbook-jun-2026-0050",
+      "student-handbook-jun-2026-0071",
+      "student-handbook-jun-2026-0001",
+      "academic-rules-handbook-jun-2026-0056",
+      "student-handbook-jun-2026-0008",
+      "student-handbook-jun-2026-0044",
+      "fee-structure-page-0007",
+      "academic-rules-handbook-jun-2026-0001",
+      "academic-rules-handbook-jun-2026-0040",
+      "student-handbook-jun-2026-0068"
+    ],
+    "chunk_count": 32,
+    "batch_size": 32,
+    "total_ms": 7183.592800000042,
+    "milliseconds_per_chunk": 224.48727500000132
+  },
+  "determinism": {
+    "sample_id": "student-handbook-jun-2026-0057",
+    "separate_embedding_requests": 2,
+    "text_sha256": "b42ca9116c798f29b04e5be8d7072d2a80102dc1dd1a4c0deea2a2ffe19dc959",
+    "max_absolute_difference": 0.0
+  },
+  "timestamp": "2026-11-28T18:35:50.793616+00:00",
+  "pair_dataset": "embedding_pairs.jsonl",
+  "pair_dataset_sha256": "d3d79dee2799d850b10fedb204d32ff3be810a4b32a98c57e8631420502c6a15"
+}

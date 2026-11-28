@@ -1,0 +1,3330 @@
+{
+  "recall@3": 0.75,
+  "recall@5": 0.7667,
+  "mrr": 0.6556,
+  "ndcg@5": 0.6759,
+  "recall@5_by_type": {
+    "hard": 0.6667,
+    "ordinary": 0.8095
+  },
+  "citation_validity": 1.0,
+  "citations_total": 19,
+  "abstention_correctness": 1.0,
+  "answer_rate_on_answerable": 0.6,
+  "expect_hit_rate": 0.5833,
+  "citation_page_accuracy": 0.5263,
+  "citation_pages_total": 19,
+  "answers_with_all_citation_pages_correct": 0.5,
+  "flag_and_wording_disagree": [
+    "team-hard-01",
+    "b16"
+  ],
+  "latency_p50_s": 16.71,
+  "latency_p95_s": 34.52,
+  "cache_hits_excluded_from_latency": 0,
+  "per_question": [
+    {
+      "id": "b12",
+      "type": "ordinary",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.8396,
+        0.8126,
+        0.7334,
+        0.7223,
+        0.7199
+      ],
+      "seconds": 34.52
+    },
+    {
+      "id": "team-direct-04",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.6599,
+        0.6378,
+        0.5987,
+        0.5981,
+        0.5981
+      ],
+      "seconds": 0.07
+    },
+    {
+      "id": "b11",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.6936,
+        0.6445,
+        0.6384,
+        0.632,
+        0.6291
+      ],
+      "seconds": 0.07
+    },
+    {
+      "id": "team-abstain-01",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.575,
+        0.575,
+        0.5701,
+        0.5517,
+        0.5407
+      ],
+      "seconds": 0.08
+    },
+    {
+      "id": "team-hard-05",
+      "type": "hard",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.7119,
+        0.7054,
+        0.7043,
+        0.6888,
+        0.6804
+      ],
+      "seconds": 20.76
+    },
+    {
+      "id": "b30",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.5123,
+        0.5105,
+        0.5086,
+        0.5086,
+        0.5078
+      ],
+      "seconds": 0.08
+    },
+    {
+      "id": "b13",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.8789,
+        0.8695,
+        0.7858,
+        0.773,
+        0.7572
+      ],
+      "seconds": 31.6
+    },
+    {
+      "id": "b06",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.8648,
+        0.8601,
+        0.792,
+        0.7705,
+        0.7223
+      ],
+      "seconds": 30.42
+    },
+    {
+      "id": "b26",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.6415,
+        0.6354,
+        0.6304,
+        0.627,
+        0.6266
+      ],
+      "seconds": 0.07
+    },
+    {
+      "id": "team-direct-01",
+      "type": "ordinary",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.7358,
+        0.6964,
+        0.6291,
+        0.6265,
+        0.6162
+      ],
+      "seconds": 13.19
+    },
+    {
+      "id": "b28",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.6109,
+        0.5905,
+        0.586,
+        0.5498,
+        0.5495
+      ],
+      "seconds": 0.07
+    },
+    {
+      "id": "b05",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.816,
+        0.8001,
+        0.7292,
+        0.7065,
+        0.6653
+      ],
+      "seconds": 22.57
+    },
+    {
+      "id": "b10",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.7403,
+        0.6971,
+        0.6837,
+        0.6647,
+        0.6599
+      ],
+      "seconds": 21.39
+    },
+    {
+      "id": "b20",
+      "type": "hard",
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.7884,
+        0.7755,
+        0.7742,
+        0.6857,
+        0.6811
+      ],
+      "seconds": 33.12
+    },
+    {
+      "id": "b04",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.787,
+        0.6777,
+        0.6653,
+        0.6608,
+        0.65
+      ],
+      "seconds": 13.93
+    },
+    {
+      "id": "b25",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.6749,
+        0.6741,
+        0.65,
+        0.6495,
+        0.6355
+      ],
+      "seconds": 0.07
+    },
+    {
+      "id": "b21",
+      "type": "hard",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 2,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true,
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.7863,
+        0.7646,
+        0.7095,
+        0.6831,
+        0.6823
+      ],
+      "seconds": 24.1
+    },
+    {
+      "id": "b23",
+      "type": "hard",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.723,
+        0.7187,
+        0.6894,
+        0.6797,
+        0.6794
+      ],
+      "seconds": 20.93
+    },
+    {
+      "id": "b17",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.7477,
+        0.7477,
+        0.7441,
+        0.744,
+        0.7338
+      ],
+      "seconds": 50.82
+    },
+    {
+      "id": "team-abstain-08",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.5666,
+        0.5555,
+        0.5549,
+        0.5469,
+        0.5412
+      ],
+      "seconds": 0.1
+    },
+    {
+      "id": "team-hard-01",
+      "type": "hard",
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg@5": 0.3065735963827292,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.7857,
+        0.7593,
+        0.7564,
+        0.683,
+        0.6818
+      ],
+      "seconds": 30.7
+    },
+    {
+      "id": "b27",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.6524,
+        0.6381,
+        0.6249,
+        0.6243,
+        0.5598
+      ],
+      "seconds": 0.08
+    },
+    {
+      "id": "b01",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.8729,
+        0.8226,
+        0.7923,
+        0.7271,
+        0.7081
+      ],
+      "seconds": 17.01
+    },
+    {
+      "id": "team-direct-07",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.7052,
+        0.6997,
+        0.6965,
+        0.6654,
+        0.6613
+      ],
+      "seconds": 14.74
+    },
+    {
+      "id": "b14",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.73,
+        0.7382,
+        0.6665,
+        0.6468,
+        0.6382
+      ],
+      "seconds": 14.59
+    },
+    {
+      "id": "b19",
+      "type": "hard",
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.8046,
+        0.7652,
+        0.6804,
+        0.6773,
+        0.6737
+      ],
+      "seconds": 22.05
+    },
+    {
+      "id": "b03",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.747,
+        0.6794,
+        0.6664,
+        0.6541,
+        0.6487
+      ],
+      "seconds": 15.03
+    },
+    {
+      "id": "team-hard-06",
+      "type": "hard",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.6327,
+        0.6166,
+        0.5962,
+        0.5921,
+        0.5913
+      ],
+      "seconds": 0.08
+    },
+    {
+      "id": "b29",
+      "type": "abstain",
+      "recall@3": null,
+      "recall@5": null,
+      "reciprocal_rank": null,
+      "ndcg@5": null,
+      "answered_from_context": false,
+      "must_abstain": true,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": null,
+      "top_scores": [
+        0.5951,
+        0.5902,
+        0.5862,
+        0.5821,
+        0.5819
+      ],
+      "seconds": 0.1
+    },
+    {
+      "id": "b24",
+      "type": "hard",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.7602,
+        0.7574,
+        0.7199,
+        0.7193,
+        0.6947
+      ],
+      "seconds": 25.36
+    },
+    {
+      "id": "b22",
+      "type": "hard",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.7224,
+        0.6858,
+        0.6444,
+        0.6313,
+        0.6231
+      ],
+      "seconds": 32.47
+    },
+    {
+      "id": "b07",
+      "type": "ordinary",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.8637,
+        0.7106,
+        0.7099,
+        0.6772,
+        0.6701
+      ],
+      "seconds": 20.87
+    },
+    {
+      "id": "b09",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        false
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.7202,
+        0.6585,
+        0.6551,
+        0.6521,
+        0.6482
+      ],
+      "seconds": 15.22
+    },
+    {
+      "id": "b15",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.7265,
+        0.6802,
+        0.6567,
+        0.6534,
+        0.6525
+      ],
+      "seconds": 15.51
+    },
+    {
+      "id": "b16",
+      "type": "ordinary",
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.7303,
+        0.723,
+        0.716,
+        0.6907,
+        0.6895
+      ],
+      "seconds": 20.52
+    },
+    {
+      "id": "b18",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.853,
+        0.7177,
+        0.6901,
+        0.6652,
+        0.6497
+      ],
+      "seconds": 16.71
+    },
+    {
+      "id": "b02",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "answered_from_context": false,
+      "must_abstain": false,
+      "citations": 0,
+      "citation_validity": null,
+      "citation_pages_correct": null,
+      "cache": "MISS",
+      "expect_found": false,
+      "top_scores": [
+        0.7894,
+        0.7672,
+        0.7538,
+        0.7473,
+        0.7294
+      ],
+      "seconds": 28.43
+    },
+    {
+      "id": "b08",
+      "type": "ordinary",
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 1.0,
+      "answered_from_context": true,
+      "must_abstain": false,
+      "citations": 1,
+      "citation_validity": 1.0,
+      "citation_pages_correct": [
+        true
+      ],
+      "cache": "MISS",
+      "expect_found": true,
+      "top_scores": [
+        0.8836,
+        0.8413,
+        0.7396,
+        0.7375,
+        0.7339
+      ],
+      "seconds": 33.72
+    }
+  ],
+  "golden": "eval\\golden.jsonl",
+  "questions": 38,
+  "gate_thresholds": {
+    "max_recall5_drop": 0.05,
+    "min_citation_validity": 0.95,
+    "min_abstention_correctness": 1.0
+  },
+  "gate_failures": [
+    "recall@5 0.767 is more than 5% below the baseline 1.000"
+  ],
+  "seed": 42,
+  "timestamp": "2026-11-28T18:46:39.346812+00:00",
+  "api": "http://localhost:8080",
+  "responses": [
+    {
+      "id": "b12",
+      "question": "What is the deadline to withdraw from a course under the current academic rules?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "expect": "makeup week",
+      "response": {
+        "request_id": "641d5cb9b4030ea535888e9749adef4c",
+        "answer": "The deadline to withdraw from a course is the last day of the makeup week of every semester.[1/4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.8396
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.8126
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.7334
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0022",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7223
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0003",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1. Medium of Instruction",
+            "page": 5,
+            "score": 0.7199
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 34.52,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-direct-04",
+      "question": "What is the last date for fee submission?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 18
+        }
+      ],
+      "expect": "two weeks",
+      "response": {
+        "request_id": "42211a47d2ccce9a3be307aa563a4006",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6599
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6378
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.5987
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5981
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.5981
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.07,
+      "cache": "MISS"
+    },
+    {
+      "id": "b11",
+      "question": "Is smoking allowed on university campuses?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 11
+        }
+      ],
+      "expect": "prohibited",
+      "response": {
+        "request_id": "ff5c4fff02f60e933962a761d708e242",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0008",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 11,
+            "score": 0.6936
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.6445
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0007",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 10,
+            "score": 0.6384
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0004",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 6,
+            "score": 0.632
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0009",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12,
+            "score": 0.6291
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.07,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-abstain-01",
+      "question": "Will i get free coupons for cheezious if i do assignments on time?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "000626508ab7f0ae226248b9fdda1b64",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0050",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 49,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0066",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 56,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.5701
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5517
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5407
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.08,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-hard-05",
+      "question": "Can i pay all my degree fee in one go in 1st semester?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 18
+        },
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "1da8b5b6be4d475a84f9ae1bea88162a",
+        "answer": "No, you cannot pay all your degree fee in one go in 1st semester. Tuition Fee is payable in full before the start of each semester.[source / section: 2 / Tuition Fee (w.e.f. Fall 2026 semester)]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.7119
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7054
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.7043
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0024",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22,
+            "score": 0.6888
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0013",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "12. Semester Registration",
+            "page": 2,
+            "score": 0.6804
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 20.76,
+      "cache": "MISS"
+    },
+    {
+      "id": "b30",
+      "question": "What is the weather forecast for the outdoor sports grounds this Saturday?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "fbd66b4ef3c81d43eaa894721651abe2",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.5123
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.5105
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0059",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 58,
+            "score": 0.5086
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0078",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 64,
+            "score": 0.5086
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0063",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Mattital Road, DHA Multan",
+            "page": 58,
+            "score": 0.5078
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.08,
+      "cache": "MISS"
+    },
+    {
+      "id": "b13",
+      "question": "How long is a summer semester under the current academic rules?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 28
+        }
+      ],
+      "expect": "8",
+      "response": {
+        "request_id": "bacca32291602269db6fa42ceba8e2fd",
+        "answer": "An 8-week semester.[1/section 19. Rules for Summer Semester / page 3]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0017",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3,
+            "score": 0.8789
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0032",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6. Rules for Summer Semester",
+            "page": 28,
+            "score": 0.8695
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0018",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3,
+            "score": 0.7858
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0002",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "Academic Year of the University",
+            "page": 1,
+            "score": 0.773
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0006",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Year",
+            "page": 7,
+            "score": 0.7572
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 31.6,
+      "cache": "MISS"
+    },
+    {
+      "id": "b06",
+      "question": "What minimum SGPA is required for the Dean's List of Honors?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        }
+      ],
+      "expect": "3.50",
+      "response": {
+        "request_id": "6955beda322b8e76d1c6406dd2dee889",
+        "answer": "3.50 [source / section]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0010",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2,
+            "score": 0.8648
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0034",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Dean's List of Honors",
+            "page": 31,
+            "score": 0.8601
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.792
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.7705
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0009",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "The Grade Point Average (GPA)",
+            "page": 1,
+            "score": 0.7223
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 30.42,
+      "cache": "MISS"
+    },
+    {
+      "id": "b26",
+      "question": "What is the Sunday shuttle timetable from the Islamabad campus to the train station?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "85bba76e31863a9effe1f7c752820ef3",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0059",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 58,
+            "score": 0.6415
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0049",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Islamabad Campus",
+            "page": 40,
+            "score": 0.6354
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0063",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Mattital Road, DHA Multan",
+            "page": 58,
+            "score": 0.6304
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0001",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Chiniot-Faisalabad, Islamabad, Karachi, Lahore, Multan & Peshawar",
+            "page": 1,
+            "score": 0.627
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.6266
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.07,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-direct-01",
+      "question": "What is the last date of course withdrawl?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "expect": "makeup week",
+      "response": {
+        "request_id": "b41b09b3972f90b859024a3e3ab48a61",
+        "answer": "The last day of course withdrawal is the last day of the makeup week of every semester.[1/4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7358
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.6964
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6291
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6265
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6162
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 13.19,
+      "cache": "MISS"
+    },
+    {
+      "id": "b28",
+      "question": "What is the price of a vegetarian lunch in the campus canteen today?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "a2673a4f289b307c0444ff59dd586ec3",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6109
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.5905
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.586
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.5498
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.5495
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.07,
+      "cache": "MISS"
+    },
+    {
+      "id": "b05",
+      "question": "Is the fee refunded for a withdrawn course?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "expect": "not refunded",
+      "response": {
+        "request_id": "3c5acc33b9a79248d06750157d742900",
+        "answer": "Fee is not refunded for a withdrawn course.[1 / 4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.816
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.8001
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7292
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.7065
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6653
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 22.57,
+      "cache": "MISS"
+    },
+    {
+      "id": "b10",
+      "question": "Are shorts allowed under the student dress code?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 12
+        }
+      ],
+      "expect": "shorts",
+      "response": {
+        "request_id": "2702b137140ac59f13a7ca616f499bec",
+        "answer": "No, shorts are not allowed under the student dress code.[1 / 20.1]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0009",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12,
+            "score": 0.7403
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0011",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 14,
+            "score": 0.6971
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0008",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 11,
+            "score": 0.6837
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0006",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 9,
+            "score": 0.6647
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0007",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 10,
+            "score": 0.6599
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 21.39,
+      "cache": "MISS"
+    },
+    {
+      "id": "b20",
+      "question": "What are the minimum SGPA thresholds for the Dean's List and the Rector's List, respectively?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "6a23e5f6d48bfcb9369de773571f10b9",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.7884
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0010",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2,
+            "score": 0.7755
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0034",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Dean's List of Honors",
+            "page": 31,
+            "score": 0.7742
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.6857
+          },
+          {
+            "chunk_id": "grading-page-0001",
+            "source": "grading-page.html",
+            "section": "Description of Grades",
+            "page": 1,
+            "score": 0.6811
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 33.12,
+      "cache": "MISS"
+    },
+    {
+      "id": "b04",
+      "question": "What is the one-time university admission fee?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "expect": "30,000",
+      "response": {
+        "request_id": "7371dcdc6071581999210ae00288561d",
+        "answer": "The one-time university admission fee is Rs 30,000.[1 / Admission Fee]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.787
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6777
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6653
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.6608
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0024",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "29. Readmission of Current Student",
+            "page": 4,
+            "score": 0.65
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 13.93,
+      "cache": "MISS"
+    },
+    {
+      "id": "b25",
+      "question": "How do I book a university hostel room, and what would it cost per month?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "16a602983925efe525eb2599f66074b5",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.6749
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6741
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.65
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.6495
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.6355
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.07,
+      "cache": "MISS"
+    },
+    {
+      "id": "b21",
+      "question": "Can I get back the admission fee if I leave, and is the fee for an individual withdrawn course refundable?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "a78911562bec44b52c236e8385be1726",
+        "answer": "The admission fee is not refundable. The fee for a withdrawn course is not refundable.[Evidence 2, section 1; Evidence 1, section 4.26]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7863
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.7646
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7095
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6831
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6823
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 24.1,
+      "cache": "MISS"
+    },
+    {
+      "id": "b23",
+      "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "expect": "6 years",
+      "response": {
+        "request_id": "12a3f0166b20efdb62b55768d581cd5e",
+        "answer": "Four academic years (8 regular semesters) and a maximum of 6 years, [source / section: grading-page.html, section: Incomplete Course, page: 1, version: 2026, status: current]",
+        "citations": [
+          {
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.723
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.7187
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6894
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.6797
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0029",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Repayment of Study Loan",
+            "page": 22,
+            "score": 0.6794
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 20.93,
+      "cache": "MISS"
+    },
+    {
+      "id": "b17",
+      "question": "May I turn in an entire assessment written by a generative AI tool and claim I wrote it?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 45
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "955b1f814e38e1fa0c73cea2918a7503",
+        "answer": "No [source / section]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 45
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0046",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 45,
+            "score": 0.7477
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0062",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 52,
+            "score": 0.7477
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0069",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "7. Detecting Generative AI Use in Assessments",
+            "page": 58,
+            "score": 0.7441
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0053",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Detecting Generative AI Use in Assessments",
+            "page": 51,
+            "score": 0.744
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0061",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "4. Acceptable Uses of Generative AI Tools",
+            "page": 51,
+            "score": 0.7338
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 50.82,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-abstain-08",
+      "question": "Can we have a breakfast at admin office?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "425d75e0fca6a83509095070baed6a62",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0004",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 6,
+            "score": 0.5666
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0039",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "9. Policy on Retake Examination",
+            "page": 38,
+            "score": 0.5555
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.5549
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0055",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "XI. Policy on Retake Examination",
+            "page": 47,
+            "score": 0.5469
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.5412
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.1,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-hard-01",
+      "question": "What is fee for 1 credit hour and how much credits can we take at max in 1 semester?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 9
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "b3a4555694d0a0b5d9333ecbb0c96af8",
+        "answer": "The fee for 1 credit hour is Rs. 12,000. The maximum credits a student can take in one semester is not specified.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.7857
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.7593
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7564
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.683
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6818
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 30.7,
+      "cache": "MISS"
+    },
+    {
+      "id": "b27",
+      "question": "How many seats are free in the library right now?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "ee1a8625f910a22789fe0ca3c8ac9c41",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0038",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 32,
+            "score": 0.6524
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0037",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 31,
+            "score": 0.6381
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0039",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 33,
+            "score": 0.6249
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.6243
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.5598
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.08,
+      "cache": "MISS"
+    },
+    {
+      "id": "b01",
+      "question": "What minimum CGPA keeps an undergraduate off academic warning?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "expect": "2.00",
+      "response": {
+        "request_id": "7601a6ca8798a62aac6c86718b98bb2e",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.8729
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.8226
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.7923
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.7271
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0031",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Academic Dishonesty",
+            "page": 24,
+            "score": 0.7081
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 17.01,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-direct-07",
+      "question": "Is there any scholarship policy?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 19
+        }
+      ],
+      "expect": "merit scholarship",
+      "response": {
+        "request_id": "863b21907505e3b195cca1044522a43a",
+        "answer": "Yes [1/section Rules for Internal Scholarships]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Rules for Internal Scholarships",
+            "page": 20
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0019",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Rules for Internal Scholarships",
+            "page": 20,
+            "score": 0.7052
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.6997
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0020",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Sindh Government Endowment Board Scholarships",
+            "page": 20,
+            "score": 0.6965
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0055",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "XI. Policy on Retake Examination",
+            "page": 47,
+            "score": 0.6654
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6613
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 14.74,
+      "cache": "MISS"
+    },
+    {
+      "id": "b14",
+      "question": "How much class attendance does clause 1.21 require before any exception?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "expect": "100%",
+      "response": {
+        "request_id": "4dc1a502df6c885ba2d3143b3c35401d",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0009",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Attendance Requirements",
+            "page": 10,
+            "score": 0.73
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0000",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "page": 1,
+            "score": 0.7382
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0036",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 30,
+            "score": 0.6665
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6468
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.6382
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 14.59,
+      "cache": "MISS"
+    },
+    {
+      "id": "b19",
+      "question": "Who approves a course-withdrawal request, and what is the last day to submit it?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "expect": "makeup week",
+      "response": {
+        "request_id": "8eec2050340d3068f8a4d90dd8fccd2d",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.8046
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7652
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.6804
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0044",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Turnitin Reports",
+            "page": 36,
+            "score": 0.6773
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6737
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 22.05,
+      "cache": "MISS"
+    },
+    {
+      "id": "b03",
+      "question": "What percentage of tuition is refunded up to the tenth day of classes?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "expect": "100%",
+      "response": {
+        "request_id": "c4691db48ed9b2c687ee7897dd225487",
+        "answer": "100% [source/section 1 page 1]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.747
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6794
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6664
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.6541
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6487
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 15.03,
+      "cache": "MISS"
+    },
+    {
+      "id": "team-hard-06",
+      "question": "What if a don't pay fee?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 19
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 21
+        }
+      ],
+      "expect": null,
+      "response": {
+        "request_id": "0077c930907da0efb13c7b1323337c66",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6327
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6166
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.5962
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5921
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5913
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.08,
+      "cache": "MISS"
+    },
+    {
+      "id": "b29",
+      "question": "Which local repair shop currently offers a university student discount on laptops?",
+      "type": "abstain",
+      "must_abstain": true,
+      "relevant": [],
+      "expect": null,
+      "response": {
+        "request_id": "e6e8d0b01b6747975512032678c06df7",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.5951
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0048",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "NATIONAL UNIVERSITY OF COMPUTER AND EMERG",
+            "page": 40,
+            "score": 0.5902
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0021",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "ICT Scholarships and Balochistan Endowment Scholarships",
+            "page": 21,
+            "score": 0.5862
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.5821
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0040",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Online Public Access Catalogue (OPAC)",
+            "page": 34,
+            "score": 0.5819
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 0.1,
+      "cache": "MISS"
+    },
+    {
+      "id": "b24",
+      "question": "I think my final exam was marked incorrectly. How much time do I have to request another look once the result comes out?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 27
+        }
+      ],
+      "expect": "seven days",
+      "response": {
+        "request_id": "2486cb2aee7196556b5626dd88b55535",
+        "answer": "seven days [section 5.21 of academic-rules-handbook-jun-2026.pdf]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.7602
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.7574
+          },
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.7199
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0030",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 26,
+            "score": 0.7193
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0029",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 25,
+            "score": 0.6947
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 25.36,
+      "cache": "MISS"
+    },
+    {
+      "id": "b22",
+      "question": "I have been under a 2.00 CGPA for three terms in a row. Am I still enrolled?",
+      "type": "hard",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "expect": "closed",
+      "response": {
+        "request_id": "bdcee5e15415a6f8a51666d20dcbc462",
+        "answer": "No, admission is closed.[3.28]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.7224
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.6858
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0018",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17,
+            "score": 0.6444
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6313
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0015",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "New Admissions",
+            "page": 14,
+            "score": 0.6231
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 32.47,
+      "cache": "MISS"
+    },
+    {
+      "id": "b07",
+      "question": "How soon after the result announcement must a final exam rechecking request be submitted?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 27
+        }
+      ],
+      "expect": "seven days",
+      "response": {
+        "request_id": "1c8deca05bf047a03048053f516b0204",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.8637
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0030",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 26,
+            "score": 0.7106
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.7099
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0029",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 25,
+            "score": 0.6772
+          },
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.6701
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 20.87,
+      "cache": "MISS"
+    },
+    {
+      "id": "b09",
+      "question": "How many grade points is a B+ worth?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "grading-page.html",
+          "page": 1
+        }
+      ],
+      "expect": "3.33",
+      "response": {
+        "request_id": "12e8e67195e020ff989e6551cd35f3b9",
+        "answer": "A B+ is worth 3.33 grade points.[prospectus-2026-academic-rules-and-regulations.pdf / 6]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0005",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1,
+            "score": 0.7202
+          },
+          {
+            "chunk_id": "grading-page-0002",
+            "source": "grading-page.html",
+            "section": "Letter Code Interpretation",
+            "page": 1,
+            "score": 0.6585
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.6551
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0011",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Grade Point Average",
+            "page": 11,
+            "score": 0.6521
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0009",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "The Grade Point Average (GPA)",
+            "page": 1,
+            "score": 0.6482
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 15.22,
+      "cache": "MISS"
+    },
+    {
+      "id": "b15",
+      "question": "What is the campus transfer fee?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "expect": "5,000",
+      "response": {
+        "request_id": "09892f2eb856218aa5ce954984f288d6",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.7265
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6802
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0017",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "New Admissions",
+            "page": 17,
+            "score": 0.6567
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.6534
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6525
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 15.51,
+      "cache": "MISS"
+    },
+    {
+      "id": "b16",
+      "question": "What minimum completed credit hours does the Rector's List rule specify?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "expect": "30",
+      "response": {
+        "request_id": "9ae4a329c487dc6a064eac714ed88990",
+        "answer": "The evidence does not specify a minimum completed credit hours for the Rector's List rule.[1 / 9.1]",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.7303
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.723
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.716
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6907
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.6895
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 20.52,
+      "cache": "MISS"
+    },
+    {
+      "id": "b18",
+      "question": "How much is the refundable security deposit paid at admission?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "expect": "20,000",
+      "response": {
+        "request_id": "fc8e061be85a1ee4dcfa39f962d97f64",
+        "answer": "A refundable security deposit of Rs 20,000 is payable at the time of admission.[1 / 1]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Security Deposit",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0002",
+            "source": "fee-structure-page.html",
+            "section": "Security Deposit",
+            "page": 1,
+            "score": 0.853
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.7177
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.6901
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6652
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.6497
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 16.71,
+      "cache": "MISS"
+    },
+    {
+      "id": "b02",
+      "question": "What happens to admission after three consecutive semesters below the minimum CGPA?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "expect": "closed",
+      "response": {
+        "request_id": "f842aa9ba67ac5a4c448b34860240369",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.7894
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.7672
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7538
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0018",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17,
+            "score": 0.7473
+          },
+          {
+            "chunk_id": "grading-page-0004",
+            "source": "grading-page.html",
+            "section": "Repeating a Course",
+            "page": 1,
+            "score": 0.7294
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 28.43,
+      "cache": "MISS"
+    },
+    {
+      "id": "b08",
+      "question": "For how many semesters can a student request an admission freeze?",
+      "type": "ordinary",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "expect": "2 semesters",
+      "response": {
+        "request_id": "111d52b4ab1b9da89bb490e7b25b2c32",
+        "answer": "A student may request freezing of his/her admission for up to 2 semesters [source / section: academic-rules-handbook-jun-2026.pdf, Freezing of Semester, page: 22].",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0024",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22,
+            "score": 0.8836
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.8413
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0022",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7396
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0013",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "12. Semester Registration",
+            "page": 2,
+            "score": 0.7375
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.7339
+          }
+        ],
+        "provider": "ollama"
+      },
+      "seconds": 33.72,
+      "cache": "MISS"
+    }
+  ]
+}
