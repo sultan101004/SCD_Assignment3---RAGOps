@@ -17,12 +17,36 @@ from uuid import uuid4
 from .config import IndexerSettings
 from .models import Chunk
 
+
 def get_client(settings: IndexerSettings) -> Any:
     import chromadb  # the thin client, from chromadb-client in requirements.txt
     from chromadb.config import Settings as ChromaSettings
 
     return chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port,
                                settings=ChromaSettings(anonymized_telemetry=False))
+
+
+def current_collection(client: Any, name: str) -> Any | None:
+    names = {item if isinstance(item, str) else item.name for item in client.list_collections()}
+    return client.get_collection(name) if name in names else None
+
+
+def read_document(collection: Any, fingerprint: str,
+                  batch_size: int) -> list[tuple[Chunk, list[float]]]:
+    """Recover the indexed chunks and the actual vectors for one unchanged document."""
+    rows: list[tuple[Chunk, list[float]]] = []
+    while True:
+        page = collection.get(where={"document_fingerprint": fingerprint},
+                              include=["documents", "embeddings", "metadatas"],
+                              limit=batch_size, offset=len(rows))
+        for chunk_id, text, vector, meta in zip(
+            page["ids"], page["documents"], page["embeddings"], page["metadatas"], strict=True,
+        ):
+            rows.append((Chunk(chunk_id, text, str(meta["source"]), str(meta["section"]),
+                               int(meta["page"]), str(meta["doc_version"]), bool(meta["superseded"]),
+                               str(meta["doc_id"]), fingerprint), [float(value) for value in vector]))
+        if len(page["ids"]) < batch_size:
+            return rows
 
 
 def index_metadata(settings: IndexerSettings, dimension: int, count: int) -> dict[str, Any]:
@@ -40,12 +64,13 @@ def index_metadata(settings: IndexerSettings, dimension: int, count: int) -> dic
 
 
 def store(chunks: list[Chunk], vectors: list[list[float]], settings: IndexerSettings,
-          client: Any | None = None, *, receipt: dict[str, str] | None = None) -> int:
+          client: Any | None = None, *, receipt: dict[str, str] | None = None,
+          empty_dimension: int | None = None) -> int:
     """Write every chunk with its vector and metadata, and record the embedding model
     and vector dimension in the collection metadata (section 4.4). Return the count."""
     if len(chunks) != len(vectors):
         raise ValueError(f"{len(chunks)} chunks but {len(vectors)} vectors")
-    if not chunks:
+    if not chunks and not empty_dimension:
         raise ValueError("refusing to publish an empty index")
     ids = [c.id for c in chunks]
     if len(set(ids)) != len(ids):
@@ -57,7 +82,8 @@ def store(chunks: list[Chunk], vectors: list[list[float]], settings: IndexerSett
         client.delete_collection(staging)        # leftovers of a Job that died halfway
     except Exception:
         pass
-    meta = index_metadata(settings, len(vectors[0]), len(chunks))
+    dimension = len(vectors[0]) if vectors else (empty_dimension or 0)
+    meta = index_metadata(settings, dimension, len(chunks))
     if receipt:
         meta.update(receipt)
     current_years = [

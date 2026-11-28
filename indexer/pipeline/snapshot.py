@@ -13,6 +13,11 @@ from .config import IndexerSettings
 CorpusEntry = tuple[str, dict[str, object], str | None]
 
 
+def document_signature(file: str, digest: str, doc_id: str, version: str, superseded: bool) -> str:
+    payload = json.dumps([file, digest, doc_id, version, superseded], separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 def capture_corpus(
     root: Path, inputs: Sequence[tuple[Path, Mapping[str, object]]],
 ) -> list[CorpusEntry]:
@@ -32,6 +37,7 @@ def signature(entries: list[CorpusEntry], settings: IndexerSettings) -> str:
     for name in ("corpus_dir", "collection", "chroma_host", "chroma_port", "write_batch_size",
                  "embedding_batch_size", "embedding_attempts", "embedding_timeout_s"):
         del config[name]
-    payload = json.dumps({"format": 1, "inputs": entries, "configuration": config},
+    # Collections from before format 2 lack per-document fingerprints.
+    payload = json.dumps({"format": 2, "inputs": entries, "configuration": config},
                          sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode()).hexdigest()

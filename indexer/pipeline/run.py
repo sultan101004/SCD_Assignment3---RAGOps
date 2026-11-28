@@ -24,14 +24,14 @@ from typing import Any
 
 from .config import IndexerSettings, get_settings
 from .models import Chunk, Document
-from .snapshot import capture_corpus, signature
+from .snapshot import capture_corpus, document_signature, signature
 from .verify import (
     Check,
     check_completeness,
     check_exact_uniqueness,
     check_quality,
     document_sample,
-    normalize_vector,
+    sample_vectors,
     version_key,
 )
 
@@ -157,8 +157,6 @@ def report_path(state: Path) -> Path:
 
 
 def verify_inputs(settings: IndexerSettings) -> VerificationResult:
-    from .embed import embed
-
     threshold = settings.near_duplicate_threshold
     inputs = discover(settings.corpus_dir)
     corpus = Path(settings.corpus_dir).resolve()
@@ -174,12 +172,8 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
             samples.setdefault(candidate.digest,
                                document_sample(candidate.document, settings.document_sample_chars))
 
-    vectors = {}
-    if len(samples) > 1:
-        vectors = {digest: normalize_vector(vector) for digest, vector in
-                   zip(samples, embed(list(samples.values()), settings), strict=True)}
-
     state = state_directory(settings)
+    vectors = sample_vectors(samples, settings, state)
     report = report_path(state)
     run = report.parent
     rows = []
@@ -257,11 +251,9 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
     return VerificationResult(verified, report)
 
 
-def reuse_unchanged_index(settings: IndexerSettings, client: Any, fingerprint: str) -> int | None:
-    names = {item if isinstance(item, str) else item.name for item in client.list_collections()}
-    if settings.collection not in names:
+def reuse_unchanged_index(settings: IndexerSettings, collection: Any, fingerprint: str) -> int | None:
+    if collection is None:
         return None
-    collection = client.get_collection(settings.collection)
     metadata = collection.metadata or {}
     if (metadata.get("corpus_signature") != fingerprint
             or collection.count() != metadata.get("chunks")):
@@ -279,6 +271,10 @@ def reuse_unchanged_index(settings: IndexerSettings, client: Any, fingerprint: s
         return None
     current = report_path(state)
     count = int(metadata["chunks"])
+    for row in data["documents"]:
+        if "chunks_embedded" in row:
+            row["chunks_reused"] += row["chunks_embedded"]
+            row["chunks_embedded"] = 0
     data.update(run_id=current.parent.name, reused_verification_run=previous_run,
                 chunks_embedded=0, chunks_reused=count, index_id=metadata["index_id"])
     current.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -299,39 +295,67 @@ def run_pipeline(settings: IndexerSettings) -> int:
 def update_index(settings: IndexerSettings) -> int:
     from .chunk import chunk, fixed_chunks
     from .embed import embed
-    from .store import get_client, store
+    from .store import current_collection, get_client, read_document, store
 
     corpus = Path(settings.corpus_dir).resolve()
     before = capture_corpus(corpus, discover(settings.corpus_dir))
     client = get_client(settings)
-    reused = reuse_unchanged_index(settings, client, signature(before, settings))
+    live = current_collection(client, settings.collection)
+    reused = reuse_unchanged_index(settings, live, signature(before, settings))
     if reused is not None:
         return reused
 
     verification = verify_inputs(settings)
     documents = verification.documents
-    if not documents:
+    if not documents and live is None:
         raise SystemExit(f"no documents passed verification in {settings.corpus_dir}")
+    data = json.loads(verification.report.read_text(encoding="utf-8"))
+    observed_digests = {row["file"]: row["sha256"] for row in data["documents"]}
+    if observed_digests != {name: digest for name, _, digest in before}:
+        raise RuntimeError("Corpus changed during verification; retry with a stable input snapshot")
+    pipeline_pin = signature([], settings)
+    live_metadata = (live.metadata or {}) if live is not None else {}
+    can_reuse = (live is not None and live_metadata.get("pipeline_signature") == pipeline_pin
+                 and live.count() == live_metadata.get("chunks"))
     all_chunks: list[Chunk] = []
+    new_chunks: list[Chunk] = []
+    vectors_by_id: dict[str, list[float]] = {}
     original_words = 0
-    for doc in documents:
+    accepted = (row for row in data["documents"] if row["status"] == "accepted")
+    splitter = fixed_chunks if settings.chunk_strategy == "fixed" else chunk
+    for doc, row in zip(documents, accepted, strict=True):
+        key = document_signature(row["file"], row["sha256"], row["doc_id"],
+                                 doc.doc_version, doc.superseded)
         original_words += sum(len(p.text.split()) for p in doc.pages)
-        splitter = fixed_chunks if settings.chunk_strategy == "fixed" else chunk
+        existing = read_document(live, key, settings.write_batch_size) if can_reuse else []
+        if existing:
+            all_chunks.extend(piece for piece, _ in existing)
+            vectors_by_id.update((piece.id, vector) for piece, vector in existing)
+            row.update(chunks_embedded=0, chunks_reused=len(existing))
+            log("document chunks reused", doc_id=row["doc_id"], source=doc.source,
+                chunks=len(existing))
+            continue
         pieces = splitter(doc, settings.chunk_size, settings.chunk_overlap)
+        for piece in pieces:
+            piece.doc_id = row["doc_id"]
+            piece.document_fingerprint = key
+        row.update(chunks_embedded=len(pieces), chunks_reused=0)
         log("chunked", source=doc.source, chunks=len(pieces), doc_version=doc.doc_version,
             superseded=doc.superseded, ocr_pages=sum(1 for p in doc.pages if p.ocr))
         all_chunks.extend(pieces)
+        new_chunks.extend(pieces)
     stored_words = sum(len(c.text.split()) for c in all_chunks)
     log("chunking summary", chunks=len(all_chunks), strategy=settings.chunk_strategy,
         chunk_size=settings.chunk_size,
         chunk_overlap=settings.chunk_overlap, original_words=original_words,
         stored_words=stored_words,
         amplification=round(stored_words / max(1, original_words), 3))
-    vectors = embed([c.text for c in all_chunks], settings)
-    data = json.loads(verification.report.read_text(encoding="utf-8"))
-    observed_digests = {row["file"]: row["sha256"] for row in data["documents"]}
-    if observed_digests != {name: digest for name, _, digest in before}:
-        raise RuntimeError("Corpus changed during verification; retry with a stable input snapshot")
+    if len({piece.id for piece in all_chunks}) != len(all_chunks):
+        raise ValueError("duplicate chunk ids: two documents share a file name")
+    if new_chunks:
+        new_vectors = embed([piece.text for piece in new_chunks], settings)
+        vectors_by_id.update((piece.id, vector)
+                             for piece, vector in zip(new_chunks, new_vectors, strict=True))
     moved = {row["file"] for row in data["documents"]
              if row["status"] in {"archived", "quarantined"}}
     expected = [(name, metadata, None if name in moved else digest)
@@ -341,14 +365,19 @@ def update_index(settings: IndexerSettings) -> int:
     after = capture_corpus(corpus, discover(settings.corpus_dir))
     if after != expected:
         raise RuntimeError("Corpus changed during ingestion; retry with a stable input snapshot")
-    count = store(all_chunks, vectors, settings, client=client, receipt={
+    vectors = [vectors_by_id[piece.id] for piece in all_chunks]
+    empty_dimension = live_metadata.get("dimension") if live is not None else None
+    count = store(all_chunks, vectors, settings, client=client, empty_dimension=empty_dimension,
+                  receipt={
         "corpus_signature": signature(after, settings),
+        "pipeline_signature": pipeline_pin,
         "verification_run": verification.report.parent.name,
     })
-    data.update(chunks_embedded=count, chunks_reused=0)
+    reused_count = count - len(new_chunks)
+    data.update(chunks_embedded=len(new_chunks), chunks_reused=reused_count)
     verification.report.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     log("incremental indexing", collection=settings.collection, unchanged=False,
-        chunks_embedded=count, chunks_reused=0)
+        chunks_embedded=len(new_chunks), chunks_reused=reused_count)
     return count
 
 

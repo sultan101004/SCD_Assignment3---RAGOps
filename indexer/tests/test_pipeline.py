@@ -1,8 +1,9 @@
-"""Unit tests for the five pipeline stages. No Chroma, no Ollama: fakes stand in."""
+"""Offline stage tests and opt-in pipeline tests that call a real Ollama model."""
 
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -13,7 +14,6 @@ from pipeline import embed as embed_mod
 from pipeline.chunk import chunk, heading_of, to_blocks
 from pipeline.clean import clean, clean_text, repeating_lines
 from pipeline.config import get_settings
-from pipeline.dummy import fake_vector
 from pipeline.extract import column_splits, extract, html_to_text, table_to_rows
 from pipeline.models import Document, Page
 from pipeline.run import discover, run_pipeline, verify_inputs
@@ -21,6 +21,10 @@ from pipeline.store import store
 from tests.test_starter_dummy import FakeClient
 
 FIXTURES = Path(__file__).resolve().parents[2] / "eval" / "fixtures"
+needs_ollama = pytest.mark.skipif(
+    os.environ.get("RAHBAR_LIVE_TESTS") != "1",
+    reason="Set RAHBAR_LIVE_TESTS=1 and OLLAMA_URL to run against a real Ollama model",
+)
 
 
 # --------------------------------------------------------------------------- extract
@@ -189,6 +193,13 @@ class RenamableCollection:
     def count(self) -> int:
         return len(self.rows)
 
+    def get(self, *, where, include, limit, offset):
+        matches = [(key, row) for key, row in self.rows.items()
+                   if all(row[2].get(name) == value for name, value in where.items())]
+        page = matches[offset:offset + limit]
+        return {"ids": [key for key, _ in page], "documents": [row[0] for _, row in page],
+                "embeddings": [row[1] for _, row in page], "metadatas": [row[2] for _, row in page]}
+
     def modify(self, name: str) -> None:
         self.client.collections[name] = self.client.collections.pop(self.name)
         self.name = name
@@ -218,8 +229,8 @@ def test_store_refuses_mismatched_or_empty_input() -> None:
         store([], [], get_settings(), client=SwapClient())
 
 
+@needs_ollama
 def test_full_pipeline_on_fixtures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import pipeline.embed
     import pipeline.store
 
     client = SwapClient()
@@ -235,8 +246,7 @@ def test_full_pipeline_on_fixtures(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     (corpus / corrupt_name).write_bytes(b"%PDF-1.7\nfile missing all PDF objects")
     monkeypatch.setenv("CORPUS_DIR", str(corpus))
     monkeypatch.setenv("INGEST_STATE_DIR", str(corpus / "_ingestion"))
-    monkeypatch.setattr(pipeline.embed, "embed",
-                        lambda texts, settings: [fake_vector(text, dim=32) for text in texts])
+    monkeypatch.setenv("NEAR_DUPLICATE_THRESHOLD", "1")
     monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
     assert run_pipeline(get_settings()) >= 9
     rows = client.collections["rahbar"].rows.values()
@@ -270,10 +280,10 @@ def test_fixed_chunks_ignore_structure() -> None:
     assert all(c.section.startswith("words ") for c in chunks)
 
 
+@needs_ollama
 def test_exact_duplicate_is_quarantined_and_original_is_indexed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import pipeline.embed
     import pipeline.store
 
     original = "handbook.md"
@@ -290,8 +300,6 @@ def test_exact_duplicate_is_quarantined_and_original_is_indexed(
     monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
     monkeypatch.setenv("INGEST_STATE_DIR", str(state))
     client = SwapClient()
-    monkeypatch.setattr(pipeline.embed, "embed",
-                        lambda texts, settings: [[1.0, 0.0]] * len(texts))
     monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
 
     assert run_pipeline(get_settings()) > 0
@@ -340,17 +348,19 @@ def test_completeness_counts_pages_before_cleaning(
     assert [page.page for page in accepted[0].pages] == [1]
 
 
+@needs_ollama
 def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import pipeline.embed
-
     monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
     monkeypatch.setenv("INGEST_STATE_DIR", str(tmp_path / "_ingestion"))
+    fee_policy = ("Tuition is paid through the student portal before the posted due date. "
+                  "The finance office emails a receipt to the student's university address. "
+                  "Report a duplicate payment and include its transaction reference.")
     files = [
         ("handbook-v1.md", "handbook", "1", "The deadline is Week 10."),
-        ("fees.md", "fees", "1", "Students pay through the portal."),
-        ("fees-rephrased.md", "rephrased", "1", "Students use the portal to pay."),
+        ("fees.md", "fees", "1", fee_policy),
+        ("fees-rephrased.md", "rephrased", "1", fee_policy.replace("posted", "announced")),
         ("handbook-v2.md", "handbook", "2", "The deadline is Week 12."),
     ]
     manifest = []
@@ -359,10 +369,6 @@ def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
         manifest.append({"file": name, "source": "Registrar", "title": name, "doc_id": doc_id,
                          "doc_version": version, "page_count": 1})
     (tmp_path / "_index.json").write_text(json.dumps(manifest), encoding="utf-8")
-    monkeypatch.setattr(pipeline.embed, "embed", lambda texts, settings: [
-        [1.0, 0.0] if "deadline" in text else [0.0, 1.0] for text in texts
-    ])
-
     accepted = verify_inputs(get_settings()).documents
     assert {doc.source for doc in accepted} == {"handbook-v2.md", "fees.md"}
     (report_path,) = (tmp_path / "_ingestion" / "verification").glob("*/report.json")
@@ -376,6 +382,7 @@ def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
     assert near["sha256"] != records["fees.md"]["sha256"]
 
 
+@needs_ollama
 def test_unchanged_rerun_keeps_the_live_collection_and_calls_no_embedder(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -388,8 +395,7 @@ def test_unchanged_rerun_keeps_the_live_collection_and_calls_no_embedder(
     monkeypatch.setenv("INGEST_STATE_DIR", str(corpus / "_ingestion"))
     client = SwapClient()
     monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
-    monkeypatch.setattr(pipeline.embed, "embed",
-                        lambda texts, settings: [fake_vector(text, dim=32) for text in texts])
+    monkeypatch.setenv("NEAR_DUPLICATE_THRESHOLD", "1")
     settings = get_settings()
     count = run_pipeline(settings)
     original = client.get_collection(settings.collection)
@@ -410,3 +416,47 @@ def test_unchanged_rerun_keeps_the_live_collection_and_calls_no_embedder(
     assert report["reused_verification_run"] == run
     assert report["chunks_embedded"] == 0
     assert report["chunks_reused"] == count
+
+
+@needs_ollama
+def test_edit_embeds_one_document_and_deletion_leaves_no_chunks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.store
+
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    entries = [
+        ("handbook.md", "handbook", "# Course withdrawal\n\nWithdraw by Week 10."),
+        ("fees.md", "fees", "# Tuition payment\n\nPay tuition at the finance desk."),
+    ]
+    manifest = []
+    for filename, doc_id, text in entries:
+        (corpus / filename).write_text(text, encoding="utf-8")
+        manifest.append({"file": filename, "doc_id": doc_id, "doc_version": "1",
+                         "title": doc_id, "page_count": 1, "source": "Test fixture"})
+    (corpus / "_index.json").write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setenv("CORPUS_DIR", str(corpus))
+    monkeypatch.setenv("CHROMA_WRITE_BATCH_SIZE", "1")
+    client = SwapClient()
+    monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
+    settings = get_settings()
+
+    assert run_pipeline(settings) == 2
+    before = dict(client.get_collection(settings.collection).rows)
+    (corpus / entries[0][0]).write_text(entries[0][2].replace("Week 10", "Week 12"),
+                                       encoding="utf-8")
+    assert run_pipeline(settings) == 2
+    after = dict(client.get_collection(settings.collection).rows)
+    unchanged_id = next(key for key, row in before.items() if row[2]["doc_id"] == "fees")
+    assert before[unchanged_id] == after[unchanged_id]
+    old_vector = next(row[1] for row in before.values() if row[2]["doc_id"] == "handbook")
+    assert any("Week 12" in text and vector != old_vector for text, vector, _ in after.values())
+    (corpus / entries[1][0]).unlink()
+    assert run_pipeline(settings) == 1
+    assert unchanged_id not in client.get_collection(settings.collection).rows
+    reports = [json.loads(path.read_text()) for path in
+               (corpus / "_ingestion" / "verification").glob("*/report.json")]
+    assert { (report["chunks_embedded"], report["chunks_reused"]) for report in reports } == {
+        (2, 0), (1, 1), (0, 1),
+    }

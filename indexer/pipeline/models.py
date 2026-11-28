@@ -32,13 +32,20 @@ class Chunk:
     page: int
     doc_version: str
     superseded: bool
+    doc_id: str = ""
+    document_fingerprint: str = ""
 
     def metadata(self) -> dict[str, str | int | bool]:
         """Chroma metadata values must be str, int, float or bool."""
-        return {
+        metadata: dict[str, str | int | bool] = {
             "source": self.source,
             "section": self.section,
             "page": self.page,
             "doc_version": self.doc_version,
             "superseded": self.superseded,
         }
+        if self.doc_id:
+            metadata["doc_id"] = self.doc_id
+        if self.document_fingerprint:
+            metadata["document_fingerprint"] = self.document_fingerprint
+        return metadata

@@ -23,7 +23,7 @@ HOST ?= rahbar.local
 API_URL ?= http://$(INGRESS_IP)
 
 .DEFAULT_GOAL := help
-.PHONY: help install test lint dev cluster images apply secret corpus-load index ask fetch eval eval-fixtures check up
+.PHONY: help install test test-live lint dev cluster images apply secret corpus-load index ask fetch eval eval-fixtures check up
 
 help: ## list the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -33,10 +33,13 @@ install: ## create .venv and install the api, indexer and tool dependencies
 	$(BIN)/pip install -q --upgrade pip
 	$(BIN)/pip install -q -r api/requirements-dev.txt -r indexer/requirements-dev.txt
 
-test: ## run the api, indexer and eval tests (stubs only: no cluster, no model, no network)
+test: ## run the API, indexer and eval tests (live model tests are opt-in)
 	cd api && $(BIN)/pytest -q --cov=app --cov-fail-under=60
 	cd indexer && $(BIN)/pytest -q
 	$(BIN)/pytest -q tests
+
+test-live: ## also run the indexer cases with the configured real Ollama embedding model
+	RAHBAR_LIVE_TESTS=1 OLLAMA_URL="$(or $(OLLAMA_URL),http://127.0.0.1:11434)" $(MAKE) test
 
 lint: ## ruff and mypy over everything in Python
 	$(BIN)/ruff check api indexer eval corpus k8s

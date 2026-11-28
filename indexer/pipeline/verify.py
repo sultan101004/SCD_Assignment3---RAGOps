@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import json
+import os
+import re
+import tempfile
 from collections.abc import Mapping
 from dataclasses import dataclass
 from math import hypot
-import re
+from pathlib import Path
 
+from .config import IndexerSettings
 from .models import Document
+from .snapshot import signature
 
 
 @dataclass(frozen=True)
@@ -90,3 +96,34 @@ def normalize_vector(vector: list[float]) -> tuple[float, ...]:
     if not 0 < length < float("inf"):
         raise ValueError("Document embedding must have a finite, non-zero length")
     return tuple(component / length for component in vector)
+
+
+def sample_vectors(samples: dict[str, str], settings: IndexerSettings,
+                   state: Path) -> dict[str, tuple[float, ...]]:
+    """Reuse verification vectors only when the model and sampling settings still match."""
+    from .embed import embed
+
+    if len(samples) < 2:
+        return {}
+    path = state / f"verification-vectors-{signature([], settings)}.json"
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        vectors = {digest: tuple(previous[digest]) for digest in samples if digest in previous}
+    except (OSError, ValueError, TypeError):
+        previous = {}
+        vectors = {}
+    missing = {digest: text for digest, text in samples.items() if digest not in vectors}
+    if missing:
+        vectors.update((digest, normalize_vector(vector)) for digest, vector in
+                       zip(missing, embed(list(missing.values()), settings), strict=True))
+    if missing or set(previous) != set(samples):
+        state.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=state,
+                                         delete=False) as temporary:
+            try:
+                json.dump(vectors, temporary, separators=(",", ":"))
+                temporary.close()
+                os.replace(temporary.name, path)
+            finally:
+                Path(temporary.name).unlink(missing_ok=True)
+    return vectors

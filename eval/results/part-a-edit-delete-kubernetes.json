@@ -1,0 +1,97 @@
+{
+  "context": "rahbar-a3-verify",
+  "collection": "rahbar-a2-f7f8eb61",
+  "initial": {
+    "job": "part-a2-initial-f7f8eb61",
+    "index_id": "20261128T163628Z-766ca202",
+    "embedding_model": "nomic-embed-text",
+    "chunks_embedded": 3,
+    "chunks_reused": 0,
+    "model_embed_batches": 2,
+    "chunks_by_document_id": {
+      "withdrawal": 1,
+      "fee-payment": 1,
+      "lab-equipment": 1
+    },
+    "records": {
+      "withdrawal-v1-0000": {
+        "document_id": "withdrawal",
+        "text": "Course withdrawal\nUndergraduates may withdraw by the end of Week 10. The registrar records a W when the signed form is submitted on time.",
+        "dimensions": 768,
+        "embedding_sha256": "8de2590f212e4c641be005dfc6c6ea2973d61ceb968b974f9266c85f53fc0598"
+      },
+      "fee-payment-0000": {
+        "document_id": "fee-payment",
+        "text": "Fee payment guide\nStudents pay tuition through the student portal before the posted due date. The finance office emails an electronic receipt to the student's university address. Students with an approved installment plan should follow the dates in their plan. Report a duplicate transaction to the finance desk and include the payment reference. Refund requests require the original receipt and the completed withdrawal form. Bank statements are accepted as supporting evidence for an incorrect payment amount.",
+        "dimensions": 768,
+        "embedding_sha256": "ec4df56416e10ccc674f98c83ad8fc9f250fbd89cdfa0058599c7b2176fb197f"
+      },
+      "lab-equipment-0000": {
+        "document_id": "lab-equipment",
+        "text": "Lab equipment\nCheck out a microscope at the lab counter with your student ID. Return it before 4 PM and record damaged equipment.",
+        "dimensions": 768,
+        "embedding_sha256": "b3fa8c42a89a2b6cdc8159b1755af9c15eec656a26b5a2efcaaea8e35793f136"
+      }
+    }
+  },
+  "edited": {
+    "job": "part-a2-edit-f7f8eb61",
+    "index_id": "20261128T163637Z-383d0633",
+    "embedding_model": "nomic-embed-text",
+    "chunks_embedded": 1,
+    "chunks_reused": 2,
+    "model_embed_batches": 2,
+    "chunks_by_document_id": {
+      "withdrawal": 1,
+      "fee-payment": 1,
+      "lab-equipment": 1
+    },
+    "records": {
+      "withdrawal-v1-0000": {
+        "document_id": "withdrawal",
+        "text": "Course withdrawal\nUndergraduates may withdraw by the end of Week 12. The registrar records a W when the signed form is submitted on time.",
+        "dimensions": 768,
+        "embedding_sha256": "1a5283a46ddd587f662deb105ccba2a87d0e4949301e5ccd94ec4fe11ab3d3f2"
+      },
+      "fee-payment-0000": {
+        "document_id": "fee-payment",
+        "text": "Fee payment guide\nStudents pay tuition through the student portal before the posted due date. The finance office emails an electronic receipt to the student's university address. Students with an approved installment plan should follow the dates in their plan. Report a duplicate transaction to the finance desk and include the payment reference. Refund requests require the original receipt and the completed withdrawal form. Bank statements are accepted as supporting evidence for an incorrect payment amount.",
+        "dimensions": 768,
+        "embedding_sha256": "ec4df56416e10ccc674f98c83ad8fc9f250fbd89cdfa0058599c7b2176fb197f"
+      },
+      "lab-equipment-0000": {
+        "document_id": "lab-equipment",
+        "text": "Lab equipment\nCheck out a microscope at the lab counter with your student ID. Return it before 4 PM and record damaged equipment.",
+        "dimensions": 768,
+        "embedding_sha256": "b3fa8c42a89a2b6cdc8159b1755af9c15eec656a26b5a2efcaaea8e35793f136"
+      }
+    }
+  },
+  "deleted": {
+    "job": "part-a2-delete-f7f8eb61",
+    "index_id": "20261128T163645Z-399c4e64",
+    "embedding_model": "nomic-embed-text",
+    "chunks_embedded": 0,
+    "chunks_reused": 2,
+    "model_embed_batches": 0,
+    "chunks_by_document_id": {
+      "withdrawal": 1,
+      "fee-payment": 1,
+      "lab-equipment": 0
+    },
+    "records": {
+      "withdrawal-v1-0000": {
+        "document_id": "withdrawal",
+        "text": "Course withdrawal\nUndergraduates may withdraw by the end of Week 12. The registrar records a W when the signed form is submitted on time.",
+        "dimensions": 768,
+        "embedding_sha256": "1a5283a46ddd587f662deb105ccba2a87d0e4949301e5ccd94ec4fe11ab3d3f2"
+      },
+      "fee-payment-0000": {
+        "document_id": "fee-payment",
+        "text": "Fee payment guide\nStudents pay tuition through the student portal before the posted due date. The finance office emails an electronic receipt to the student's university address. Students with an approved installment plan should follow the dates in their plan. Report a duplicate transaction to the finance desk and include the payment reference. Refund requests require the original receipt and the completed withdrawal form. Bank statements are accepted as supporting evidence for an incorrect payment amount.",
+        "dimensions": 768,
+        "embedding_sha256": "ec4df56416e10ccc674f98c83ad8fc9f250fbd89cdfa0058599c7b2176fb197f"
+      }
+    }
+  }
+}

@@ -147,8 +147,21 @@ Run `make index` again with the same corpus and settings to exercise the unchang
 path. The Job compares the current corpus fingerprint with the receipt stored on the
 live Chroma collection. When they match, it keeps that collection and records
 `chunks_embedded=0` and the reused chunk count. The new verification report links to
-the previous run. Changing a file, its declared metadata, or an indexing setting
-causes a fresh build.
+the previous run. When a document changes, the Job embeds that document's new
+chunks and reads the other vectors already stored in Chroma. The Job assembles the
+next searchable index in a staging collection before switching to it. A deleted
+document contributes zero chunks to the next index. The first run after upgrading
+an older collection rebuilds its chunks once to record per-document fingerprints.
+
+Use `make test-live OLLAMA_URL=http://127.0.0.1:11434` to run the pipeline tests
+with embeddings from the configured Ollama model. For evidence from actual
+Kubernetes Jobs and Chroma, run the following with a fresh indexer image already
+loaded in the selected cluster and an Ollama URL reachable from its pods:
+
+```bash
+python scripts/evidence/part-a2.py --context "$KUBE_CONTEXT" --image "rahbar-indexer:$TAG" \
+  --ollama-url "$OLLAMA_URL" --out eval/results/part-a-edit-delete-kubernetes.json
+```
 
 ## API
 
