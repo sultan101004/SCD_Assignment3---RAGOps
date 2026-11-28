@@ -460,3 +460,38 @@ def test_edit_embeds_one_document_and_deletion_leaves_no_chunks(
     assert { (report["chunks_embedded"], report["chunks_reused"]) for report in reports } == {
         (2, 0), (1, 1), (0, 1),
     }
+
+
+@needs_ollama
+def test_rollback_restores_archived_bytes_and_keeps_the_choice_on_rerun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.store
+
+    state = tmp_path / "_ingestion"
+    monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(state))
+    client = SwapClient()
+    monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
+    manifest = []
+    for version, week in (("1", 10), ("2", 12)):
+        filename = f"withdrawal-v{version}.md"
+        (tmp_path / filename).write_text(f"# Withdrawal\n\nWithdraw by Week {week}.", encoding="utf-8")
+        manifest.append({"file": filename, "doc_id": "withdrawal", "doc_version": version,
+                         "title": "Withdrawal", "source": "Test fixture", "page_count": 1,
+                         "superseded": version == "1"})
+    (tmp_path / "_index.json").write_text(json.dumps(manifest), encoding="utf-8")
+    settings = get_settings()
+    assert run_pipeline(settings) == 1
+    assert not (tmp_path / "withdrawal-v1.md").exists()
+    archived, = (state / "archive").glob("*/withdrawal-v1.md")
+
+    assert run_pipeline(settings, ("withdrawal", "1")) == 1
+    restored = client.get_collection(settings.collection)
+    text, _, metadata = next(iter(restored.rows.values()))
+    assert "Week 10" in text and metadata["doc_version"] == "1" and not metadata["superseded"]
+    assert (tmp_path / "withdrawal-v1.md").read_bytes() == archived.read_bytes()
+    assert not (tmp_path / "withdrawal-v2.md").exists()
+    assert list((state / "archive").glob("*/withdrawal-v2.md"))
+    assert run_pipeline(settings) == 1
+    assert client.get_collection(settings.collection) is restored

@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import fcntl
-import hashlib
 import json
 import os
 import sys
@@ -22,9 +21,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from .archive import ArchivedEdition, find_edition, restore_file, save_selections, selections
 from .config import IndexerSettings, get_settings
 from .models import Chunk, Document
-from .snapshot import capture_corpus, document_signature, signature
+from .snapshot import capture_corpus, document_signature, file_sha256, signature
 from .verify import (
     Check,
     check_completeness,
@@ -52,6 +52,10 @@ class Candidate:
 class VerificationResult:
     documents: list[Document]
     report: Path
+
+
+class RestoreRejected(ValueError):
+    """The restored file failed current verification."""
 
 
 def log(msg: str, **fields: object) -> None:
@@ -113,16 +117,19 @@ def discover(corpus_dir: str) -> list[tuple[Path, Mapping[str, object]]]:
     return found
 
 
+def declared_version(metadata: Mapping[str, object]) -> str:
+    for key in ("doc_version", "version", "date"):
+        declared = metadata.get(key)
+        if isinstance(declared, str) and declared.strip().lower() not in {"", "unknown"}:
+            return declared.strip()
+    return "unknown"
+
+
 def scan_candidate(path: Path, metadata: Mapping[str, object], settings: IndexerSettings) -> Candidate:
     from .clean import clean
     from .extract import ExtractionUnavailable, extract
 
-    version = "unknown"
-    for key in ("doc_version", "version", "date"):
-        declared = metadata.get(key)
-        if isinstance(declared, str) and declared.strip().lower() not in {"", "unknown"}:
-            version = declared.strip()
-            break
+    version = declared_version(metadata)
     declared_id = metadata.get("doc_id")
     doc_id = declared_id.strip() if isinstance(declared_id, str) else ""
     superseded = str(metadata.get("superseded", False)).lower() == "true"
@@ -130,8 +137,7 @@ def scan_candidate(path: Path, metadata: Mapping[str, object], settings: Indexer
     extraction_error = None
     digest = None
     try:
-        with path.open("rb") as source:
-            digest = hashlib.file_digest(source, "sha256").hexdigest()
+        digest = file_sha256(path)
         document = extract(str(path), version, superseded, settings)
     except (ExtractionUnavailable, ImportError):
         raise
@@ -156,7 +162,8 @@ def report_path(state: Path) -> Path:
     return Path(tempfile.mkdtemp(prefix=f"{timestamp}-", dir=directory)) / "report.json"
 
 
-def verify_inputs(settings: IndexerSettings) -> VerificationResult:
+def verify_inputs(settings: IndexerSettings, restored: Mapping[str, str] | None = None, *,
+                  required: ArchivedEdition | None = None) -> VerificationResult:
     threshold = settings.near_duplicate_threshold
     inputs = discover(settings.corpus_dir)
     corpus = Path(settings.corpus_dir).resolve()
@@ -173,35 +180,48 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
                                document_sample(candidate.document, settings.document_sample_chars))
 
     state = state_directory(settings)
+    restored = selections(state) if restored is None else restored
     vectors = sample_vectors(samples, settings, state)
     report = report_path(state)
     run = report.parent
     rows = []
     verified = []
+    moves: list[tuple[Path, Path]] = []
     originals_by_hash: dict[str, str] = {}
     active_by_id: dict[str, Candidate] = {}
-    candidates = (candidate for group in groups.values()
-                  for candidate in sorted(group, key=lambda item: item.revision, reverse=True))
+    candidates = (candidate for group in groups.values() for candidate in sorted(
+        group, key=lambda item: (restored.get(item.doc_id) == item.version, item.revision),
+        reverse=True,
+    ))
+    accepted_restore = False
     for candidate in candidates:
         path = candidate.path
         digest = candidate.digest
         relative_path = path.relative_to(corpus)
         active = active_by_id.get(candidate.doc_id)
+        preferred = restored.get(candidate.doc_id)
+        selected = preferred == candidate.version
+        selected_active = active is not None and preferred == active.version
         archive = (active is not None and bool(candidate.revision)
-                   and candidate.revision < active.revision)
+                   and (candidate.revision < active.revision
+                        or (selected_active and candidate.revision != active.revision)))
         recency = Check(True, "No newer accepted version")
         if candidate.doc_id and not candidate.revision:
             recency = Check(False, "Use a numeric version or ISO-style date for a named document")
         elif archive and active is not None:
-            recency = Check(True, f"Superseded by {active.version}; archive this version")
+            reason = (f"Version {active.version} was restored; archive this version"
+                      if selected_active else f"Superseded by {active.version}; archive this version")
+            recency = Check(True, reason)
         elif active is not None and active.digest != digest:
             recency = Check(False, f"Different contents for the same document version {candidate.version}")
+        elif selected:
+            recency = Check(True, f"Version {candidate.version} selected by rollback")
 
         original = originals_by_hash.get(digest) if digest is not None else None
         uniqueness = check_exact_uniqueness(digest, original)
         similarity = None
         if archive and active is not None:
-            uniqueness = Check(True, f"Older version of {candidate.doc_id}; retained in the archive")
+            uniqueness = Check(True, f"Alternate version of {candidate.doc_id}; retained in the archive")
         elif uniqueness.passed and digest is not None and digest in vectors and originals_by_hash:
             vector = vectors[digest]
             similarity, closest = max(
@@ -220,6 +240,13 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
         passed = all(check.passed for check in (candidate.quality, candidate.completeness,
                                                uniqueness, recency))
         if passed and not archive and candidate.document is not None and digest is not None:
+            if selected:
+                candidate.document.superseded = False
+                row["restored"] = True
+            if (required and selected and candidate.doc_id == required.doc_id
+                    and candidate.version == required.version
+                    and str(relative_path) == required.file and digest == required.sha256):
+                accepted_restore = True
             verified.append(candidate.document)
             originals_by_hash[digest] = str(relative_path)
             if candidate.doc_id:
@@ -228,8 +255,7 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
         elif path.is_file():
             folder = "archive" if passed and archive else "quarantine"
             destination = state / folder / run.name / relative_path
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            path.rename(destination)
+            moves.append((path, destination))
             if folder == "archive":
                 row.update(status="archived", archive_path=str(destination))
             else:
@@ -237,11 +263,20 @@ def verify_inputs(settings: IndexerSettings) -> VerificationResult:
         else:
             row["status"] = "unavailable"
         rows.append(row)
+
+    if required and not accepted_restore:
+        raise RestoreRejected(f"Archived edition failed verification: {required.doc_id} "
+                              f"version {required.version}")
+    for source, destination in moves:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(destination)
+    for row in rows:
         log("document verification", **row)
 
     report.write_text(json.dumps({"run_id": run.name, "near_duplicate_threshold": threshold,
                                   "max_damaged_text_fraction": settings.max_damaged_fraction,
                                   "document_sample_chars": settings.document_sample_chars,
+                                  "restored_versions": dict(restored),
                                   "documents": rows}, indent=2) + "\n",
                       encoding="utf-8")
     log("verification report", path=str(report), accepted=len(verified),
@@ -284,15 +319,40 @@ def reuse_unchanged_index(settings: IndexerSettings, collection: Any, fingerprin
     return count
 
 
-def run_pipeline(settings: IndexerSettings) -> int:
+def run_pipeline(settings: IndexerSettings, restore: tuple[str, str] | None = None) -> int:
     state = state_directory(settings)
     state.mkdir(parents=True, exist_ok=True)
     with (state / "ingestion.lock").open("a", encoding="utf-8") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return update_index(settings)
+        restored = selections(state)
+        if restore is None:
+            return update_index(settings, restored)
+
+        edition = find_edition(state, *restore)
+        corpus = Path(settings.corpus_dir).resolve()
+        target = corpus / edition.file
+        manifest = corpus / "_index.json"
+        if manifest.exists():
+            metadata = dict(discover(settings.corpus_dir)).get(target)
+            if (metadata is None or str(metadata.get("doc_id", "")).strip() != edition.doc_id
+                    or declared_version(metadata) != edition.version):
+                raise ValueError(f"{edition.file} must remain declared with document ID "
+                                 f"{edition.doc_id} and version {edition.version} in {manifest}")
+        created = restore_file(edition, corpus)
+        restored[edition.doc_id] = edition.version
+        try:
+            count = update_index(settings, restored, required=edition)
+        except RestoreRejected:
+            if created and file_sha256(target) == edition.sha256:
+                target.unlink()
+            raise
+        log("archive restored", doc_id=edition.doc_id, version=edition.version,
+            source=edition.file, archive_run=edition.report)
+        return count
 
 
-def update_index(settings: IndexerSettings) -> int:
+def update_index(settings: IndexerSettings, restored: dict[str, str], *,
+                 required: ArchivedEdition | None = None) -> int:
     from .chunk import chunk, fixed_chunks
     from .embed import embed
     from .store import current_collection, get_client, read_document, store
@@ -301,11 +361,13 @@ def update_index(settings: IndexerSettings) -> int:
     before = capture_corpus(corpus, discover(settings.corpus_dir))
     client = get_client(settings)
     live = current_collection(client, settings.collection)
-    reused = reuse_unchanged_index(settings, live, signature(before, settings))
+    reused = reuse_unchanged_index(settings, live, signature(before, settings, restored))
     if reused is not None:
         return reused
 
-    verification = verify_inputs(settings)
+    verification = verify_inputs(settings, restored, required=required)
+    if required:
+        save_selections(state_directory(settings), restored)
     documents = verification.documents
     if not documents and live is None:
         raise SystemExit(f"no documents passed verification in {settings.corpus_dir}")
@@ -369,7 +431,7 @@ def update_index(settings: IndexerSettings) -> int:
     empty_dimension = live_metadata.get("dimension") if live is not None else None
     count = store(all_chunks, vectors, settings, client=client, empty_dimension=empty_dimension,
                   receipt={
-        "corpus_signature": signature(after, settings),
+        "corpus_signature": signature(after, settings, restored),
         "pipeline_signature": pipeline_pin,
         "verification_run": verification.report.parent.name,
     })
@@ -383,7 +445,10 @@ def update_index(settings: IndexerSettings) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the RAHBAR index, then exit.")
-    parser.add_argument("--dummy", action="store_true", help="write three fake chunks")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--dummy", action="store_true", help="write three fake chunks")
+    options.add_argument("--restore-doc", nargs=2, metavar=("DOC_ID", "VERSION"),
+                         help="restore an archived edition and make it searchable")
     args = parser.parse_args()
     settings = get_settings()
     log("indexer starting", dummy=args.dummy, embed_model=settings.embed_model,
@@ -397,7 +462,8 @@ def main() -> int:
 
             count = write_dummy_index(settings, get_client(settings))
         else:
-            count = run_pipeline(settings)
+            restore = (args.restore_doc[0], args.restore_doc[1]) if args.restore_doc else None
+            count = run_pipeline(settings, restore)
     except NotImplementedError as exc:
         log("indexer stage not implemented yet", error=str(exc))
         return 2

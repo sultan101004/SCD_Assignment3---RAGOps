@@ -163,6 +163,24 @@ python scripts/evidence/part-a2.py --context "$KUBE_CONTEXT" --image "rahbar-ind
   --ollama-url "$OLLAMA_URL" --out eval/results/part-a-edit-delete-kubernetes.json
 ```
 
+### Restore an archived edition
+
+Run a new ingestion Job from the existing CronJob template and set the indexer
+container arguments to `["--restore-doc", "<doc-id>", "<version>"]`. Keep the
+archived edition's declaration in `_index.json` when using a manifest. The Job
+checks the archived file against its recorded SHA-256, copies it back to the
+corpus, and makes it the selected edition. The displaced edition is archived.
+The selection persists for subsequent ingestion runs on the same corpus volume.
+Use the same command with another archived version to switch again.
+
+To reproduce the controlled Week 12 to Week 10 example on Kubernetes:
+
+```bash
+python scripts/evidence/part-a2.py --case rollback --context "$KUBE_CONTEXT" \
+  --image "rahbar-indexer:$TAG" --ollama-url "$OLLAMA_URL" \
+  --out eval/results/part-a-rollback-kubernetes.json
+```
+
 ## API
 
 | Method | Path | Purpose |
