@@ -1,0 +1,30 @@
+{"id": "p01", "label": "paraphrase", "left": "The deadline to withdraw from a course is the last day of makeup week.", "right": "Students may withdraw from a course through the end of makeup week."}
+{"id": "p02", "label": "paraphrase", "left": "Tuition must be paid before the semester starts.", "right": "Settle the tuition bill before the beginning of the term."}
+{"id": "p03", "label": "paraphrase", "left": "A minimum CGPA of 2.00 avoids an academic warning.", "right": "Students need an overall GPA of at least 2.00 to stay off academic warning."}
+{"id": "p04", "label": "paraphrase", "left": "An undergraduate may request to freeze admission for up to two semesters.", "right": "Students can apply to pause their undergraduate enrollment for at most two terms."}
+{"id": "p05", "label": "paraphrase", "left": "A final exam rechecking request must be filed within seven days of the result announcement.", "right": "Students have one week after final exam results are announced to request a recheck."}
+{"id": "p06", "label": "paraphrase", "left": "A B+ grade is worth 3.33 grade points.", "right": "The grade-point value of a B plus is 3.33."}
+{"id": "p07", "label": "paraphrase", "left": "Smoking is prohibited on all university campuses.", "right": "Students may not smoke anywhere on university grounds."}
+{"id": "p08", "label": "paraphrase", "left": "Shorts and sleeveless shirts are prohibited under the dress code.", "right": "The student clothing rules forbid wearing shorts or tops without sleeves."}
+{"id": "p09", "label": "paraphrase", "left": "The tuition refund is 100 percent up to the tenth day of classes.", "right": "Students qualify for a full tuition refund through day ten after classes begin."}
+{"id": "p10", "label": "paraphrase", "left": "The regular undergraduate course load follows the study plan.", "right": "An undergraduate normally takes the courses prescribed by the degree plan."}
+{"id": "p11", "label": "paraphrase", "left": "The campus transfer fee is Rs. 5,000.", "right": "Changing to another campus costs five thousand rupees."}
+{"id": "p12", "label": "paraphrase", "left": "The summer semester lasts eight weeks.", "right": "Summer term runs for a period of eight weeks."}
+{"id": "p13", "label": "paraphrase", "left": "Admission is automatically closed after three consecutive semesters below a CGPA of 2.00.", "right": "Enrollment ends automatically if the cumulative GPA stays under 2.00 for three terms in a row."}
+{"id": "p14", "label": "paraphrase", "left": "The Head of Department must approve a request to withdraw from a course.", "right": "Course withdrawal requests require approval from the department head."}
+{"id": "p15", "label": "paraphrase", "left": "The admission fee is paid once at the time of admission.", "right": "Students pay the admission charge a single time when they enroll."}
+{"id": "u01", "label": "unrelated", "left": "The deadline to withdraw from a course is the last day of makeup week.", "right": "A rain gauge collects precipitation in a calibrated cylinder."}
+{"id": "u02", "label": "unrelated", "left": "Tuition must be paid before the semester starts.", "right": "A healthy sourdough starter bubbles as yeast ferments the flour."}
+{"id": "u03", "label": "unrelated", "left": "A minimum CGPA of 2.00 avoids an academic warning.", "right": "The spacecraft adjusted its orbit using a short engine burn."}
+{"id": "u04", "label": "unrelated", "left": "An undergraduate may request to freeze admission for up to two semesters.", "right": "Composting introduces organic matter into garden soil."}
+{"id": "u05", "label": "unrelated", "left": "A final exam rechecking request must be filed within seven days of the result announcement.", "right": "Soprano and alto voices sing different parts in a choir."}
+{"id": "u06", "label": "unrelated", "left": "A B+ grade is worth 3.33 grade points.", "right": "Sharks detect weak electrical signals from nearby prey."}
+{"id": "u07", "label": "unrelated", "left": "Smoking is prohibited on all university campuses.", "right": "Each chess player moves a knight in an L-shaped pattern."}
+{"id": "u08", "label": "unrelated", "left": "Shorts and sleeveless shirts are prohibited under the dress code.", "right": "Fresh citrus zest adds aroma to a lemon cake."}
+{"id": "u09", "label": "unrelated", "left": "The tuition refund is 100 percent up to the tenth day of classes.", "right": "Migratory birds often use landmarks to navigate."}
+{"id": "u10", "label": "unrelated", "left": "The regular undergraduate course load follows the study plan.", "right": "Basalt forms rapidly when lava cools at the surface."}
+{"id": "u11", "label": "unrelated", "left": "The campus transfer fee is Rs. 5,000.", "right": "The antenna receives radio signals from a remote transmitter."}
+{"id": "u12", "label": "unrelated", "left": "The summer semester lasts eight weeks.", "right": "A camera tripod keeps the lens steady during a long exposure."}
+{"id": "u13", "label": "unrelated", "left": "Admission is automatically closed after three consecutive semesters below a CGPA of 2.00.", "right": "The reef shelters young fish from larger predators."}
+{"id": "u14", "label": "unrelated", "left": "The Head of Department must approve a request to withdraw from a course.", "right": "A raincoat has a waterproof outer layer."}
+{"id": "u15", "label": "unrelated", "left": "The admission fee is paid once at the time of admission.", "right": "The loom interlaces threads to produce fabric."}

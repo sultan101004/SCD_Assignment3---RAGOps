@@ -207,6 +207,17 @@ reports remaining requirements:
 python eval/run_eval.py --audit-golden --golden eval/golden.jsonl
 ```
 
+Run the embedding module check to compare [paraphrase and unrelated pairs](eval/embedding_pairs.jsonl),
+time actual indexed chunks, and re-embed the same chunk twice through separate Ollama requests:
+
+```bash
+python eval/embedding_eval.py --timing-collection rahbar-part-b-baseline --seed 42
+```
+
+This command uses the indexer's embedding model, document prefix, and batch size.
+The reported milliseconds per chunk are the elapsed time for a warm batch divided
+by its chunk count. Without `--timing-collection`, it times the pair texts instead.
+
 Run the retrieval check from an environment that can reach the configured
 Chroma collection and Ollama endpoint (for example, from the API image). It
 compares the clean questions against the same questions with seeded typos and writes
