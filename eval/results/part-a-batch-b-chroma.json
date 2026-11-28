@@ -1,0 +1,20 @@
+{
+  "collection": "rahbar",
+  "verification_run_id": "20261128T160312Z-zj38ebng",
+  "total_chunks": 7,
+  "chunks_by_file": {
+    "withdrawal-v2.md": 1,
+    "withdrawal-v1.md": 0,
+    "fee-payment.md": 1,
+    "lab-equipment.md": 1,
+    "copy-fee-payment.md": 0,
+    "copy-lab-equipment.md": 0,
+    "fee-payment-rephrased.md": 0,
+    "corrupt-handbook.pdf": 0,
+    "missing-title.md": 0,
+    "injection-fixture.md": 1,
+    "library-loans.md": 1,
+    "sports-booking.md": 1,
+    "shuttle-route.md": 1
+  }
+}

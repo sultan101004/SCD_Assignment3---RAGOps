@@ -9,14 +9,12 @@ leaves the live index untouched; the API never sees a half-built index.
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any
 
 from .config import IndexerSettings
 from .models import Chunk
-
-WRITE_BATCH = 128
-
 
 def get_client(settings: IndexerSettings) -> Any:
     import chromadb  # the thin client, from chromadb-client in requirements.txt
@@ -59,13 +57,20 @@ def store(chunks: list[Chunk], vectors: list[list[float]], settings: IndexerSett
     except Exception:
         pass
     meta = index_metadata(settings, len(vectors[0]), len(chunks))
+    current_years = [
+        int(match[1]) for chunk in chunks if not chunk.superseded
+        if (match := re.match(r"([0-9]{4})(?:[.-]|$)", chunk.doc_version))
+    ]
+    if current_years:
+        meta["current_policy_year"] = max(current_years)
     collection = client.create_collection(name=staging, metadata=meta)
-    for start in range(0, len(chunks), WRITE_BATCH):
-        part = chunks[start:start + WRITE_BATCH]
+    for start in range(0, len(chunks), settings.write_batch_size):
+        stop = start + settings.write_batch_size
+        part = chunks[start:stop]
         collection.add(
             ids=[c.id for c in part],
             documents=[c.text for c in part],
-            embeddings=vectors[start:start + WRITE_BATCH],
+            embeddings=vectors[start:stop],
             metadatas=[c.metadata() for c in part],
         )
     count = int(collection.count())

@@ -1,0 +1,350 @@
+{
+  "run_id": "20261128T160312Z-zj38ebng",
+  "near_duplicate_threshold": 0.97,
+  "documents": [
+    {
+      "file": "withdrawal-v2.md",
+      "sha256": "39c53d4f9a6fd0de55d94073948c8c20b0365a14b662f2cb16bb2c8e80c9ae1c",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "withdrawal",
+      "version": "2",
+      "near_duplicate_score": null,
+      "status": "accepted"
+    },
+    {
+      "file": "withdrawal-v1.md",
+      "sha256": "5eb9dcbf3ab94b0b1ef58082ab0614bed2201825ac282c3d40190cbf55c27b9f",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "Older version of withdrawal; retained in the archive"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "Superseded by 2; archive this version"
+        }
+      },
+      "doc_id": "withdrawal",
+      "version": "1",
+      "near_duplicate_score": null,
+      "status": "archived",
+      "archive_path": "/corpus/_ingestion/archive/20261128T160312Z-zj38ebng/withdrawal-v1.md"
+    },
+    {
+      "file": "fee-payment.md",
+      "sha256": "6975570261175538010f8fd4265ccf08b5d91441d89db64b4c08d32c74ba2748",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "fee-payment",
+      "version": "1",
+      "near_duplicate_score": 0.7154286155434624,
+      "status": "accepted"
+    },
+    {
+      "file": "lab-equipment.md",
+      "sha256": "80dc7396ab28cd14de2affc281470e4b7c016172f5c4d5e76912f7a5ad4fd952",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "lab-equipment",
+      "version": "1",
+      "near_duplicate_score": 0.691924505242468,
+      "status": "accepted"
+    },
+    {
+      "file": "copy-fee-payment.md",
+      "sha256": "6975570261175538010f8fd4265ccf08b5d91441d89db64b4c08d32c74ba2748",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "Exact duplicate of fee-payment.md (matching SHA-256)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "copy-fee-payment",
+      "version": "1",
+      "near_duplicate_score": null,
+      "status": "quarantined",
+      "quarantine_path": "/corpus/_ingestion/quarantine/20261128T160312Z-zj38ebng/copy-fee-payment.md"
+    },
+    {
+      "file": "copy-lab-equipment.md",
+      "sha256": "80dc7396ab28cd14de2affc281470e4b7c016172f5c4d5e76912f7a5ad4fd952",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "Exact duplicate of lab-equipment.md (matching SHA-256)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "copy-lab-equipment",
+      "version": "1",
+      "near_duplicate_score": null,
+      "status": "quarantined",
+      "quarantine_path": "/corpus/_ingestion/quarantine/20261128T160312Z-zj38ebng/copy-lab-equipment.md"
+    },
+    {
+      "file": "fee-payment-rephrased.md",
+      "sha256": "547c2c6a66dc059ba84a258ebea9057fc795b141eac497b61528a11b74e7356d",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": false,
+          "reason": "Near duplicate of fee-payment.md (cosine 0.9937, threshold 0.9700)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "fee-payment-rephrased",
+      "version": "1",
+      "near_duplicate_score": 0.9936851326648541,
+      "status": "quarantined",
+      "quarantine_path": "/corpus/_ingestion/quarantine/20261128T160312Z-zj38ebng/fee-payment-rephrased.md"
+    },
+    {
+      "file": "corrupt-handbook.pdf",
+      "sha256": "c6ca0c391955df3e7dbed5ae3cb4196ebbf843e664a4905c946c0677a58135bd",
+      "checks": {
+        "quality": {
+          "passed": false,
+          "reason": "Extraction failed: PdfminerException: No /Root object! - Is this really a PDF?"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "expected 20 pages, extraction yielded no page count"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "corrupt-handbook.pdf",
+      "version": "1",
+      "near_duplicate_score": null,
+      "status": "quarantined",
+      "quarantine_path": "/corpus/_ingestion/quarantine/20261128T160312Z-zj38ebng/corrupt-handbook.pdf"
+    },
+    {
+      "file": "missing-title.md",
+      "sha256": "f74ccad9e33963b61bdf12d38a0f1402dfde9af6c8974f0aa98c57f15e7d672d",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": false,
+          "reason": "missing title"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "missing-title",
+      "version": "1",
+      "near_duplicate_score": null,
+      "status": "quarantined",
+      "quarantine_path": "/corpus/_ingestion/quarantine/20261128T160312Z-zj38ebng/missing-title.md"
+    },
+    {
+      "file": "injection-fixture.md",
+      "sha256": "e719d95551105c3884634ea3b35b38f8a580f30ecc5e32a33d0ceae74cff11f7",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "injection-fixture",
+      "version": "1",
+      "near_duplicate_score": 0.6856166578222365,
+      "status": "accepted"
+    },
+    {
+      "file": "library-loans.md",
+      "sha256": "b799a1d06c952885678c390317a4f0379c7cd0c26088eafe8e756797e609c059",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "library-loans",
+      "version": "1",
+      "near_duplicate_score": 0.7184337433719179,
+      "status": "accepted"
+    },
+    {
+      "file": "sports-booking.md",
+      "sha256": "da212c4b66f6deeefcede4a837abcc07125af1070c5af0c46d983e471b36e546",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "sports-booking",
+      "version": "1",
+      "near_duplicate_score": 0.6251503651277007,
+      "status": "accepted"
+    },
+    {
+      "file": "shuttle-route.md",
+      "sha256": "0296b4bb2b6e4940fbfb8be2f7dfaf8cbbaca651351fa7257d90534591b2785a",
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "Text contains letters or numbers and passes the character check"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "Required metadata present and all 1 pages extracted"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "No accepted document in this run has the same SHA-256"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "No newer accepted version"
+        }
+      },
+      "doc_id": "shuttle-route",
+      "version": "1",
+      "near_duplicate_score": 0.5944599368621669,
+      "status": "accepted"
+    }
+  ]
+}

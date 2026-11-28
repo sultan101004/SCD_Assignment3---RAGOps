@@ -5,12 +5,13 @@ from __future__ import annotations
 
 import re
 
+from ..config import DEFAULT_CONTACT, DEFAULT_CORPUS
 from ..schemas import Answer, Citation, Passage
 
-ABSTAIN_TEXT = ("I could not find this in the FAST-NUCES documents I have indexed, so I "
-                "cannot answer it reliably. Please check with the Academic Office.")
+ABSTAIN_TEXT = ("I could not find this in the {corpus} documents I have indexed, so I "
+                "cannot answer it reliably. Please check with {contact}.")
 UNVERIFIED_TEXT = ("I found related passages, but I could not produce an answer whose sources "
-                   "I can verify, so I will not guess. Please check with the Academic Office.")
+                   "I can verify, so I will not guess. Please check with {contact}.")
 FALLBACK_TEXT = ("Sorry, I could not produce a verified answer right now. Please try again "
                  "in a moment.")
 
@@ -21,7 +22,10 @@ def above_floor(passages: list[Passage], floor: float) -> list[Passage]:
     return [p for p in passages if p.score >= floor or p.lexical]
 
 
-def abstention(reasoning: str, text: str = ABSTAIN_TEXT) -> Answer:
+def abstention(reasoning: str, text: str | None = None, *,
+               corpus: str = DEFAULT_CORPUS, contact: str = DEFAULT_CONTACT) -> Answer:
+    if text is None:
+        text = ABSTAIN_TEXT.format(corpus=corpus, contact=contact)
     return Answer(reasoning=reasoning, answer=text, citations=[],
                   answered_from_context=False, confidence="low")
 
@@ -43,7 +47,8 @@ def match_citation(c: Citation, passages: list[Passage]) -> Passage | None:
     return None
 
 
-def enforce_citations(answer: Answer, passages: list[Passage]) -> tuple[Answer, int]:
+def enforce_citations(answer: Answer, passages: list[Passage],
+                      contact: str = DEFAULT_CONTACT) -> tuple[Answer, int]:
     """Keep only citations that match a passage retrieved for THIS request, rewritten to
     that passage's exact source/section/page. Returns (answer, citations dropped).
 
@@ -61,7 +66,8 @@ def enforce_citations(answer: Answer, passages: list[Passage]) -> tuple[Answer, 
             valid.append(Citation(source=p.source, section=p.section, page=p.page))
     dropped = len(answer.citations) - len(valid)
     if not valid:
-        return abstention("no citation matched a retrieved passage", UNVERIFIED_TEXT), dropped
+        return abstention("no citation matched a retrieved passage",
+                          UNVERIFIED_TEXT.format(contact=contact)), dropped
     return answer.model_copy(update={"citations": valid}), dropped
 
 

@@ -56,7 +56,7 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
         metrics.ABSTENTIONS.labels(reason=kind).inc()
         log.info("answered", extra={"smalltalk": kind, "answered_from_context": False})
         return Outcome(AskResponse(
-            request_id=rid, answer=smalltalk.reply(kind), citations=[],
+            request_id=rid, answer=smalltalk.reply(kind, settings.corpus_label), citations=[],
             answered_from_context=False, confidence="low", retrieved=[],
             provider=provider.name))
     followup = is_followup(question)
@@ -94,7 +94,8 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
     used_fallback = False
     dropped = 0
     if not evidence:
-        answer = grounding.abstention("no retrieved passage cleared the relevance floor")
+        answer = grounding.abstention("no retrieved passage cleared the relevance floor",
+                                      corpus=settings.corpus_label, contact=settings.corpus_contact)
         metrics.ABSTENTIONS.labels(reason="below_floor").inc()
     else:
         # 5-7. augment, generate, validate (retry inside the provider), fallback here
@@ -108,7 +109,7 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
             metrics.FALLBACKS.labels(reason="generation").inc()
         metrics.GENERATION_LATENCY.observe(time.perf_counter() - started)
         # cite only what was retrieved for THIS request
-        answer, dropped = grounding.enforce_citations(answer, evidence)
+        answer, dropped = grounding.enforce_citations(answer, evidence, settings.corpus_contact)
         if dropped:
             metrics.CITATIONS_DROPPED.inc(dropped)
         if not answer.answered_from_context and not used_fallback:

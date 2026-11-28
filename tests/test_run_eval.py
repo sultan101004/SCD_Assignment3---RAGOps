@@ -68,3 +68,13 @@ def test_gate_fails_on_recall_drop_abstention_and_citations() -> None:
 
 def test_gate_allows_a_drop_within_five_points() -> None:
     assert run_eval.gate({"recall@5": 0.86, "per_question": []}, {"recall@5": 0.9}) == []
+
+
+def test_gate_uses_thresholds_loaded_from_the_selected_file(tmp_path: Path) -> None:
+    path = tmp_path / "gate.yaml"
+    path.write_text("max_recall5_drop: 0.01\nmin_citation_validity: 0.9\n"
+                    "min_abstention_correctness: 0.8\n")
+    results = {"recall@5": 0.86, "citation_validity": 0.92, "abstention_correctness": 0.8}
+    baseline = {"recall@5": 0.9}
+    failures = run_eval.gate(results, baseline, run_eval.load_gate(path))
+    assert len(failures) == 1 and failures[0].startswith("recall@5")

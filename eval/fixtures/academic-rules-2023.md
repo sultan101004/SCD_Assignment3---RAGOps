@@ -1,5 +1,7 @@
 ---
 source: academic-rules-2023.md
+title: Academic Rules (2023 edition)
+page_count: 1
 doc_version: 2023
 superseded: true
 ---

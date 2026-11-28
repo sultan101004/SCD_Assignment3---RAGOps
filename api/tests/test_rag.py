@@ -306,6 +306,8 @@ def test_exact_terms_and_version_intent() -> None:
     assert wants_older_version("What did the 2023 rules say about attendance?")
     assert wants_older_version("What was the previous warning threshold?")
     assert not wants_older_version("What CGPA avoids academic warning?")
+    assert wants_older_version("What do the 2033 rules say?", current_policy_year=2034)
+    assert not wants_older_version("What do the 2033 rules say?", current_policy_year=2033)
 
 
 class FakeCollection:

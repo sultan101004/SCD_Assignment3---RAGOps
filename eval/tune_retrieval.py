@@ -17,6 +17,7 @@ Output is printed and written to eval/tuning.json; docs/PIPELINE.md quotes it.
 
 from __future__ import annotations
 
+import argparse
 import dataclasses
 import importlib.util
 import json
@@ -36,22 +37,6 @@ spec = importlib.util.spec_from_file_location("run_eval", HERE / "run_eval.py")
 assert spec and spec.loader
 run_eval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_eval)
-
-SAME = [  # paraphrases: a cache hit is correct
-    ("What is the attendance requirement?", "What's the attendance requirement?"),
-    ("How many semesters can I freeze?", "For how many semesters can a student freeze admission?"),
-    ("What is the BS tuition fee per credit hour?", "How much is BS tuition per credit hour?"),
-    ("What CGPA avoids academic warning?", "What CGPA do I need to avoid academic warning?"),
-]
-DIFFERENT = [  # near misses: a cache hit would serve the wrong answer
-    ("What is the deadline to withdraw from a course?", "What is the deadline to drop a course?"),
-    ("What CGPA avoids academic warning?", "What CGPA is required for graduation?"),
-    ("What is the campus transfer fee?", "What is the degree correction fee?"),
-    ("What is the minimum attendance for undergraduates?",
-     "What is the minimum attendance for graduate students?"),
-    ("What SGPA puts me on the Dean's List?", "What SGPA puts me on the Rector's List?"),
-]
-
 
 def evaluate(collection: str, questions: list[dict], ks: tuple[int, ...]) -> dict:
     settings = dataclasses.replace(get_settings(), collection=collection, retriever="chroma")
@@ -84,24 +69,36 @@ def evaluate(collection: str, questions: list[dict], ks: tuple[int, ...]) -> dic
     return out
 
 
-def cache_pairs(collection: str) -> dict:
+def cache_pairs(collection: str, pairs: dict, thresholds: list[float]) -> dict:
     settings = dataclasses.replace(get_settings(), collection=collection, retriever="chroma")
     emb = ChromaRetriever(settings).embedder
-    same = [round(cosine(emb.embed_query(a), emb.embed_query(b)), 4) for a, b in SAME]
-    diff = [round(cosine(emb.embed_query(a), emb.embed_query(b)), 4) for a, b in DIFFERENT]
+    same = [round(cosine(emb.embed_query(a), emb.embed_query(b)), 4)
+            for a, b in pairs["paraphrase"]]
+    diff = [round(cosine(emb.embed_query(a), emb.embed_query(b)), 4)
+            for a, b in pairs["near_miss"]]
     table = {}
-    for t in (0.90, 0.93, 0.95, 0.97):
+    for t in thresholds:
         table[str(t)] = {"true_hits": sum(s >= t for s in same),
                          "false_hits": sum(d >= t for d in diff)}
     return {"paraphrase": same, "near_miss": diff, "thresholds": table,
-            "pairs": {"paraphrase": SAME, "near_miss": DIFFERENT}}
+            "pairs": pairs}
 
 
 def main() -> int:
-    collections = sys.argv[1:] or ["rahbar"]
-    golden = yaml.safe_load((HERE / "golden.yaml").read_text())["questions"]
-    report = {"configs": [evaluate(c, golden, (1, 3, 5, 8)) for c in collections],
-              "cache": cache_pairs(collections[0])}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("collections", nargs="*", default=[get_settings().collection])
+    parser.add_argument("--golden", type=Path, default=HERE / "golden.yaml")
+    parser.add_argument("--pairs", type=Path, default=HERE / "cache_pairs.yaml")
+    parser.add_argument("--top-k", type=int, nargs="+", default=[1, 3, 5, 8])
+    parser.add_argument("--cache-thresholds", type=float, nargs="+", default=[0.90, 0.93, 0.95, 0.97])
+    parser.add_argument("--out", type=Path, default=HERE / "tuning.json")
+    args = parser.parse_args()
+    if any(k < 1 for k in args.top_k) or any(not 0 <= t <= 1 for t in args.cache_thresholds):
+        parser.error("top-k values must be positive; cache thresholds must be between 0 and 1")
+    golden = run_eval.load_golden(args.golden)
+    pairs = yaml.safe_load(args.pairs.read_text(encoding="utf-8"))
+    report = {"configs": [evaluate(c, golden, tuple(args.top_k)) for c in args.collections],
+              "cache": cache_pairs(args.collections[0], pairs, args.cache_thresholds)}
     for cfg in report["configs"]:
         print(f"\n== {cfg['collection']} ({cfg['chunks']} chunks)")
         for k, v in cfg["by_k"].items():
@@ -110,7 +107,8 @@ def main() -> int:
         print(f"  top-1 similarity: {cfg['top1_similarity']}")
     print(f"\n== cache: {json.dumps(report['cache']['thresholds'])}")
     print(f"   paraphrase={report['cache']['paraphrase']} near_miss={report['cache']['near_miss']}")
-    (HERE / "tuning.json").write_text(json.dumps(report, indent=2))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2))
     return 0
 
 

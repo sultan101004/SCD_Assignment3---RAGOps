@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import shutil
 from pathlib import Path
 
 import httpx
@@ -11,9 +13,10 @@ from pipeline import embed as embed_mod
 from pipeline.chunk import chunk, heading_of, to_blocks
 from pipeline.clean import clean, clean_text, repeating_lines
 from pipeline.config import get_settings
+from pipeline.dummy import fake_vector
 from pipeline.extract import column_splits, extract, html_to_text, table_to_rows
 from pipeline.models import Document, Page
-from pipeline.run import discover, run_pipeline
+from pipeline.run import discover, run_pipeline, verify_inputs
 from pipeline.store import store
 from tests.test_starter_dummy import FakeClient
 
@@ -102,9 +105,9 @@ def test_wrapped_line_is_not_a_heading() -> None:
 
 def _fixture_doc(name: str) -> Document:
     path = FIXTURES / name
-    found = {p.name: (v, s) for p, v, s in discover(str(FIXTURES))}
-    version, superseded = found[name]
-    return clean(extract(str(path), version, superseded))
+    metadata = dict(discover(str(FIXTURES)))[path]
+    return clean(extract(str(path), str(metadata["doc_version"]),
+                         metadata["superseded"] == "true"))
 
 
 def test_chunks_follow_sections_and_carry_metadata() -> None:
@@ -215,19 +218,47 @@ def test_store_refuses_mismatched_or_empty_input() -> None:
         store([], [], get_settings(), client=SwapClient())
 
 
-def test_full_pipeline_on_fixtures(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_full_pipeline_on_fixtures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     import pipeline.embed
     import pipeline.store
 
     client = SwapClient()
-    monkeypatch.setenv("CORPUS_DIR", str(FIXTURES))
+    corpus = tmp_path / "corpus"
+    shutil.copytree(FIXTURES, corpus)
+    incomplete_name = "incomplete.md"
+    (corpus / incomplete_name).write_text(
+        "---\nsource: handbook\ntitle: Handbook\ndoc_version: 2026\npage_count: 2\n---\n"
+        "Clearly legible text from the first page.\n",
+        encoding="utf-8",
+    )
+    corrupt_name = "corrupt.pdf"
+    (corpus / corrupt_name).write_bytes(b"%PDF-1.7\nfile missing all PDF objects")
+    monkeypatch.setenv("CORPUS_DIR", str(corpus))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(corpus / "_ingestion"))
     monkeypatch.setattr(pipeline.embed, "embed",
-                        lambda texts, settings: [[1.0, 0.0]] * len(texts))
+                        lambda texts, settings: [fake_vector(text, dim=32) for text in texts])
     monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
     assert run_pipeline(get_settings()) >= 9
     rows = client.collections["rahbar"].rows.values()
     assert any(m["superseded"] for _d, _e, m in rows)
     assert any(not m["superseded"] for _d, _e, m in rows)
+    assert all(m["source"] not in {incomplete_name, corrupt_name} for _d, _e, m in rows)
+    (report_path,) = (corpus / "_ingestion" / "verification").glob("*/report.json")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    outcomes = {row["file"]: row for row in report["documents"]}
+    incomplete = outcomes[incomplete_name]
+    assert incomplete["checks"]["quality"]["passed"] is True
+    assert incomplete["checks"]["completeness"] == {
+        "passed": False,
+        "reason": "expected 2 pages, found 1",
+    }
+    corrupt = outcomes[corrupt_name]
+    assert corrupt["checks"]["quality"]["passed"] is False
+    assert "Extraction failed" in corrupt["checks"]["quality"]["reason"]
+    for row in (incomplete, corrupt):
+        assert row["status"] == "quarantined"
+        assert Path(row["quarantine_path"]).is_file()
+        assert not (corpus / row["file"]).exists()
 
 
 def test_fixed_chunks_ignore_structure() -> None:
@@ -237,3 +268,109 @@ def test_fixed_chunks_ignore_structure() -> None:
     chunks = fixed_chunks(doc, 100, 0)
     assert all(len(c.text.split()) <= 100 for c in chunks)
     assert all(c.section.startswith("words ") for c in chunks)
+
+
+def test_exact_duplicate_is_quarantined_and_original_is_indexed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.embed
+    import pipeline.store
+
+    original = "handbook.md"
+    copy = "copy.md"
+    for filename in (original, copy):
+        shutil.copyfile(FIXTURES / "academic-rules-2026.md", tmp_path / filename)
+    metadata = {"source": "Registrar", "title": "Handbook", "doc_version": "2026",
+                "page_count": 1}
+    (tmp_path / "_index.json").write_text(json.dumps([
+        {**metadata, "file": original},
+        {**metadata, "file": copy},
+    ]), encoding="utf-8")
+    state = tmp_path / "_ingestion"
+    monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(state))
+    client = SwapClient()
+    monkeypatch.setattr(pipeline.embed, "embed",
+                        lambda texts, settings: [[1.0, 0.0]] * len(texts))
+    monkeypatch.setattr(pipeline.store, "get_client", lambda settings: client)
+
+    assert run_pipeline(get_settings()) > 0
+    assert {metadata["source"] for _, _, metadata in
+            client.collections["rahbar"].rows.values()} == {original}
+
+    (report_path,) = (state / "verification").glob("*/report.json")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    original_record, copy_record = report["documents"]
+    assert original_record["status"] == "accepted"
+    assert original_record["sha256"] == copy_record["sha256"]
+    assert copy_record["checks"]["quality"]["passed"] is True
+    assert copy_record["checks"]["completeness"]["passed"] is True
+    assert copy_record["checks"]["uniqueness"] == {
+        "passed": False,
+        "reason": "Exact duplicate of handbook.md (matching SHA-256)",
+    }
+    assert copy_record["status"] == "quarantined"
+    assert Path(copy_record["quarantine_path"]).read_bytes() == (tmp_path / original).read_bytes()
+    assert not (tmp_path / copy).exists()
+
+
+def test_completeness_counts_pages_before_cleaning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.extract
+
+    monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(tmp_path / "_ingestion"))
+    (tmp_path / "handbook.pdf").touch()
+    (tmp_path / "_index.json").write_text(json.dumps([{
+        "file": "handbook.pdf",
+        "source": "Registrar",
+        "title": "Handbook",
+        "doc_version": "2026",
+        "page_count": 2,
+    }]), encoding="utf-8")
+    document = Document("handbook.pdf", "2026", False, [
+        Page("handbook.pdf", 1, "Academic rules and withdrawal deadlines."),
+        Page("handbook.pdf", 2, ""),
+    ])
+    monkeypatch.setattr(pipeline.extract, "extract", lambda *_: document)
+
+    accepted = verify_inputs(get_settings())
+    assert len(accepted) == 1
+    assert [page.page for page in accepted[0].pages] == [1]
+
+
+def test_near_duplicates_are_quarantined_and_prior_versions_are_archived(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import pipeline.embed
+
+    monkeypatch.setenv("CORPUS_DIR", str(tmp_path))
+    monkeypatch.setenv("INGEST_STATE_DIR", str(tmp_path / "_ingestion"))
+    files = [
+        ("handbook-v1.md", "handbook", "1", "The deadline is Week 10."),
+        ("fees.md", "fees", "1", "Students pay through the portal."),
+        ("fees-rephrased.md", "rephrased", "1", "Students use the portal to pay."),
+        ("handbook-v2.md", "handbook", "2", "The deadline is Week 12."),
+    ]
+    manifest = []
+    for name, doc_id, version, text in files:
+        (tmp_path / name).write_text(text, encoding="utf-8")
+        manifest.append({"file": name, "source": "Registrar", "title": name, "doc_id": doc_id,
+                         "doc_version": version, "page_count": 1})
+    (tmp_path / "_index.json").write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(pipeline.embed, "embed", lambda texts, settings: [
+        [1.0, 0.0] if "deadline" in text else [0.0, 1.0] for text in texts
+    ])
+
+    accepted = verify_inputs(get_settings())
+    assert {doc.source for doc in accepted} == {"handbook-v2.md", "fees.md"}
+    (report_path,) = (tmp_path / "_ingestion" / "verification").glob("*/report.json")
+    records = {row["file"]: row for row in json.loads(report_path.read_text())["documents"]}
+    old = records["handbook-v1.md"]
+    assert old["status"] == "archived" and Path(old["archive_path"]).is_file()
+    assert "Superseded by 2" in old["checks"]["recency"]["reason"]
+    near = records["fees-rephrased.md"]
+    assert near["status"] == "quarantined" and Path(near["quarantine_path"]).is_file()
+    assert near["checks"]["uniqueness"]["reason"].startswith("Near duplicate of fees.md")
+    assert near["sha256"] != records["fees.md"]["sha256"]

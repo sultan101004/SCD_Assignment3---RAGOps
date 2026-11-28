@@ -1,7 +1,6 @@
-# RAHBAR: grounded answers about FAST-NUCES rules, on Kubernetes
+# RAHBAR RAGOps · SCD Assignment 03
 
-[![ci](https://github.com/sultan101004/rahbar/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/sultan101004/rahbar/actions/workflows/ci.yml)
-[![cd](https://github.com/sultan101004/rahbar/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/sultan101004/rahbar/actions/workflows/cd.yml)
+[![cd](https://github.com/sultan101004/SCD_Assignment3---RAGOps/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/sultan101004/SCD_Assignment3---RAGOps/actions/workflows/cd.yml)
 
 A 5th-semester student wants to know whether they can register for a course after failing its
 prerequisite, how long they have to withdraw, or what CGPA keeps them off academic warning. The
@@ -37,7 +36,7 @@ Prerequisites: Docker, minikube, kubectl, Python 3.12, `make`, and Ollama on the
 Docker needs about 6 GB of memory; in Docker Desktop, set Settings → Resources → Memory.
 
 ```bash
-git clone https://github.com/sultan101004/rahbar.git rahbar && cd rahbar
+git clone https://github.com/sultan101004/SCD_Assignment3---RAGOps.git rahbar-ragops && cd rahbar-ragops
 make install                                  # .venv with api, indexer and dev dependencies
 
 # 1. Ollama on the laptop, listening on all interfaces (the cluster reaches it)
@@ -51,14 +50,12 @@ python corpus/fetch.py --verify
 
 # 3. Cluster with Calico (so NetworkPolicy is enforced), metrics-server and ingress
 make cluster
-# check the host IP the NetworkPolicy allows (default 192.168.49.1):
-minikube ssh "grep host.minikube.internal /etc/hosts"
 
 # 4. Images, built locally and loaded into minikube
 make images
 
 # 5. Apply, in this order (kustomize puts the Namespace first)
-kubectl apply -k k8s/overlays/dev
+make apply
 # only for LLM_PROVIDER=hosted:  export LLM_API_KEY=...; make secret
 
 # 6. Put the documents on the corpus PVC; the indexer Job is waiting for them
@@ -77,17 +74,74 @@ kubectl delete pod -n rahbar -l app=api --wait=false && make ask Q="What is the 
 `make up` runs steps 3 to 7 in one go.
 
 **minikube on Docker Desktop, or a laptop with little RAM** (how we ran it, see
-`docs/evidence/minikube/`): use `kubectl apply -k k8s/overlays/dev-docker-desktop`. It points
-Ollama at `host.docker.internal` (192.168.65.254) and generates through the hosted provider:
+`docs/evidence/minikube/`): use `make apply OVERLAY=dev-docker-desktop`. It points
+Ollama at `host.docker.internal` and generates through the hosted provider:
 create the Secret first with
 `kubectl create secret generic rahbar-secret -n rahbar --from-env-file ~/.config/rahbar/groq.env`.
 Docker Desktop hides the minikube IP, so reach the Ingress with
 `kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80` and
 `curl -H "Host: rahbar.local" localhost:8080/...`. Open `http://rahbar.local` for the chat UI.
 
+### Change settings
+
+- **Deployment.** Set `PROFILE`, `KUBE_CONTEXT`, `NS`, `HOST`, `TAG`, or `OVERLAY`
+  when calling Make. The renderer resolves the configured Ollama hostname from the
+  Minikube node and allows only its address and port in the NetworkPolicies. Pass
+  `OLLAMA_URL` for a different endpoint or `OLLAMA_IP` for an explicit egress address.
+  For a registry deployment, run `make apply OVERLAY=prod IMAGE_PREFIX=<registry>/<owner>/<repo> TAG=<commit-sha>`.
+- **Pipeline.** The [ConfigMap](k8s/base/configmap.yaml) holds retrieval, cache, model, OCR,
+  batching, and verification settings. Set `EMBED_QUERY_PREFIX` and
+  `EMBED_DOCUMENT_PREFIX` together when the selected embedding model needs custom
+  prefixes. Set `CORPUS_LABEL` and `CORPUS_CONTACT` when serving a different corpus.
+  Start new Jobs and restart the API Deployment after changing environment settings.
+- **Data and evaluation.** Use `corpus/fetch.py --sources ... --raw ... --manifest ...`
+  for a custom source list and storage paths. Use `eval/run_eval.py --gate-config ...`
+  to select thresholds, or `eval/tune_retrieval.py --help` to choose retrieval depths,
+  query pairs, or cache cutoffs.
+
 **Re-index with no redeploy:** `kubectl create job --from=cronjob/reindex manual-reindex-1 -n rahbar`.
 The new index is built beside the live one and swapped in; the semantic cache follows the new
 `index_id`.
+
+### Assignment 03 ingestion verification
+
+Run `make fetch` before loading a corpus prepared with Assignment 02. This refreshes
+`_index.json` with the expected page counts from `corpus/sources.yaml`, reusing files
+already downloaded. Verification checks extracted text quality and compares the
+actual page count against the declared count. It also checks the source, title, and
+date or version. Markdown fixtures declare the same fields in their front matter.
+
+Exact duplicates have the same SHA-256 hash. The first eligible file in manifest
+order (filename order for Markdown fixtures) is kept. The report records the hash
+and names the original when it quarantines a later copy.
+
+For near-duplicates, the Job compares document samples with the same embedding
+model used for indexing. `NEAR_DUPLICATE_THRESHOLD` sets the cosine similarity
+cutoff (default 0.97). Editions that share a `doc_id` are compared by their
+numeric version or date. A verified newer edition takes precedence, and the
+previous edition moves to `/corpus/_ingestion/archive/`.
+
+Find the report path in `kubectl logs job/indexer -n rahbar`. Each run writes a
+`report.json` under `/corpus/_ingestion/verification/` on the corpus volume, with
+pass/fail and a reason for each check. Rejected files move under
+`/corpus/_ingestion/quarantine/` before chunking.
+
+For a fresh Assignment 03 demo namespace with the manifests and images from the
+quick start, use these synthetic snapshots in place of the public corpus:
+
+```bash
+python3 corpus/make_verification_batches.py corpus/raw/verification-demo
+make corpus-load CORPUS_PATH=corpus/raw/verification-demo/batch-a
+kubectl wait --for=condition=complete job/indexer -n rahbar --timeout=10m
+kubectl logs job/indexer -n rahbar
+make corpus-load CORPUS_PATH=corpus/raw/verification-demo/batch-a-and-b
+kubectl create job --from=cronjob/reindex verification-batch-b -n rahbar
+kubectl wait --for=condition=complete job/verification-batch-b -n rahbar --timeout=10m
+kubectl logs job/verification-batch-b -n rahbar
+```
+
+Batch B adds ten files. The document with the harmless instruction is deliberately
+eligible for indexing so it can exercise the query-time guardrail in Part D.
 
 ## API
 
@@ -118,9 +172,9 @@ manual review, with 100% citation validity and 100% abstention (`eval/results-ho
 `eval/MANUAL-REVIEW.md`). Greetings and content-free inputs ("hey", "what?") get a usage hint
 instead of a search (`api/app/services/smalltalk.py`).
 
-The CI gate (`eval/run_eval.py`) fails the build when recall@5 drops more than 5 points below
-`eval/baseline.json`, when any must-abstain question is answered, or when citation validity is
-below 95%. In CI it runs against a kind cluster with the fixture corpus.
+The existing CI gate reads [eval/gate.yaml](eval/gate.yaml) and compares recall@5 with
+the selected baseline. It also checks abstention correctness and citation validity.
+CI runs it on kind using the fixture corpus.
 
 ## Repository
 
@@ -140,12 +194,9 @@ below 95%. In CI it runs against a kind cluster with the fixture corpus.
 `kubectl create secret generic rahbar-secret -n rahbar --from-literal=LLM_API_KEY="$LLM_API_KEY"`.
 Base64 is encoding, not encryption.
 
-**Images:** CD publishes to the GitHub Container Registry, tagged by commit SHA
-(`ghcr.io/sultan101004/rahbar-{api,ui,indexer}:<sha>`). It authenticates with the run's
-short-lived `GITHUB_TOKEN`, so no registry password is stored anywhere. The handout asks for
-Docker Hub; we could not use a Docker Hub account in time. Switching is one variable
-(`REGISTRY: docker.io`) plus a `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` secret pair (an access
-token, never the password) in `.github/workflows/cd.yml`.
+**Images:** CD publishes to the GitHub Container Registry using the lowercase
+repository path, component name, and commit SHA. It authenticates with the run's
+short-lived `GITHUB_TOKEN`.
 
 **Corpus:** we commit `corpus/MANIFEST.md` with each URL and SHA-256 plus `corpus/fetch.py`, not
 the documents. See [docs/CORPUS.md](docs/CORPUS.md).

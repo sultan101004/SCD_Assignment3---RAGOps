@@ -14,12 +14,13 @@ from collections.abc import Callable
 
 from pydantic import ValidationError
 
+from ...config import DEFAULT_CORPUS
 from ...schemas import Answer, Passage
 
 log = logging.getLogger("rahbar.llm")
 
 SYSTEM_PROMPT = """You are RAHBAR, a careful assistant that answers questions about the \
-rules and policies of FAST-NUCES (National University of Computer and Emerging Sciences).
+documents in the {corpus_label} corpus.
 
 Rules you must always follow:
 1. Use ONLY the supplied context inside <evidence> blocks. Do not use outside knowledge, \
@@ -62,12 +63,14 @@ def render_evidence(passages: list[Passage]) -> str:
     return "\n\n".join(blocks) if blocks else "(no evidence was retrieved)"
 
 
-def build_messages(question: str, passages: list[Passage]) -> list[dict[str, str]]:
+def build_messages(question: str, passages: list[Passage],
+                   corpus_label: str = DEFAULT_CORPUS) -> list[dict[str, str]]:
     safe_q = question.replace("</question>", "</ question>")
     user = (f"Context, numbered evidence blocks:\n\n{render_evidence(passages)}\n\n"
             f"Answer the question below using only the evidence above.\n"
             f"<question>\n{safe_q}\n</question>")
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": SYSTEM_PROMPT.format(corpus_label=corpus_label)},
+            {"role": "user", "content": user}]
 
 
 def answer_schema() -> dict:
@@ -84,10 +87,11 @@ def parse_answer(raw: str) -> Answer:
 
 
 def generate_validated(call: Callable[[list[dict[str, str]]], str],
-                       question: str, passages: list[Passage]) -> Answer:
+                       question: str, passages: list[Passage],
+                       corpus_label: str = DEFAULT_CORPUS) -> Answer:
     """Enforce, then validate: parse; on a validation failure retry once with the error
     appended; if that fails too, raise GenerationError for the caller's fallback."""
-    messages = build_messages(question, passages)
+    messages = build_messages(question, passages, corpus_label)
     last_error = ""
     for attempt in (1, 2):
         raw = call(messages)

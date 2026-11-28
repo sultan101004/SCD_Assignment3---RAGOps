@@ -1,0 +1,11 @@
+paraphrase:
+  - ["What is the attendance requirement?", "What's the attendance requirement?"]
+  - ["How many semesters can I freeze?", "For how many semesters can a student freeze admission?"]
+  - ["What is the BS tuition fee per credit hour?", "How much is BS tuition per credit hour?"]
+  - ["What CGPA avoids academic warning?", "What CGPA do I need to avoid academic warning?"]
+near_miss:
+  - ["What is the deadline to withdraw from a course?", "What is the deadline to drop a course?"]
+  - ["What CGPA avoids academic warning?", "What CGPA is required for graduation?"]
+  - ["What is the campus transfer fee?", "What is the degree correction fee?"]
+  - ["What is the minimum attendance for undergraduates?", "What is the minimum attendance for graduate students?"]
+  - ["What SGPA puts me on the Dean's List?", "What SGPA puts me on the Rector's List?"]

@@ -19,7 +19,9 @@ class OllamaProvider:
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings   # ollama_url, llm_model, temperature
-        self.client = httpx.Client(timeout=httpx.Timeout(settings.llm_timeout_s, connect=5.0))
+        self.client = httpx.Client(timeout=httpx.Timeout(
+            settings.llm_timeout_s, connect=settings.llm_connect_timeout_s,
+        ))
 
     def _chat(self, messages: list[dict[str, str]]) -> str:
         payload = {
@@ -42,4 +44,4 @@ class OllamaProvider:
         return str(body.get("message", {}).get("content", ""))
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages)
+        return generate_validated(self._chat, question, passages, self.settings.corpus_label)

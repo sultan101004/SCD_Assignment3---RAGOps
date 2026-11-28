@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import time
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 from ..config import Settings
@@ -21,18 +22,23 @@ _CLAUSE = re.compile(r"\b\d{1,2}\.\d{1,2}(?:\.\d{1,2})?\b")
 _COURSE_CODE = re.compile(r"\b[A-Z]{2,4}[- ]?\d{3,4}\b")
 # The superseded filter is lifted only when the user explicitly asks about an older version.
 _OLDER = re.compile(r"\b(old|older|previous|earlier|former|superseded|outdated|repealed|"
-                    r"used to|before 20\d\d|in 20(?:1\d|2[0-5])|20(?:1\d|2[0-5]) (?:rules|"
-                    r"handbook|version|edition|policy))\b", re.I)
-INFO_TTL_S = 15.0
+                    r"used to)\b", re.I)
+_VERSION_YEAR = re.compile(r"\b(?:(in|before)\s+([0-9]{4})|"
+                           r"([0-9]{4})\s+(?:rules|handbook|version|edition|policy))\b", re.I)
 
 
-def exact_terms(question: str) -> list[str]:
+def exact_terms(question: str, limit: int = 3) -> list[str]:
     terms = _CLAUSE.findall(question) + _COURSE_CODE.findall(question)
-    return list(dict.fromkeys(terms))[:3]
+    return list(dict.fromkeys(terms))[:limit]
 
 
-def wants_older_version(question: str) -> bool:
-    return bool(_OLDER.search(question))
+def wants_older_version(question: str, current_policy_year: int | None = None) -> bool:
+    if _OLDER.search(question):
+        return True
+    current_year = current_policy_year or date.today().year
+    return any(int(year or named_year) < current_year
+               or (relative.lower() == "before" and int(year) <= current_year)
+               for relative, year, named_year in _VERSION_YEAR.findall(question))
 
 
 @dataclass
@@ -41,6 +47,7 @@ class IndexInfo:
     embed_model: str | None
     dimension: int | None
     index_id: str
+    current_policy_year: int | None = None
 
 
 class ChromaRetriever:
@@ -82,13 +89,14 @@ class ChromaRetriever:
         """Count and pin metadata of the live collection. Raises if Chroma is unreachable
         or the collection does not exist."""
         now = time.monotonic()
-        if not fresh and self._info and now - self._info[0] < INFO_TTL_S:
+        if not fresh and self._info and now - self._info[0] < self.settings.index_info_ttl_s:
             return self._info[1]
         col = self._collection()
         meta = col.metadata or {}
         info = IndexInfo(count=int(col.count()), embed_model=meta.get("embed_model"),
                          dimension=meta.get("dimension"),
-                         index_id=str(meta.get("index_id") or col.id))
+                         index_id=str(meta.get("index_id") or col.id),
+                         current_policy_year=meta.get("current_policy_year"))
         self._info = (now, info)
         return info
 
@@ -103,11 +111,11 @@ class ChromaRetriever:
             raise RuntimeError(f"query vector has dimension {len(vector)} but the index was "
                                f"built with {info.dimension}: embedding model mismatch")
         col = self._collection()
-        where: dict[str, Any] | None = None if wants_older_version(question) \
+        where: dict[str, Any] | None = None if wants_older_version(question, info.current_policy_year) \
             else {"superseded": False}
 
         lexical: list[Passage] = []
-        for term in exact_terms(question):
+        for term in exact_terms(question, self.settings.exact_term_limit):
             lexical += self._query(col, vector, k, where, {"$contains": term}, lexical=True)
         semantic = self._query(col, vector, k, where, None, lexical=False)
 

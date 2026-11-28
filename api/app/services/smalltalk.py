@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 
+from ..config import DEFAULT_CORPUS
+
 _WORD = re.compile(r"[a-z0-9']+")
 _GREETING = {"hi", "hey", "hello", "salam", "salaam", "assalamualaikum", "aoa", "yo", "hii",
              "hiya", "greetings", "morning", "evening", "afternoon", "good"}
@@ -48,5 +50,10 @@ def classify(question: str) -> str | None:
     return None
 
 
-def reply(kind: str) -> str:
+def reply(kind: str, corpus_label: str = DEFAULT_CORPUS) -> str:
+    if corpus_label != DEFAULT_CORPUS:
+        return {
+            "greeting": f"Hi! I am RAHBAR. Ask me a question about the {corpus_label} documents.",
+            "thanks": f"You're welcome! Ask me anything else about the {corpus_label} documents.",
+        }.get(kind, f"Could you ask a complete question about the {corpus_label} documents?")
     return {"greeting": GREETING_REPLY, "thanks": THANKS_REPLY}.get(kind, VAGUE_REPLY)

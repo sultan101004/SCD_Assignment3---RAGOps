@@ -1,6 +1,5 @@
-# The one place every tunable lives. The api AND the indexer read EMBED_MODEL from here:
-# that shared key is the embedding pin (section 4.4). Every number is justified in
-# docs/PIPELINE.md with a measurement.
+# Deployment settings for the API and indexer. They share EMBED_MODEL so their
+# vectors are compatible. See docs/PIPELINE.md for the Assignment 02 measurements.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -20,21 +19,42 @@ data:
   CHUNK_SIZE: "300"
   CHUNK_OVERLAP: "40"
   CHUNK_STRATEGY: "structure"
+  NEAR_DUPLICATE_THRESHOLD: "0.97"
+  MAX_DAMAGED_TEXT_FRACTION: "0.02"
+  DOCUMENT_SAMPLE_CHARS: "4000"
+  REPEATED_LINE_FRACTION: "0.4"
+  MIN_PDF_TEXT_CHARS: "40"
+  OCR_DPI: "200"
+  OCR_LANGUAGE: "eng"
+  INDEX_EMBED_BATCH_SIZE: "32"
+  INDEX_EMBED_TIMEOUT_S: "300"
+  INDEX_EMBED_ATTEMPTS: "3"
+  CHROMA_WRITE_BATCH_SIZE: "128"
   # --- retrieval (api): top_k=5 is where recall@5 reaches 1.0; k=8 adds nothing
   TOP_K: "5"
+  EXACT_TERM_LIMIT: "3"
+  INDEX_INFO_TTL_S: "15"
+  QUERY_EMBED_TIMEOUT_S: "30"
+  QUERY_EMBED_CACHE_SIZE: "256"
   # lowest floor that abstains on every must-abstain question (max top-1 = 0.69) while
   # keeping every answerable one (min top-1 = 0.72)
   RELEVANCE_FLOOR: "0.70"
   # --- semantic cache: lowest threshold with zero false hits (0.90 had one: 0.909)
   CACHE_THRESHOLD: "0.93"
   CACHE_TTL_S: "86400"
+  CACHE_MAX_ENTRIES: "500"
   REDIS_URL: "redis://redis:6379/0"
   # --- generation: facts and JSON belong at 0-0.3; 0.1 keeps wording stable without
   # pretending temperature fixes hallucination (it does not; the floor and citations do)
   TEMPERATURE: "0.1"
   LLM_MODEL: "llama3.2:3b"
   LLM_TIMEOUT_S: "150"
+  LLM_CONNECT_TIMEOUT_S: "5"
+  LLM_RATE_LIMIT_RETRIES: "2"
+  LLM_RATE_LIMIT_MAX_WAIT_S: "30"
   MAX_OUTPUT_TOKENS: "700"
   OLLAMA_URL: "http://host.minikube.internal:11434"
   HOSTED_BASE_URL: ""
+  CORPUS_LABEL: "FAST-NUCES"
+  CORPUS_CONTACT: "the Academic Office"
   LOG_LEVEL: "INFO"

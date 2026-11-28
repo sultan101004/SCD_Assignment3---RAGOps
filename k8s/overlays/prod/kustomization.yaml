@@ -1,14 +1,8 @@
-# Images from Docker Hub, pinned to the commit SHA that built them. cd.yml rewrites the
-# three newTag values with `kustomize edit set image ...:${{ github.sha }}` before applying,
-# so "what is running?" is always one SHA you can paste into `git show`. Never :latest.
+# Render this overlay with the registry prefix and immutable image tag for the release.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base
-images:
-  - {name: rahbar-api, newName: ghcr.io/sultan101004/rahbar-api, newTag: "0000000000000000000000000000000000000000"}
-  - {name: rahbar-ui, newName: ghcr.io/sultan101004/rahbar-ui, newTag: "0000000000000000000000000000000000000000"}
-  - {name: rahbar-indexer, newName: ghcr.io/sultan101004/rahbar-indexer, newTag: "0000000000000000000000000000000000000000"}
 patches:
   - target: {kind: Deployment, name: ui}
     patch: |-

@@ -17,10 +17,6 @@ from ...schemas import Answer, Passage
 from .prompt import GenerationError, dumps_schema, generate_validated
 
 
-MAX_RATE_LIMIT_RETRIES = 2
-MAX_RATE_LIMIT_WAIT_S = 30.0
-
-
 def _retry_after(response: httpx.Response) -> float:
     """Seconds to wait from Retry-After, or from 'try again in 12.3s' in the body."""
     header = response.headers.get("retry-after")
@@ -40,7 +36,9 @@ class HostedProvider:
         self.settings = settings   # hosted_base_url, llm_model, llm_api_key, temperature
         if not settings.hosted_base_url or not settings.llm_api_key:
             raise ValueError("LLM_PROVIDER=hosted needs HOSTED_BASE_URL and the LLM_API_KEY Secret")
-        self.client = httpx.Client(timeout=httpx.Timeout(settings.llm_timeout_s, connect=5.0))
+        self.client = httpx.Client(timeout=httpx.Timeout(
+            settings.llm_timeout_s, connect=settings.llm_connect_timeout_s,
+        ))
 
     def _chat(self, messages: list[dict[str, str]]) -> str:
         # JSON mode is the most widely supported enforcement on free tiers; the schema
@@ -57,15 +55,16 @@ class HostedProvider:
         headers = {"Authorization": f"Bearer {self.settings.llm_api_key}"}
         url = f"{self.settings.hosted_base_url.rstrip('/')}/chat/completions"
         r = None
-        for attempt in range(1, MAX_RATE_LIMIT_RETRIES + 2):
+        retries = self.settings.llm_rate_limit_retries
+        for attempt in range(1, retries + 2):
             try:
                 r = self.client.post(url, json=payload, headers=headers)
             except httpx.HTTPError as exc:
                 # never include the request (it carries the key) in the error
                 raise GenerationError(f"hosted call failed: {type(exc).__name__}") from None
-            if r.status_code == 429 and attempt <= MAX_RATE_LIMIT_RETRIES:
+            if r.status_code == 429 and attempt <= retries:
                 # free tiers limit tokens per minute: wait as told, then try again
-                wait = min(_retry_after(r), MAX_RATE_LIMIT_WAIT_S)
+                wait = min(_retry_after(r), self.settings.llm_rate_limit_max_wait_s)
                 metrics.FALLBACKS.labels(reason="rate_limit_wait").inc()
                 time.sleep(wait)
                 continue
@@ -84,4 +83,4 @@ class HostedProvider:
         return str(body["choices"][0]["message"]["content"] or "")
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages)
+        return generate_validated(self._chat, question, passages, self.settings.corpus_label)

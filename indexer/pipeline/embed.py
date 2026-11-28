@@ -9,9 +9,6 @@ import httpx
 
 from .config import IndexerSettings
 
-BATCH = 32
-TIMEOUT_S = 300.0
-
 
 def document_prefix(model: str) -> str:
     """nomic-embed-text is trained with task prefixes; documents and queries differ.
@@ -25,11 +22,13 @@ def embed(texts: list[str], settings: IndexerSettings) -> list[list[float]]:
     With Ollama: POST {ollama_url}/api/embed with {"model": ..., "input": [texts]}
     returns {"embeddings": [[...], ...]}. Batched: one request per chunk is slow.
     """
-    prefix = document_prefix(settings.embed_model)
+    prefix = settings.embedding_prefix
+    if prefix is None:
+        prefix = document_prefix(settings.embed_model)
     vectors: list[list[float]] = []
-    with httpx.Client(timeout=TIMEOUT_S) as client:
-        for start in range(0, len(texts), BATCH):
-            batch = [prefix + t for t in texts[start:start + BATCH]]
+    with httpx.Client(timeout=settings.embedding_timeout_s) as client:
+        for start in range(0, len(texts), settings.embedding_batch_size):
+            batch = [prefix + t for t in texts[start:start + settings.embedding_batch_size]]
             vectors.extend(_embed_batch(client, settings, batch))
             print(json.dumps({"logger": "rahbar.indexer.embed", "msg": "embedded",
                               "done": len(vectors), "total": len(texts)}), flush=True)
@@ -40,8 +39,9 @@ def embed(texts: list[str], settings: IndexerSettings) -> list[list[float]]:
 
 
 def _embed_batch(client: httpx.Client, settings: IndexerSettings,
-                 batch: list[str], attempts: int = 3) -> list[list[float]]:
+                 batch: list[str]) -> list[list[float]]:
     url = f"{settings.ollama_url.rstrip('/')}/api/embed"
+    attempts = settings.embedding_attempts
     for attempt in range(1, attempts + 1):
         try:
             r = client.post(url, json={"model": settings.embed_model, "input": batch})

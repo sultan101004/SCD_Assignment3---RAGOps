@@ -20,6 +20,9 @@ patches:
       - op: replace
         path: /spec/template/spec/volumes/0
         value: {name: corpus, configMap: {name: rahbar-corpus-fixtures}}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: INGEST_STATE_DIR, value: /tmp/ingestion}
   - target: {kind: CronJob, name: reindex}
     patch: |-
       - op: add
@@ -28,6 +31,9 @@ patches:
       - op: replace
         path: /spec/jobTemplate/spec/template/spec/volumes/0
         value: {name: corpus, configMap: {name: rahbar-corpus-fixtures}}
+      - op: add
+        path: /spec/jobTemplate/spec/template/spec/containers/0/env/-
+        value: {name: INGEST_STATE_DIR, value: /tmp/ingestion}
   # The runner's Ollama is not at the minikube host IP: drop the policies here. The evidence
   # workflow re-applies them on a Calico cluster with the right IP (evidence.yml).
   - target: {kind: NetworkPolicy}

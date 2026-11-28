@@ -58,7 +58,9 @@ spec:
             - {name: corpus, mountPath: /corpus, readOnly: true}
         - name: wait-for-chroma
           image: busybox:1.37.0
-          command: ["sh", "-c", "until wget -q -O- http://chroma:8000/api/v2/heartbeat; do echo waiting for chroma; sleep 3; done"]
+          command: ["sh", "-c", "until wget -q -O- http://${CHROMA_HOST}:${CHROMA_PORT}/api/v2/heartbeat; do echo waiting for chroma; sleep 3; done"]
+          envFrom:
+            - configMapRef: {name: rahbar-config}
           resources:
             requests: {cpu: 5m, memory: 8Mi}
             limits: {cpu: 50m, memory: 16Mi}
@@ -91,7 +93,7 @@ spec:
               drop:
                 - ALL
           volumeMounts:
-            - {name: corpus, mountPath: /corpus, readOnly: true}
+            - {name: corpus, mountPath: /corpus}
             - {name: tmp, mountPath: /tmp}
       volumes:
         - name: corpus
@@ -135,7 +137,9 @@ spec:
           initContainers:
             - name: wait-for-chroma
               image: busybox:1.37.0
-              command: ["sh", "-c", "until wget -q -O- http://chroma:8000/api/v2/heartbeat; do sleep 3; done"]
+              command: ["sh", "-c", "until wget -q -O- http://${CHROMA_HOST}:${CHROMA_PORT}/api/v2/heartbeat; do sleep 3; done"]
+              envFrom:
+                - configMapRef: {name: rahbar-config}
               resources:
                 requests: {cpu: 5m, memory: 8Mi}
                 limits: {cpu: 50m, memory: 16Mi}
@@ -168,7 +172,7 @@ spec:
                   drop:
                     - ALL
               volumeMounts:
-                - {name: corpus, mountPath: /corpus, readOnly: true}
+                - {name: corpus, mountPath: /corpus}
                 - {name: tmp, mountPath: /tmp}
           volumes:
             - name: corpus

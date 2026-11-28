@@ -40,14 +40,14 @@ def _normalise(line: str) -> str:
     return re.sub(r"\s+", " ", key).strip().lower()
 
 
-def repeating_lines(pages: list[Page]) -> set[str]:
+def repeating_lines(pages: list[Page], repeat_fraction: float = REPEAT_FRACTION) -> set[str]:
     """Normalised lines that appear on at least REPEAT_FRACTION of the pages."""
     if len(pages) < 3:
         return set()
     counts: Counter[str] = Counter()
     for page in pages:
         counts.update({_normalise(ln) for ln in page.text.splitlines() if ln.strip()})
-    threshold = max(2, int(len(pages) * REPEAT_FRACTION))
+    threshold = max(2, int(len(pages) * repeat_fraction))
     # short keys ("a)", "b)") are list markers, not headers; table rows are content
     return {ln for ln, n in counts.items()
             if n >= threshold and len(ln) >= 12 and not ln.startswith("|")}
@@ -69,10 +69,10 @@ def clean_text(text: str, drop: set[str] | None = None) -> str:
     return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
 
-def clean(doc: Document) -> Document:
+def clean(doc: Document, repeat_fraction: float = REPEAT_FRACTION) -> Document:
     """Strip headers and footers that repeat on every page; keep headings and
     section boundaries, because chunking and citations depend on them."""
-    drop = repeating_lines(doc.pages)
+    drop = repeating_lines(doc.pages, repeat_fraction)
     pages = [Page(source=p.source, page=p.page, text=clean_text(p.text, drop), ocr=p.ocr)
              for p in doc.pages]
     return Document(source=doc.source, doc_version=doc.doc_version,

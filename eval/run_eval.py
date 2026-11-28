@@ -26,9 +26,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 
 # The gate from section 5.4. Change these only with a reason written in docs/PIPELINE.md.
-MAX_RECALL5_DROP = 0.05        # recall@5 may fall at most 5 points below the baseline
-MIN_CITATION_VALIDITY = 0.95   # at least 95% of citations must match retrieved passages
-REQUIRED_ABSTENTION = 1.0      # every must-abstain question must be declined
+GATE_PATH = HERE / "gate.yaml"
 
 
 def load_golden(path: Path) -> list[dict]:
@@ -148,25 +146,40 @@ def summarise(rows: list[dict]) -> dict:
     }
 
 
-def gate(results: dict, baseline: dict | None) -> list[str]:
+def load_gate(path: Path) -> dict[str, float]:
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    settings = {}
+    for name in ("max_recall5_drop", "min_citation_validity", "min_abstention_correctness"):
+        value = raw.get(name) if isinstance(raw, dict) else None
+        if type(value) not in (int, float) or not 0 <= value <= 1:
+            raise ValueError(f"{path}: {name} must be a number between 0 and 1")
+        settings[name] = float(value)
+    return settings
+
+
+def gate(results: dict, baseline: dict | None, settings: dict[str, float] | None = None) -> list[str]:
     """Return one message per failed gate (section 5.4); an empty list means pass."""
     failures: list[str] = []
+    settings = load_gate(GATE_PATH) if settings is None else settings
+    max_drop = settings["max_recall5_drop"]
     recall5 = results.get("recall@5")
     if baseline and baseline.get("recall@5") is not None and recall5 is not None:
-        floor = baseline["recall@5"] - MAX_RECALL5_DROP
+        floor = baseline["recall@5"] - max_drop
         if recall5 < floor - 1e-9:
-            failures.append(f"recall@5 {recall5:.3f} is more than {MAX_RECALL5_DROP:.0%} "
+            failures.append(f"recall@5 {recall5:.3f} is more than {max_drop:.0%} "
                             f"below the baseline {baseline['recall@5']:.3f}")
     abstention = results.get("abstention_correctness")
-    if abstention is not None and abstention < REQUIRED_ABSTENTION:
+    min_abstention = settings["min_abstention_correctness"]
+    if abstention is not None and abstention < min_abstention:
         wrong = [q["id"] for q in results.get("per_question", [])
                  if q["must_abstain"] and q["answered_from_context"]]
         failures.append(f"must-abstain questions answered from context: {wrong} "
-                        f"(abstention correctness {abstention:.0%}, required 100%)")
+                        f"(abstention correctness {abstention:.0%}, required {min_abstention:.0%})")
     validity = results.get("citation_validity")
-    if validity is not None and validity < MIN_CITATION_VALIDITY:
+    min_citations = settings["min_citation_validity"]
+    if validity is not None and validity < min_citations:
         failures.append(f"citation validity {validity:.1%} is below "
-                        f"{MIN_CITATION_VALIDITY:.0%}")
+                        f"{min_citations:.0%}")
     return failures
 
 
@@ -177,16 +190,22 @@ def main() -> int:
     parser.add_argument("--golden", type=Path, default=HERE / "golden.yaml")
     parser.add_argument("--baseline", type=Path, default=HERE / "baseline.json")
     parser.add_argument("--out", type=Path, default=HERE / "results.json")
+    parser.add_argument("--gate-config", type=Path, default=GATE_PATH)
+    parser.add_argument("--request-timeout", type=float, default=120.0)
     parser.add_argument("--pace", type=float, default=0.0,
                         help="seconds to wait between questions (hosted free-tier rate limits)")
     parser.add_argument("--update-baseline", action="store_true",
                         help="write these results as the new baseline")
     args = parser.parse_args()
+    try:
+        gate_settings = load_gate(args.gate_config)
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        parser.error(str(exc))
 
     questions = load_golden(args.golden)
     rows = []
     headers = {"Host": args.host} if args.host else {}
-    with httpx.Client(timeout=120.0, headers=headers) as client:
+    with httpx.Client(timeout=args.request_timeout, headers=headers) as client:
         for q in questions:
             started = time.perf_counter()
             response = ask(client, args.api, q["question"])
@@ -205,16 +224,19 @@ def main() -> int:
     try:
         results = summarise(rows)
         baseline = json.loads(args.baseline.read_text()) if args.baseline.exists() else None
-        failures = gate(results, baseline)
+        failures = gate(results, baseline, gate_settings)
     except NotImplementedError as exc:
         print(f"\nnot implemented yet: {exc}")
         return 2
 
     results["golden"] = str(args.golden)
     results["questions"] = len(rows)
+    results["gate_thresholds"] = gate_settings
+    results["gate_failures"] = failures
     for key in ("recall@3", "recall@5", "recall@5_by_type", "citation_validity",
                 "abstention_correctness", "answer_rate_on_answerable", "expect_hit_rate"):
         print(f"  {key:<26} {results[key]}")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nresults written to {args.out}")
     if args.update_baseline:

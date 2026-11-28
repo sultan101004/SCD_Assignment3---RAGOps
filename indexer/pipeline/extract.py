@@ -17,11 +17,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from .config import IndexerSettings, get_settings
 from .models import Document, Page
 
-# A page with fewer printable characters than this is treated as image-only.
-MIN_TEXT_CHARS = 40
-OCR_DPI = 200
+
+
+class ExtractionUnavailable(RuntimeError):
+    """The extractor is missing a system dependency."""
 
 
 def _log(msg: str, **fields: object) -> None:
@@ -29,7 +31,8 @@ def _log(msg: str, **fields: object) -> None:
                       "logger": "rahbar.indexer.extract", "msg": msg, **fields}), flush=True)
 
 
-def extract(path: str, doc_version: str, superseded: bool) -> Document:
+def extract(path: str, doc_version: str, superseded: bool,
+            settings: IndexerSettings | None = None) -> Document:
     """Return the document's text page by page.
 
     Detect pages with no text layer and OCR them; mark those pages ocr=True.
@@ -40,7 +43,7 @@ def extract(path: str, doc_version: str, superseded: bool) -> Document:
     suffix = p.suffix.lower()
     doc = Document(source=p.name, doc_version=doc_version, superseded=superseded)
     if suffix == ".pdf":
-        doc.pages = _extract_pdf(p)
+        doc.pages = _extract_pdf(p, settings or get_settings())
     elif suffix in {".html", ".htm"}:
         doc.pages = [Page(source=p.name, page=1, text=html_to_text(p.read_text("utf-8", "replace")))]
     elif suffix in {".md", ".txt"}:
@@ -64,17 +67,17 @@ def strip_front_matter(text: str) -> str:
 
 
 # ----------------------------------------------------------------------------- PDF
-def _extract_pdf(path: Path) -> list[Page]:
+def _extract_pdf(path: Path, settings: IndexerSettings) -> list[Page]:
     import pdfplumber
 
     pages: list[Page] = []
     with pdfplumber.open(str(path)) as pdf:
         for number, page in enumerate(pdf.pages, start=1):
             text = _pdf_page_text(page)
-            if len(re.sub(r"\s", "", text)) >= MIN_TEXT_CHARS:
+            if len(re.sub(r"\s", "", text)) >= settings.min_pdf_text_chars:
                 pages.append(Page(source=path.name, page=number, text=text))
                 continue
-            ocr_text = _ocr_page(path, number)
+            ocr_text = _ocr_page(path, number, settings)
             # keep whichever is longer: a cover page may have a few real characters
             if len(ocr_text.strip()) > len(text.strip()):
                 pages.append(Page(source=path.name, page=number, text=ocr_text, ocr=True))
@@ -164,19 +167,23 @@ def table_to_rows(rows: list[list[str | None]]) -> str:
     return "\n".join(out)
 
 
-def _ocr_page(path: Path, number: int) -> str:
-    """OCR one page. If Tesseract is not installed, record the loss and return ''."""
-    try:
-        import pytesseract
-        from pdf2image import convert_from_path
+def _ocr_page(path: Path, number: int, settings: IndexerSettings) -> str:
+    """OCR one page and let verification handle extraction failures."""
+    import pytesseract
+    from pdf2image import convert_from_path
+    from pdf2image.exceptions import PDFInfoNotInstalledError
 
-        images = convert_from_path(str(path), dpi=OCR_DPI, first_page=number, last_page=number)
+    try:
+        images = convert_from_path(str(path), dpi=settings.ocr_dpi,
+                                   first_page=number, last_page=number)
         if not images:
             return ""
-        return str(pytesseract.image_to_string(images[0], lang="eng"))
-    except Exception as exc:  # missing binary, corrupt image: report it, do not crash the Job
+        return str(pytesseract.image_to_string(images[0], lang=settings.ocr_language))
+    except (pytesseract.TesseractNotFoundError, PDFInfoNotInstalledError) as exc:
+        raise ExtractionUnavailable(f"OCR dependencies unavailable: {exc}") from exc
+    except Exception as exc:
         _log("ocr failed", source=path.name, page=number, error=type(exc).__name__)
-        return ""
+        raise
 
 
 # ----------------------------------------------------------------------------- HTML

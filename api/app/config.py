@@ -9,6 +9,11 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from math import isfinite
+
+
+DEFAULT_CORPUS = "FAST-NUCES"
+DEFAULT_CONTACT = "the Academic Office"
 
 
 def _int(name: str, default: int) -> int:
@@ -42,10 +47,20 @@ class Settings:
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never log it
     llm_timeout_s: float = 90.0      # a hung model call must not hold a worker forever
     max_output_tokens: int = 700
+    llm_connect_timeout_s: float = 5.0
+    llm_rate_limit_retries: int = 2
+    llm_rate_limit_max_wait_s: float = 30.0
     reasoning_effort: str = ""       # hosted reasoning models only (low | medium | high)
+    corpus_label: str = DEFAULT_CORPUS
+    corpus_contact: str = DEFAULT_CONTACT
 
     # Grounding (3.4): a passage below this cosine similarity is not evidence.
     relevance_floor: float = 0.70
+    index_info_ttl_s: float = 15.0
+    exact_term_limit: int = 3
+    query_embed_timeout_s: float = 30.0
+    query_embed_cache_size: int = 256
+    query_embed_prefix: str | None = None
 
     # Semantic cache (3.3). Empty REDIS_URL disables the cache (unit tests, local dev).
     redis_url: str = ""
@@ -54,6 +69,23 @@ class Settings:
     cache_max_entries: int = 500
 
     log_level: str = "INFO"
+
+    def __post_init__(self) -> None:
+        for name, value in (
+            ("LLM_CONNECT_TIMEOUT_S", self.llm_connect_timeout_s),
+            ("QUERY_EMBED_TIMEOUT_S", self.query_embed_timeout_s),
+        ):
+            if not isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be greater than 0")
+        for name, value in (
+            ("LLM_RATE_LIMIT_RETRIES", self.llm_rate_limit_retries),
+            ("LLM_RATE_LIMIT_MAX_WAIT_S", self.llm_rate_limit_max_wait_s),
+            ("INDEX_INFO_TTL_S", self.index_info_ttl_s),
+            ("EXACT_TERM_LIMIT", self.exact_term_limit),
+            ("QUERY_EMBED_CACHE_SIZE", self.query_embed_cache_size),
+        ):
+            if not isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be non-negative")
 
 
 def get_settings() -> Settings:
@@ -72,8 +104,18 @@ def get_settings() -> Settings:
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         llm_timeout_s=_float("LLM_TIMEOUT_S", 90.0),
         max_output_tokens=_int("MAX_OUTPUT_TOKENS", 700),
+        llm_connect_timeout_s=_float("LLM_CONNECT_TIMEOUT_S", 5.0),
+        llm_rate_limit_retries=_int("LLM_RATE_LIMIT_RETRIES", 2),
+        llm_rate_limit_max_wait_s=_float("LLM_RATE_LIMIT_MAX_WAIT_S", 30.0),
         reasoning_effort=os.environ.get("LLM_REASONING_EFFORT", ""),
+        corpus_label=os.environ.get("CORPUS_LABEL", DEFAULT_CORPUS),
+        corpus_contact=os.environ.get("CORPUS_CONTACT", DEFAULT_CONTACT),
         relevance_floor=_float("RELEVANCE_FLOOR", 0.70),
+        index_info_ttl_s=_float("INDEX_INFO_TTL_S", 15.0),
+        exact_term_limit=_int("EXACT_TERM_LIMIT", 3),
+        query_embed_timeout_s=_float("QUERY_EMBED_TIMEOUT_S", 30.0),
+        query_embed_cache_size=_int("QUERY_EMBED_CACHE_SIZE", 256),
+        query_embed_prefix=os.environ.get("EMBED_QUERY_PREFIX"),
         redis_url=os.environ.get("REDIS_URL", ""),
         cache_threshold=_float("CACHE_THRESHOLD", 0.93),
         cache_ttl_s=_int("CACHE_TTL_S", 86400),

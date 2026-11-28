@@ -20,12 +20,14 @@ def query_prefix(model: str) -> str:
 
 
 class OllamaEmbedder:
-    def __init__(self, settings: Settings, cache_size: int = 256) -> None:
+    def __init__(self, settings: Settings, cache_size: int | None = None) -> None:
         self.model = settings.embed_model
         self.url = f"{settings.ollama_url.rstrip('/')}/api/embed"
-        self.client = httpx.Client(timeout=30.0)
+        self.client = httpx.Client(timeout=settings.query_embed_timeout_s)
+        self.prefix = (query_prefix(self.model) if settings.query_embed_prefix is None
+                       else settings.query_embed_prefix)
         self._cache: OrderedDict[str, list[float]] = OrderedDict()
-        self._cache_size = cache_size
+        self._cache_size = settings.query_embed_cache_size if cache_size is None else cache_size
 
     def embed_query(self, text: str) -> list[float]:
         """One vector for one question. Memoised: the cache and the retriever both need
@@ -34,7 +36,7 @@ class OllamaEmbedder:
             self._cache.move_to_end(text)
             return self._cache[text]
         r = self.client.post(self.url, json={"model": self.model,
-                                             "input": [query_prefix(self.model) + text]})
+                                             "input": [self.prefix + text]})
         r.raise_for_status()
         vector = [float(x) for x in r.json()["embeddings"][0]]
         self._cache[text] = vector

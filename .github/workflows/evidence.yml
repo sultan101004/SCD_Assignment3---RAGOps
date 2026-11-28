@@ -45,7 +45,7 @@ jobs:
         run: scripts/ci/deploy-fixtures.sh rahbar-api:ci rahbar-ui:ci rahbar-indexer:ci
       - name: apply the real NetworkPolicies (Ollama at its kind-network IP)
         run: |
-          sed "s#192.168.49.1/32#${OLLAMA_IP}/32#g" k8s/base/networkpolicy.yaml | kubectl apply -f -
+          sed "s#127.0.0.1/32#${OLLAMA_IP}/32#g" k8s/base/networkpolicy.yaml | kubectl apply -f -
           kubectl wait --for=condition=Ready pod -l app=api -n rahbar --timeout=120s
       - name: smoke test through the Ingress, with policies enforced
         run: scripts/ci/smoke.sh
