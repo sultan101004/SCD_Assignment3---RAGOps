@@ -24,8 +24,7 @@ RUN groupadd --system --gid 10001 rahbar && \
 COPY --from=build /opt/venv /opt/venv
 WORKDIR /app
 COPY pipeline ./pipeline
-# Documents are NOT baked in: they reach the Job from a volume mounted at /corpus
-# (a PVC on the cluster, a ConfigMap of eval/fixtures in CI). See docs/PIPELINE.md.
+# Documents reach the Job through the PVC mounted at /corpus. See docs/PIPELINE.md.
 USER 10001:10001
 ENTRYPOINT ["python", "-m", "pipeline.run"]
 CMD []

@@ -1,5 +1,5 @@
 # CI (kind, in the e2e-eval job): the three fixture documents instead of the real corpus,
-# delivered as a ConfigMap the workflow creates from eval/fixtures/; the stub LLM so CI
+# loaded into the corpus PVC from eval/fixtures/; the stub LLM so CI
 # needs no generation model; embeddings from Ollama on the runner (OLLAMA_URL is patched
 # in by the workflow). Retrieval, the floor, the citation check and the gate are real.
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -15,25 +15,11 @@ patches:
     patch: |-
       - {op: replace, path: /data/LLM_PROVIDER, value: stub}
       - {op: replace, path: /data/OLLAMA_URL, value: "http://OLLAMA_HOST_IP:11434"}
-  - target: {kind: Job, name: indexer}
-    patch: |-
-      - op: replace
-        path: /spec/template/spec/volumes/0
-        value: {name: corpus, configMap: {name: rahbar-corpus-fixtures}}
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: {name: INGEST_STATE_DIR, value: /tmp/ingestion}
   - target: {kind: CronJob, name: reindex}
     patch: |-
       - op: add
         path: /spec/suspend
         value: true
-      - op: replace
-        path: /spec/jobTemplate/spec/template/spec/volumes/0
-        value: {name: corpus, configMap: {name: rahbar-corpus-fixtures}}
-      - op: add
-        path: /spec/jobTemplate/spec/template/spec/containers/0/env/-
-        value: {name: INGEST_STATE_DIR, value: /tmp/ingestion}
   # The runner's Ollama is not at the minikube host IP: drop the policies here. The evidence
   # workflow re-applies them on a Calico cluster with the right IP (evidence.yml).
   - target: {kind: NetworkPolicy}
@@ -43,10 +29,3 @@ patches:
       kind: NetworkPolicy
       metadata:
         name: any
-  - target: {kind: PersistentVolumeClaim, name: rahbar-corpus}
-    patch: |-
-      $patch: delete
-      apiVersion: v1
-      kind: PersistentVolumeClaim
-      metadata:
-        name: rahbar-corpus

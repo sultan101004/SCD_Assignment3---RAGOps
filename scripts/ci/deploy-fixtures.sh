@@ -13,11 +13,12 @@ cp -r k8s "$WORK/"
   kustomize edit set image "rahbar-api=$API_IMAGE" "rahbar-ui=$UI_IMAGE" "rahbar-indexer=$INDEXER_IMAGE"
 )
 kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -
-kubectl create configmap rahbar-corpus-fixtures -n "$NS" \
-  --from-file=eval/fixtures/academic-rules-2023.md \
-  --from-file=eval/fixtures/academic-rules-2026.md \
-  --from-file=eval/fixtures/fees-2026.md \
-  --dry-run=client -o yaml | kubectl apply -f -
+# Stage the complete input before starting the indexer. The PVC also holds its archive.
+kubectl apply -f "$WORK/k8s/base/corpus-pvc.yaml"
+kubectl apply -n "$NS" -f "$WORK/k8s/tools/corpus-loader.yaml"
+kubectl wait -n "$NS" --for=condition=Ready pod/corpus-loader --timeout=120s
+(cd eval/fixtures && tar -cf - -- ./*.md) | kubectl exec -i -n "$NS" corpus-loader -- tar xf - -C /corpus
+kubectl delete pod corpus-loader -n "$NS" --wait=true
 kustomize build "$WORK/k8s/overlays/ci" | sed "s/OLLAMA_HOST_IP/$OLLAMA_IP/g" | kubectl apply -f -
 
 kubectl rollout status statefulset/chroma -n "$NS" --timeout=300s

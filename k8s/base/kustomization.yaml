@@ -10,6 +10,7 @@ resources:
   - networkpolicy.yaml
   - chroma.yaml
   - redis.yaml
+  - corpus-pvc.yaml
   - indexer.yaml
   - api.yaml
   - ui.yaml
