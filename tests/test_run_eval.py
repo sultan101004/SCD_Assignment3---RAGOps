@@ -108,3 +108,53 @@ def test_jsonl_requires_ground_truth_page_and_preserves_human_review(tmp_path: P
     path.write_text(json.dumps(row) + "\n")
     with pytest.raises(ValueError, match="positive page"):
         run_eval.load_golden(path)
+
+
+def test_percentile_is_nearest_rank() -> None:
+    values = [5.0, 1.0, 3.0, 2.0, 4.0]
+    assert run_eval.percentile(values, 50) == 3.0
+    assert run_eval.percentile(values, 95) == 5.0
+    assert run_eval.percentile([7.0], 95) == 7.0
+    assert run_eval.percentile([], 50) is None
+
+
+def test_latency_excludes_cache_hits_and_counts_them() -> None:
+    rel = [{"source": "rules.pdf", "section": "Attendance"}]
+    rows = [_row(f"q{n}", "ordinary", False, True, rel) for n in range(4)]
+    for row, seconds in zip(rows, (10.0, 20.0, 30.0, 0.1), strict=True):
+        row["seconds"] = seconds
+    rows[3]["cache"] = "HIT"
+    results = run_eval.summarise(rows)
+    assert results["cache_hits_excluded_from_latency"] == 1
+    assert results["latency_p50_s"] == 20.0 and results["latency_p95_s"] == 30.0
+
+
+def test_citation_pages_are_scored_apart_from_validity() -> None:
+    gold = [{"source": "handbook.pdf", "page": 23}]
+    retrieved = [{"source": "handbook.pdf", "section": "Withdrawal", "page": 22, "score": 0.9}]
+    response = {"answer": "last day of makeup week", "answered_from_context": True,
+                "retrieved": retrieved,
+                "citations": [{"source": "handbook.pdf", "section": "Withdrawal", "page": 22}]}
+    assert run_eval.citation_validity(response) == 1.0
+    assert run_eval.citation_page_correct(response, gold) == [False]
+    row = {"id": "q", "type": "ordinary", "must_abstain": False, "relevant": gold,
+           "expect": "makeup", "response": response, "seconds": 1.0}
+    results = run_eval.summarise([row])
+    assert results["citation_page_accuracy"] == 0.0
+    assert results["answers_with_all_citation_pages_correct"] == 0.0
+    assert results["citation_validity"] == 1.0
+
+
+def test_flag_and_wording_disagreement_is_reported() -> None:
+    gold = [{"source": "fees.html", "page": 1}]
+    base = {"retrieved": [], "citations": []}
+    uncited = {"id": "a", "type": "hard", "must_abstain": False, "relevant": gold, "expect": None,
+               "seconds": 1.0, "response": {**base, "answer": "Rs. 12,000 per credit hour",
+                                            "answered_from_context": False}}
+    canned = {"id": "b", "type": "ordinary", "must_abstain": True, "relevant": [], "expect": None,
+              "seconds": 1.0, "response": {**base, "answered_from_context": False,
+                                           "answer": "I could not find this in the FAST documents."}}
+    results = run_eval.summarise([uncited, canned])
+    assert results["flag_and_wording_disagree"] == ["a"]
+    assert run_eval.canned_abstention("I found related passages, but I could not produce an "
+                                      "answer whose sources I can verify")
