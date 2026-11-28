@@ -6,6 +6,8 @@ network. Keep them passing, and add your own next to them (section 6).
 
 from __future__ import annotations
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -34,6 +36,7 @@ def test_ask_returns_the_response_contract(client: TestClient) -> None:
     body = AskResponse(**r.json())          # raises if any field is missing or mistyped
     assert body.provider == "stub"
     assert len(body.retrieved) == 3
+    assert "X-RAHBAR-Evidence" not in r.headers
 
 
 def test_every_citation_names_a_retrieved_passage(client: TestClient) -> None:
@@ -42,6 +45,21 @@ def test_every_citation_names_a_retrieved_passage(client: TestClient) -> None:
     assert r["citations"]
     for c in r["citations"]:
         assert (c["source"], c["section"]) in retrieved
+
+
+def test_eval_mode_reports_only_evidence_sent_to_the_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.main import app
+
+    for name, value in {"EVAL_MODE": "true", "RETRIEVER": "stub", "LLM_PROVIDER": "stub",
+                        "REDIS_URL": "", "RELEVANCE_FLOOR": "0.90"}.items():
+        monkeypatch.setenv(name, value)
+    with TestClient(app) as client:
+        response = client.post("/api/ask", json={"question": "What is the attendance requirement?"})
+    hits = response.json()["retrieved"]
+    assert response.headers["X-RAHBAR-Evidence"] == json.dumps(
+        [hit["chunk_id"] for hit in hits if hit["score"] >= 0.90], separators=(",", ":"),
+    )
+    assert response.headers["X-Cache"] == "MISS"
 
 
 def test_request_id_is_echoed(client: TestClient) -> None:

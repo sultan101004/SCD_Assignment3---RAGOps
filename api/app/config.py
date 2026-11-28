@@ -47,6 +47,8 @@ class Settings:
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never log it
     llm_timeout_s: float = 90.0      # a hung model call must not hold a worker forever
     max_output_tokens: int = 700
+    llm_seed: int | None = None
+    eval_mode: bool = False
     llm_connect_timeout_s: float = 5.0
     llm_rate_limit_retries: int = 2
     llm_rate_limit_max_wait_s: float = 30.0
@@ -71,6 +73,8 @@ class Settings:
     log_level: str = "INFO"
 
     def __post_init__(self) -> None:
+        if self.llm_seed is not None and self.llm_seed < 0:
+            raise ValueError("LLM_SEED must be non-negative")
         for name, value in (
             ("LLM_CONNECT_TIMEOUT_S", self.llm_connect_timeout_s),
             ("QUERY_EMBED_TIMEOUT_S", self.query_embed_timeout_s),
@@ -89,6 +93,7 @@ class Settings:
 
 
 def get_settings() -> Settings:
+    seed = os.environ.get("LLM_SEED")
     return Settings(
         retriever=os.environ.get("RETRIEVER", "stub"),
         llm_provider=os.environ.get("LLM_PROVIDER", "stub"),
@@ -104,6 +109,8 @@ def get_settings() -> Settings:
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         llm_timeout_s=_float("LLM_TIMEOUT_S", 90.0),
         max_output_tokens=_int("MAX_OUTPUT_TOKENS", 700),
+        llm_seed=int(seed) if seed else None,
+        eval_mode=os.environ.get("EVAL_MODE", "").lower() in {"1", "true"},
         llm_connect_timeout_s=_float("LLM_CONNECT_TIMEOUT_S", 5.0),
         llm_rate_limit_retries=_int("LLM_RATE_LIMIT_RETRIES", 2),
         llm_rate_limit_max_wait_s=_float("LLM_RATE_LIMIT_MAX_WAIT_S", 30.0),

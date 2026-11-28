@@ -227,6 +227,29 @@ recall@3, recall@5, MRR, and nDCG@5 to a timestamped file:
 CHROMA_COLLECTION=rahbar-part-b-baseline python eval/retrieval_eval.py --seed 42
 ```
 
+For the end-to-end check, run an isolated Ollama-backed API with `EVAL_MODE=true`,
+`LLM_SEED=42`, and `QUERY_EMBED_CACHE_SIZE=0`. Evaluation mode bypasses the
+semantic answer cache and includes the selected evidence IDs on each response.
+Point the evaluator at the same Chroma collection as that API:
+
+```bash
+CHROMA_COLLECTION=rahbar-part-b-baseline python eval/answer_eval.py \
+  --api "$RAHBAR_API_URL" --judge-model llama3.2:3b --seed 42
+```
+
+The report measures answer faithfulness against the evidence sent to the model,
+abstention correctness, citation agreement with golden pages, and response
+latency (p50 and p95). It also reports citation agreement with retrieved chunk
+metadata so we can spot page-label errors. A generation failure does not count
+as a correct abstention.
+
+Use `--include-context` for a team review packet. Each reviewer can record
+`{"response_sha256": "<hash from the result>", "faithful": true, "reviewer": "<name>"}`
+in a JSONL file, using `false` for unsupported answers. Run
+`python eval/answer_eval.py --rescore <run.json> --human-labels <labels.jsonl>`
+to compare those labels with the judge without sending the questions again.
+Review at least eight judged answers.
+
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):

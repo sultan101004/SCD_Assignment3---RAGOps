@@ -108,3 +108,25 @@ def test_jsonl_requires_ground_truth_page_and_preserves_human_review(tmp_path: P
     path.write_text(json.dumps(row) + "\n")
     with pytest.raises(ValueError, match="positive page"):
         run_eval.load_golden(path)
+
+
+def test_answer_scoring_marks_wrong_page_and_generation_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from answer_eval import score
+
+    hit = {"source": "rules.pdf", "page": 22, "section": "Course withdrawal"}
+    rows = [
+        {"judgment": {"kind": "answer", "faithful": True}, "must_abstain": False,
+         "response_sha256": "first", "relevant": [{"source": "rules.pdf", "page": 23}],
+         "response": {"citations": [hit], "retrieved": [hit]}, "seconds": 2.0},
+        {"judgment": {"kind": "failure", "faithful": None}, "must_abstain": True,
+         "response_sha256": "second", "relevant": [], "response": {}, "seconds": 4.0},
+    ]
+    result = score(rows, {"first": True})
+    assert result["faithfulness"] == 1.0
+    assert result["retrieved_citation_validity"] == 1.0 and result["citation_validity"] == 0.0
+    assert result["abstention_correctness"] == 0.0
+    assert result["judge_human_agreement"] == 1.0 and not result["human_label_minimum_met"]
+    assert result["latency_p50_s"] == 3.0 and result["latency_p95_s"] == 4.0
