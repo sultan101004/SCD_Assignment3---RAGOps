@@ -15,6 +15,7 @@ resources:
   - api.yaml
   - ui.yaml
   - ingress.yaml
+  - ragops.yaml
 labels:
   - pairs:
       app.kubernetes.io/part-of: rahbar
