@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from ..config import Settings
@@ -33,6 +33,8 @@ log = logging.getLogger("rahbar.answer")
 class Outcome:
     response: AskResponse
     cached: bool = False
+    decision: str = "generated"
+    evidence_ids: list[str] = field(default_factory=list)
 
 
 def _refs(passages: list[Passage]) -> list[RetrievedRef]:
@@ -58,7 +60,7 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
         return Outcome(AskResponse(
             request_id=rid, answer=smalltalk.reply(kind, settings.corpus_label), citations=[],
             answered_from_context=False, confidence="low", retrieved=[],
-            provider=provider.name))
+            provider=provider.name), decision="smalltalk")
     followup = is_followup(question)
 
     # 2. cache check: needs the question vector and the live index id
@@ -79,7 +81,8 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
             cached_body, sim = hit
             log.info("answered", extra={"cache": "hit", "cache_similarity": round(sim, 4),
                                         "answered_from_context": True})
-            return Outcome(AskResponse(**{**cached_body, "request_id": rid}), cached=True)
+            return Outcome(AskResponse(**{**cached_body, "request_id": rid}),
+                           cached=True, decision="cache_hit")
         metrics.CACHE.labels(result="miss").inc()
     elif cache.enabled:
         metrics.CACHE.labels(result="skip").inc()
@@ -93,10 +96,12 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
     evidence = grounding.above_floor(passages, settings.relevance_floor)
     used_fallback = False
     dropped = 0
+    decision = "generated"
     if not evidence:
         answer = grounding.abstention("no retrieved passage cleared the relevance floor",
                                       corpus=settings.corpus_label, contact=settings.corpus_contact)
         metrics.ABSTENTIONS.labels(reason="below_floor").inc()
+        decision = "below_floor"
     else:
         # 5-7. augment, generate, validate (retry inside the provider), fallback here
         started = time.perf_counter()
@@ -106,10 +111,14 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
             log.warning("generation failed, serving fallback", extra={"error": str(exc)})
             answer = grounding.fallback()
             used_fallback = True
+            decision = "generation_error"
             metrics.FALLBACKS.labels(reason="generation").inc()
         metrics.GENERATION_LATENCY.observe(time.perf_counter() - started)
         # cite only what was retrieved for THIS request
+        model_answered = answer.answered_from_context
         answer, dropped = grounding.enforce_citations(answer, evidence, settings.corpus_contact)
+        if model_answered and not answer.answered_from_context:
+            decision = "invalid_citations"
         if dropped:
             metrics.CITATIONS_DROPPED.inc(dropped)
         if not answer.answered_from_context and not used_fallback:
@@ -134,4 +143,4 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
     body: dict[str, Any] = response.model_dump()
     if vector is not None and index_id and should_cache(question, body, used_fallback):
         cache.store(index_id, vector, question, body)
-    return Outcome(response)
+    return Outcome(response, decision=decision, evidence_ids=[p.chunk_id for p in evidence])

@@ -77,29 +77,32 @@ class NullCache:
 class SemanticCache:
     enabled = True
 
-    def __init__(self, client: Any, threshold: float, ttl_s: int, max_entries: int) -> None:
+    def __init__(self, client: Any, threshold: float, ttl_s: int, max_entries: int,
+                 *, prefix: str = PREFIX) -> None:
         self.r = client
         self.threshold = threshold
         self.ttl_s = ttl_s
         self.max_entries = max_entries
+        self.prefix = prefix
         self._current_index: str | None = None
 
     @classmethod
-    def from_url(cls, url: str, threshold: float, ttl_s: int, max_entries: int) -> SemanticCache:
+    def from_url(cls, url: str, threshold: float, ttl_s: int, max_entries: int,
+                 *, prefix: str = PREFIX) -> SemanticCache:
         import redis
 
         client = redis.Redis.from_url(url, socket_timeout=1.0, socket_connect_timeout=1.0)
-        return cls(client, threshold, ttl_s, max_entries)
+        return cls(client, threshold, ttl_s, max_entries, prefix=prefix)
 
     def ping(self) -> bool:
         return bool(self.r.ping())
 
     def _key(self, index_id: str) -> str:
-        return PREFIX + index_id
+        return self.prefix + index_id
 
     def invalidate_other_generations(self, index_id: str) -> int:
         """Expire every entry answered from an older index."""
-        stale = [k for k in self.r.scan_iter(match=PREFIX + "*", count=100)
+        stale = [k for k in self.r.scan_iter(match=self.prefix + "*", count=100)
                  if (k.decode() if isinstance(k, bytes) else k) != self._key(index_id)]
         if stale:
             self.r.delete(*stale)
@@ -140,7 +143,9 @@ class SemanticCache:
             log.warning("cache store failed", extra={"error": type(exc).__name__})
 
 
-def build_cache(redis_url: str, threshold: float, ttl_s: int, max_entries: int) -> Cache:
+def build_cache(redis_url: str, threshold: float, ttl_s: int, max_entries: int,
+                *, prompt_variant: str = "baseline") -> Cache:
     if not redis_url:
         return NullCache()
-    return SemanticCache.from_url(redis_url, threshold, ttl_s, max_entries)
+    prefix = PREFIX if prompt_variant == "baseline" else f"rahbar:prompt-cache:{prompt_variant}:"
+    return SemanticCache.from_url(redis_url, threshold, ttl_s, max_entries, prefix=prefix)

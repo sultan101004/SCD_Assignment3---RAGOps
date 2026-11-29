@@ -4,7 +4,9 @@
 FROM nginxinc/nginx-unprivileged:1.27.5-alpine3.21
 LABEL org.opencontainers.image.title="rahbar-ui"
 USER root
-RUN apk upgrade --no-cache
+# The static UI uses neither module. Removing both also drops their libxml2 dependency.
+RUN apk del --no-cache nginx-module-njs nginx-module-xslt \
+    && apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY index.html /usr/share/nginx/html/index.html
 USER 101

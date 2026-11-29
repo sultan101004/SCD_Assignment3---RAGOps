@@ -9,9 +9,9 @@ CronJob, or `kubectl create job --from=cronjob/reindex ...`). Querying runs on e
 The PDFs are not committed and not baked into the image (the image is public on Docker Hub). On the
 cluster they live on the `rahbar-corpus` PVC: `make corpus-load` starts a short-lived busybox pod
 (`k8s/tools/corpus-loader.yaml`) and streams `corpus/raw/` into the volume with `tar | kubectl exec`.
-The Job mounts the PVC read-only at `/corpus`; its `wait-for-corpus` init container keeps it from
-failing (and burning `backoffLimit`) if it is applied before the corpus is loaded. In CI the three
-fixture documents arrive as a ConfigMap instead (`k8s/overlays/ci`).
+The Job mounts the PVC at `/corpus` so it can archive and quarantine documents. Its
+`wait-for-corpus` init container waits for the input files. CI uses the same loader pod to
+stage the fixture documents on the PVC before it starts the indexer.
 
 ## Extraction (`indexer/pipeline/extract.py`)
 

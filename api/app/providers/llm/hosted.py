@@ -83,4 +83,5 @@ class HostedProvider:
         return str(body["choices"][0]["message"]["content"] or "")
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages, self.settings.corpus_label)
+        return generate_validated(self._chat, question, passages, self.settings.corpus_label,
+                                  prompt_variant=self.settings.prompt_variant)

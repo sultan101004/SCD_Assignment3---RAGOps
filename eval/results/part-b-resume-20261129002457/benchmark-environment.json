@@ -1,0 +1,23 @@
+{
+  "kubernetes": {
+    "context": "rahbar-a3-verify",
+    "namespace": "rahbar",
+    "job": "part-b-resume-20261129002457",
+    "image_id": "sha256:58b3e868d7d2623e9712b240057ba1e5861aa3557c758677da2be3a6c2fee957"
+  },
+  "models": [
+    {
+      "name": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "name": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "quantization": "F16"
+    }
+  ],
+  "ollama_preview_keep_alive": "0s",
+  "embedding_timing_includes_model_load": true,
+  "measurement_note": "Both repetitions use the same local memory-saving Ollama endpoint. The embedding timing includes model loading even though the evaluator labels it warm_wall_clock."
+}

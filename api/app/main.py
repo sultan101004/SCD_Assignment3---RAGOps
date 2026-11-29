@@ -35,7 +35,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.retriever = get_retriever(settings)
     app.state.provider = get_provider(settings)
     app.state.cache = build_cache(settings.redis_url, settings.cache_threshold,
-                                  settings.cache_ttl_s, settings.cache_max_entries)
+                                  settings.cache_ttl_s, settings.cache_max_entries,
+                                  prompt_variant=settings.prompt_variant)
     # The embedding pin (4.4): compare the collection's embed_model metadata with
     # EMBED_MODEL. On a mismatch this logs the conflict and /readyz keeps answering 503.
     # This process only reads the index. The indexer Job writes it (ADR 0001).
@@ -45,7 +46,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         extra={"retriever": settings.retriever, "llm_provider": settings.llm_provider,
                "embed_model": settings.embed_model, "top_k": settings.top_k,
                "relevance_floor": settings.relevance_floor, "temperature": settings.temperature,
-               "cache": app.state.cache.enabled, "cache_threshold": settings.cache_threshold},
+               "cache": app.state.cache.enabled, "cache_threshold": settings.cache_threshold,
+               "prompt_variant": settings.prompt_variant},
     )
     yield
 
