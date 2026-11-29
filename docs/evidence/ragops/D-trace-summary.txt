@@ -1,0 +1,31 @@
+$ python scripts/trace_summary.py --dir traces
+{
+  "queries": 3,
+  "top1_similarity": {
+    "count": 3,
+    "p50": 0.844,
+    "min": 0.5945,
+    "histogram": {
+      "0.3-0.4": 0,
+      "0.4-0.5": 0,
+      "0.5-0.6": 1,
+      "0.6-0.7": 0,
+      "0.7-0.8": 0,
+      "0.8-0.9": 2,
+      "0.9-1.0": 0
+    }
+  },
+  "abstention_rate": 0.3333,
+  "cache_hit_rate": 0.0,
+  "p95_latency_ms_per_stage": {
+    "cache_check": 6714.8,
+    "retrieval": 6.3,
+    "generation": 66302.2,
+    "total": 73038.2
+  },
+  "injection_attempts_flagged": 1,
+  "decisions": {
+    "below_floor": 1,
+    "generated": 2
+  }
+}

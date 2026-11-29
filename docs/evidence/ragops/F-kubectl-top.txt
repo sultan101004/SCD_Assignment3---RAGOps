@@ -1,0 +1,8 @@
+NAME                             CPU(cores)   MEMORY(bytes)   
+api-76865bc757-h42tx             2m           69Mi            
+api-76865bc757-v8tk4             2m           68Mi            
+api-76865bc757-w5rkg             2m           68Mi            
+api-candidate-667698f999-s6b7s   3m           99Mi            
+chroma-0                         2m           24Mi            
+redis-75d5cb74-l4sn8             6m           5Mi             
+ui-754fbdc569-2zvb5              1m           2Mi             

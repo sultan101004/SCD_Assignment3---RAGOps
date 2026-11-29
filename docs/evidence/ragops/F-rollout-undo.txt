@@ -1,0 +1,21 @@
+$ kubectl set env deploy/api CHROMA_COLLECTION=rahbar-bad -n rahbar   # a bad release: points the api at a collection that does not exist
+deployment.apps/api env updated
+$ kubectl rollout status deploy/api -n rahbar --timeout=75s
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+$ kubectl get pods -n rahbar -l app=api   # new pod never READY; maxUnavailable: 0 keeps the old pods serving
+NAME                   READY   STATUS    RESTARTS   AGE
+api-74f95c7f89-mkkcc   0/1     Running   0          75s
+api-76865bc757-h42tx   1/1     Running   0          9m33s
+api-76865bc757-v8tk4   1/1     Running   0          9m33s
+api-76865bc757-w5rkg   1/1     Running   0          9m33s
+$ kubectl rollout undo deploy/api -n rahbar
+deployment.apps/api rolled back
+$ kubectl rollout status deploy/api -n rahbar
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+NAME                   READY   STATUS        RESTARTS   AGE
+api-74f95c7f89-mkkcc   0/1     Terminating   0          76s
+api-76865bc757-h42tx   1/1     Running       0          9m34s
+api-76865bc757-v8tk4   1/1     Running       0          9m34s
+api-76865bc757-w5rkg   1/1     Running       0          9m34s

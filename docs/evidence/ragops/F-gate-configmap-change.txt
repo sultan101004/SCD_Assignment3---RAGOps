@@ -1,0 +1,47 @@
+$ kubectl apply -f k8s/tools/gate-job.yaml   # thresholds from ConfigMap rahbar-gate (max_latency_p95_s: 180)
+gate   Failed   0/1           6s         6s
+Run 1 PASS recall@5: 0.7667 >= 0.7467
+Run 1 PASS faithfulness: 1.0000 >= 0.9000
+Run 1 FAIL citation_validity: 0.4762 >= 0.5217
+Run 1 PASS abstention_correctness: 1.0000 >= 1.0000
+Run 1 FAIL factual_answers_judged: 20.0000 >= 21.0000
+Run 1 PASS latency_p95_s: 94.9577 <= 180.0000
+Run 2 PASS recall@5: 0.7667 >= 0.7gate   Failed   0/1           9s         9s
+Run 1 PASS recall@5: 0.7667 >= 0.7467
+Run 1 PASS faithfulness: 1.0000 >= 0.9000
+Run 1 FAIL citation_validity: 0.4762 >= 0.5217
+Run 1 PASS abstention_correctness: 1.0000 >= 1.0000
+Run 1 FAIL factual_answers_judged: 20.0000 >= 21.0000
+Run 1 FAIL latency_p95_s: 94.9577 <= 50.0000
+Run 2 PASS recall@5: 0.7667 >= 0.7467
+Run 2 PASS faithfulness: 1.0000 >= 0.9000
+Run 2 FAIL citation_validity: 0.4762 >= 0.5417
+Run 2 PASS abstention_correctness: 1.0000 >= 1.0000
+Run 2 FAIL factual_answers_judged: 20.0000 >= 22.0000
+Run 2 FAIL latency_p95_s: 84.1802 <= 50.0000
+Release gate failed. Report: /tmp/gate.json
+thresholds {'max_recall_at_5_drop': 0.02, 'min_faithfulness': 0.9, 'max_latency_p95_s': 50, 'max_citation_validity_drop': 0.0}
+GATE FAIL
+ failed: citation_validity run 1 value 0.476 >= 0.522
+ failed: factual_answers_judged run 1 value 20.0 >= 21.0
+ failed: latency_p95_s run 1 value 94.958 <= 50.0
+ failed: citation_validity run 2 value 0.476 >= 0.542
+ failed: factual_answers_judged run 2 value 20.0 >= 22.0
+ failed: latency_p95_s run 2 value 84.18 <= 50.0
+0 >= 21.0000
+Run 1 FAIL latency_p95_s: 94.9577 <= 50.0000
+Run 2 PASS recall@5: 0.7667 >= 0.7467
+Run 2 PASS faithfulness: 1.0000 >= 0.9000
+Run 2 FAIL citation_validity: 0.4762 >= 0.5417
+Run 2 PASS abstention_correctness: 1.0000 >= 1.0000
+Run 2 FAIL factual_answers_judged: 20.0000 >= 22.0000
+Run 2 FAIL latency_p95_s: 84.1802 <= 50.0000
+Release gate failed. Report: /tmp/gate.json
+thresholds {'max_recall_at_5_drop': 0.02, 'min_faithfulness': 0.9, 'max_latency_p95_s': 50, 'max_citation_validity_drop': 0.0}
+GATE FAIL
+ failed: citation_validity run 1 value 0.476 >= 0.522
+ failed: factual_answers_judged run 1 value 20.0 >= 21.0
+ failed: latency_p95_s run 1 value 94.958 <= 50.0
+ failed: citation_validity run 2 value 0.476 >= 0.542
+ failed: factual_answers_judged run 2 value 20.0 >= 22.0
+ failed: latency_p95_s run 2 value 84.18 <= 50.0

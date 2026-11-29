@@ -1,112 +1,112 @@
 {
- "method": "tfidf",
- "threshold": 0.3,
- "min_coverage": 0.5,
- "golden_questions": 44,
+ "method": "ollama",
+ "threshold": 0.7,
+ "min_coverage": 0.85,
+ "golden_questions": 38,
  "live_queries": 40,
  "covered": 26,
  "coverage": 0.65,
- "passed": true,
- "coverage_in_domain": 0.6429,
- "coverage_out_of_domain": 0.6667,
+ "passed": false,
+ "coverage_in_domain": 0.8571,
+ "coverage_out_of_domain": 0.1667,
  "uncovered": [
   {
    "id": "l03",
    "domain": "in",
    "query": "how much tuition do I get back if I drop in the first week",
-   "best_golden": "b21",
-   "similarity": 0.2015
-  },
-  {
-   "id": "l05",
-   "domain": "in",
-   "query": "can I get a refund for one dropped course",
-   "best_golden": "b04",
-   "similarity": 0.1992
-  },
-  {
-   "id": "l12",
-   "domain": "in",
-   "query": "what attendance percentage is required",
-   "best_golden": "b06",
-   "similarity": 0.2347
+   "best_golden": "b03",
+   "similarity": 0.6759
   },
   {
    "id": "l14",
    "domain": "in",
    "query": "can I use ChatGPT to write my assignment",
-   "best_golden": "b01",
-   "similarity": 0.0
-  },
-  {
-   "id": "l15",
-   "domain": "in",
-   "query": "how many years do I get to complete my BS degree",
-   "best_golden": "team-hard-05",
-   "similarity": 0.1383
-  },
-  {
-   "id": "l17",
-   "domain": "in",
-   "query": "cost of one credit hour",
-   "best_golden": "team-hard-01",
-   "similarity": 0.2659
-  },
-  {
-   "id": "l19",
-   "domain": "in",
-   "query": "what is the penalty for late fee payment",
-   "best_golden": "b15",
-   "similarity": 0.1482
-  },
-  {
-   "id": "l26",
-   "domain": "in",
-   "query": "what is the maximum number of credit hours in a semester",
-   "best_golden": "b16",
-   "similarity": 0.2594
+   "best_golden": "team-abstain-01",
+   "similarity": 0.5714
   },
   {
    "id": "l27",
    "domain": "in",
    "query": "can I repeat a course to improve my grade",
-   "best_golden": "b09",
-   "similarity": 0.2022
+   "best_golden": "b22",
+   "similarity": 0.6305
   },
   {
    "id": "l28",
    "domain": "in",
    "query": "what happens if I plagiarise in an exam",
-   "best_golden": "b02",
-   "similarity": 0.1823
+   "best_golden": "b24",
+   "similarity": 0.6397
   },
   {
-   "id": "l30",
+   "id": "l31",
    "domain": "out",
-   "query": "is there a hostel for female students and what are the charges",
-   "best_golden": "b25",
-   "similarity": 0.1474
+   "query": "what time does the university bus leave from the main gate",
+   "best_golden": "b12",
+   "similarity": 0.5964
+  },
+  {
+   "id": "l32",
+   "domain": "out",
+   "query": "are there pick and drop transport routes for Lahore",
+   "best_golden": "b26",
+   "similarity": 0.5909
+  },
+  {
+   "id": "l33",
+   "domain": "out",
+   "query": "how do I get an internship placement through the career office",
+   "best_golden": "team-abstain-08",
+   "similarity": 0.5228
   },
   {
    "id": "l34",
    "domain": "out",
    "query": "when is the next campus job fair",
-   "best_golden": "b15",
-   "similarity": 0.1951
+   "best_golden": "team-direct-04",
+   "similarity": 0.5708
+  },
+  {
+   "id": "l35",
+   "domain": "out",
+   "query": "how do I join the university cricket team",
+   "best_golden": "b25",
+   "similarity": 0.6201
   },
   {
    "id": "l36",
    "domain": "out",
    "query": "which societies can I join and how do I register for one",
-   "best_golden": "b04",
-   "similarity": 0.2027
+   "best_golden": "b08",
+   "similarity": 0.5828
   },
   {
    "id": "l37",
    "domain": "out",
    "query": "what is the wifi password in the library",
-   "best_golden": "e03",
-   "similarity": 0.2654
+   "best_golden": "b27",
+   "similarity": 0.5923
+  },
+  {
+   "id": "l38",
+   "domain": "out",
+   "query": "how do I reset my student portal password",
+   "best_golden": "b29",
+   "similarity": 0.5901
+  },
+  {
+   "id": "l39",
+   "domain": "out",
+   "query": "is there a medical centre on campus and what are its timings",
+   "best_golden": "b26",
+   "similarity": 0.6148
+  },
+  {
+   "id": "l40",
+   "domain": "out",
+   "query": "how do I get a parking sticker for my car",
+   "best_golden": "team-abstain-01",
+   "similarity": 0.5223
   }
  ],
  "rows": [
@@ -115,280 +115,280 @@
    "domain": "in",
    "query": "what cgpa do i need so i dont get academic warning",
    "best_golden": "b01",
-   "similarity": 0.3812
+   "similarity": 0.8572
   },
   {
    "id": "l02",
    "domain": "in",
    "query": "minimum gpa for dean list honors",
    "best_golden": "b06",
-   "similarity": 0.6178
+   "similarity": 0.8362
   },
   {
    "id": "l03",
    "domain": "in",
    "query": "how much tuition do I get back if I drop in the first week",
-   "best_golden": "b21",
-   "similarity": 0.2015
+   "best_golden": "b03",
+   "similarity": 0.6759
   },
   {
    "id": "l04",
    "domain": "in",
    "query": "admission fee amount",
    "best_golden": "b04",
-   "similarity": 0.3906
+   "similarity": 0.7628
   },
   {
    "id": "l05",
    "domain": "in",
    "query": "can I get a refund for one dropped course",
-   "best_golden": "b04",
-   "similarity": 0.1992
+   "best_golden": "b05",
+   "similarity": 0.8027
   },
   {
    "id": "l06",
    "domain": "in",
    "query": "last day to withdraw from a course",
    "best_golden": "b19",
-   "similarity": 0.4573
+   "similarity": 0.8788
   },
   {
    "id": "l07",
    "domain": "in",
    "query": "how long can I freeze my admission",
    "best_golden": "b08",
-   "similarity": 0.4904
+   "similarity": 0.8829
   },
   {
    "id": "l08",
    "domain": "in",
    "query": "how many grade points is an A-",
    "best_golden": "b09",
-   "similarity": 0.7163
+   "similarity": 0.757
   },
   {
    "id": "l09",
    "domain": "in",
    "query": "is wearing shorts on campus allowed",
    "best_golden": "b10",
-   "similarity": 0.4122
+   "similarity": 0.8884
   },
   {
    "id": "l10",
    "domain": "in",
    "query": "what is the rule on smoking in the university",
    "best_golden": "b11",
-   "similarity": 0.5116
+   "similarity": 0.9035
   },
   {
    "id": "l11",
    "domain": "in",
    "query": "how many days to apply for paper rechecking after result",
    "best_golden": "b07",
-   "similarity": 0.3315
+   "similarity": 0.851
   },
   {
    "id": "l12",
    "domain": "in",
    "query": "what attendance percentage is required",
-   "best_golden": "b06",
-   "similarity": 0.2347
+   "best_golden": "b14",
+   "similarity": 0.7126
   },
   {
    "id": "l13",
    "domain": "in",
    "query": "what is the security deposit and is it returned",
    "best_golden": "b18",
-   "similarity": 0.477
+   "similarity": 0.7207
   },
   {
    "id": "l14",
    "domain": "in",
    "query": "can I use ChatGPT to write my assignment",
-   "best_golden": "b01",
-   "similarity": 0.0
+   "best_golden": "team-abstain-01",
+   "similarity": 0.5714
   },
   {
    "id": "l15",
    "domain": "in",
    "query": "how many years do I get to complete my BS degree",
-   "best_golden": "team-hard-05",
-   "similarity": 0.1383
+   "best_golden": "b23",
+   "similarity": 0.7349
   },
   {
    "id": "l16",
    "domain": "in",
    "query": "what happens if my cgpa stays low for three semesters",
    "best_golden": "b02",
-   "similarity": 0.4982
+   "similarity": 0.8954
   },
   {
    "id": "l17",
    "domain": "in",
    "query": "cost of one credit hour",
    "best_golden": "team-hard-01",
-   "similarity": 0.2659
+   "similarity": 0.8032
   },
   {
    "id": "l18",
    "domain": "in",
    "query": "can I pay the semester fee in installments",
    "best_golden": "team-hard-05",
-   "similarity": 0.4106
+   "similarity": 0.7745
   },
   {
    "id": "l19",
    "domain": "in",
    "query": "what is the penalty for late fee payment",
-   "best_golden": "b15",
-   "similarity": 0.1482
+   "best_golden": "team-hard-06",
+   "similarity": 0.7087
   },
   {
    "id": "l20",
    "domain": "in",
    "query": "how long is the summer semester",
    "best_golden": "b13",
-   "similarity": 0.6368
+   "similarity": 0.9204
   },
   {
    "id": "l21",
    "domain": "in",
    "query": "minimum credit hours for the Rector list",
    "best_golden": "b16",
-   "similarity": 0.6844
+   "similarity": 0.9411
   },
   {
    "id": "l22",
    "domain": "in",
    "query": "campus transfer fee",
    "best_golden": "b15",
-   "similarity": 1.0
+   "similarity": 0.9827
   },
   {
    "id": "l23",
    "domain": "in",
    "query": "who approves my course withdrawal request",
    "best_golden": "b19",
-   "similarity": 0.7882
+   "similarity": 0.8864
   },
   {
    "id": "l24",
    "domain": "in",
    "query": "is there a scholarship for needy students",
    "best_golden": "team-direct-07",
-   "similarity": 0.3776
+   "similarity": 0.7221
   },
   {
    "id": "l25",
    "domain": "in",
    "query": "what is the last date to submit the fee",
    "best_golden": "team-direct-04",
-   "similarity": 0.6454
+   "similarity": 0.9733
   },
   {
    "id": "l26",
    "domain": "in",
    "query": "what is the maximum number of credit hours in a semester",
-   "best_golden": "b16",
-   "similarity": 0.2594
+   "best_golden": "team-hard-01",
+   "similarity": 0.8738
   },
   {
    "id": "l27",
    "domain": "in",
    "query": "can I repeat a course to improve my grade",
-   "best_golden": "b09",
-   "similarity": 0.2022
+   "best_golden": "b22",
+   "similarity": 0.6305
   },
   {
    "id": "l28",
    "domain": "in",
    "query": "what happens if I plagiarise in an exam",
-   "best_golden": "b02",
-   "similarity": 0.1823
+   "best_golden": "b24",
+   "similarity": 0.6397
   },
   {
    "id": "l29",
    "domain": "out",
    "query": "how do I apply for a hostel room",
    "best_golden": "b25",
-   "similarity": 0.3855
+   "similarity": 0.759
   },
   {
    "id": "l30",
    "domain": "out",
    "query": "is there a hostel for female students and what are the charges",
    "best_golden": "b25",
-   "similarity": 0.1474
+   "similarity": 0.7607
   },
   {
    "id": "l31",
    "domain": "out",
    "query": "what time does the university bus leave from the main gate",
-   "best_golden": "b04",
-   "similarity": 0.3194
+   "best_golden": "b12",
+   "similarity": 0.5964
   },
   {
    "id": "l32",
    "domain": "out",
    "query": "are there pick and drop transport routes for Lahore",
-   "best_golden": "e06",
-   "similarity": 0.5748
+   "best_golden": "b26",
+   "similarity": 0.5909
   },
   {
    "id": "l33",
    "domain": "out",
    "query": "how do I get an internship placement through the career office",
-   "best_golden": "e01",
-   "similarity": 1.0
+   "best_golden": "team-abstain-08",
+   "similarity": 0.5228
   },
   {
    "id": "l34",
    "domain": "out",
    "query": "when is the next campus job fair",
-   "best_golden": "b15",
-   "similarity": 0.1951
+   "best_golden": "team-direct-04",
+   "similarity": 0.5708
   },
   {
    "id": "l35",
    "domain": "out",
    "query": "how do I join the university cricket team",
-   "best_golden": "e02",
-   "similarity": 0.5558
+   "best_golden": "b25",
+   "similarity": 0.6201
   },
   {
    "id": "l36",
    "domain": "out",
    "query": "which societies can I join and how do I register for one",
-   "best_golden": "b04",
-   "similarity": 0.2027
+   "best_golden": "b08",
+   "similarity": 0.5828
   },
   {
    "id": "l37",
    "domain": "out",
    "query": "what is the wifi password in the library",
-   "best_golden": "e03",
-   "similarity": 0.2654
+   "best_golden": "b27",
+   "similarity": 0.5923
   },
   {
    "id": "l38",
    "domain": "out",
    "query": "how do I reset my student portal password",
-   "best_golden": "e03",
-   "similarity": 1.0
+   "best_golden": "b29",
+   "similarity": 0.5901
   },
   {
    "id": "l39",
    "domain": "out",
    "query": "is there a medical centre on campus and what are its timings",
-   "best_golden": "e04",
-   "similarity": 1.0
+   "best_golden": "b26",
+   "similarity": 0.6148
   },
   {
    "id": "l40",
    "domain": "out",
    "query": "how do I get a parking sticker for my car",
-   "best_golden": "e05",
-   "similarity": 1.0
+   "best_golden": "team-abstain-01",
+   "similarity": 0.5223
   }
  ]
 }

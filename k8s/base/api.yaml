@@ -85,9 +85,12 @@ spec:
                 - ALL
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
+            - {name: traces, mountPath: /traces}
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: traces
+          persistentVolumeClaim: {claimName: rahbar-traces}
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler

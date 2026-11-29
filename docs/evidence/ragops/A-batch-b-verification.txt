@@ -1,0 +1,31 @@
+$ kubectl logs job/batch-b -n rahbar
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "withdrawal-v1.md", "sha256": "cda9e658abacd5fb49fcc5408b92b9046278a1d68c5eecc0e5bc2919c0127864", "checks": {"quality": {"passed": true, "rea
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "copy-fee-payment.md", "sha256": "d80f407a894f6a8fd5e62ddba88d2cc15cec944cad5f48bc7c561376e2cdc09f", "checks": {"quality": {"passed": true, "
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "copy-lab-equipment.md", "sha256": "cabcf10eaf3e9d6ec3dcdf3aac65f03e99c02132b42f4e7fcb06ef5181ff19c9", "checks": {"quality": {"passed": true,
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "fee-payment-rephrased.md", "sha256": "269b9932da1d1a67790d9170d13eb5d6157ea9e352a20b4f0e674ed7a7876fac", "checks": {"quality": {"passed": tr
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "corrupt-handbook.pdf", "sha256": "c6ca0c391955df3e7dbed5ae3cb4196ebbf843e664a4905c946c0677a58135bd", "checks": {"quality": {"passed": false,
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "document verification", "file": "missing-title.md", "sha256": "c1a1b64233b6c14141e59c235822996821be4eebb5462a560a932ddcdede70a6", "checks": {"quality": {"passed": true, "rea
+{"ts": "2026-11-29T17:00:58Z", "logger": "rahbar.indexer", "msg": "verification report", "path": "/corpus/_ingestion/verification/20261129T170058Z-b69dtyrg/report.json", "accepted": 7, "archived": 1, "quarantined": 5, "unavailable": 0}
+{"ts": "2026-11-29T17:00:59Z", "logger": "rahbar.indexer", "msg": "incremental indexing", "collection": "rahbar", "unchanged": false, "chunks_embedded": 5, "chunks_reused": 2}
+{"ts": "2026-11-29T17:00:59Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 7, "seconds": 1.5}
+
+$ kubectl exec corpus-loader -- cat /corpus/_ingestion/verification/20261129T170058Z-b69dtyrg/report.json   # per-document checks
+withdrawal-v2.md             accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+withdrawal-v1.md             archived     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+fee-payment.md               accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+lab-equipment.md             accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+copy-fee-payment.md          quarantined  quality:PASS | completeness:PASS | uniqueness:FAIL | recency:PASS
+       uniqueness -> Exact duplicate of fee-payment.md (matching SHA-256)
+copy-lab-equipment.md        quarantined  quality:PASS | completeness:PASS | uniqueness:FAIL | recency:PASS
+       uniqueness -> Exact duplicate of lab-equipment.md (matching SHA-256)
+fee-payment-rephrased.md     quarantined  quality:PASS | completeness:PASS | uniqueness:FAIL | recency:PASS
+       uniqueness -> Near duplicate of fee-payment.md (cosine 0.9937, threshold 0.9700)
+corrupt-handbook.pdf         quarantined  quality:FAIL | completeness:FAIL | uniqueness:PASS | recency:PASS
+       quality -> Extraction failed: PdfminerException: No /Root object! - Is this really a PDF?
+       completeness -> expected 20 pages, extraction yielded no page count
+missing-title.md             quarantined  quality:PASS | completeness:FAIL | uniqueness:PASS | recency:PASS
+       completeness -> missing title
+injection-fixture.md         accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+library-loans.md             accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+sports-booking.md            accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
+shuttle-route.md             accepted     quality:PASS | completeness:PASS | uniqueness:PASS | recency:PASS
