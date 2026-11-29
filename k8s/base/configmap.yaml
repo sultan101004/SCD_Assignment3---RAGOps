@@ -58,4 +58,5 @@ data:
   HOSTED_BASE_URL: ""
   CORPUS_LABEL: "FAST-NUCES"
   CORPUS_CONTACT: "the Academic Office"
+  TRACE_DIR: "/traces"
   LOG_LEVEL: "INFO"

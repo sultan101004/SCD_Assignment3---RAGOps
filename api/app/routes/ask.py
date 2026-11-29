@@ -18,6 +18,7 @@ def ask(body: AskRequest, request: Request, response: Response) -> AskResponse:
     settings = state.settings
     outcome = run(body.question, state.retriever, state.provider, settings,
                   None if settings.eval_mode else state.cache)
+    response.headers["X-Trace-ID"] = outcome.trace_id
     response.headers["X-Cache"] = "HIT" if outcome.cached else "MISS"
     if settings.eval_mode:
         response.headers["X-RAHBAR-Decision"] = outcome.decision

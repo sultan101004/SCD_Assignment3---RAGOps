@@ -72,6 +72,10 @@ class Settings:
     cache_ttl_s: int = 86400
     cache_max_entries: int = 500
 
+    # Traces (Part D): one JSON line per query on stdout and, if TRACE_DIR is set, in a file
+    trace_dir: str = ""
+    trace_enabled: bool = True
+
     log_level: str = "INFO"
 
     def __post_init__(self) -> None:
@@ -132,5 +136,7 @@ def get_settings() -> Settings:
         cache_threshold=_float("CACHE_THRESHOLD", 0.93),
         cache_ttl_s=_int("CACHE_TTL_S", 86400),
         cache_max_entries=_int("CACHE_MAX_ENTRIES", 500),
+        trace_dir=os.environ.get("TRACE_DIR", ""),
+        trace_enabled=os.environ.get("TRACE_ENABLED", "true").lower() not in {"0", "false"},
         log_level=os.environ.get("LOG_LEVEL", "INFO"),
     )

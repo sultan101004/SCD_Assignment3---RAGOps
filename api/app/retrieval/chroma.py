@@ -103,6 +103,13 @@ class ChromaRetriever:
     def embed_query(self, question: str) -> list[float]:
         return self.embedder.embed_query(question)
 
+    def filters_for(self, question: str) -> dict[str, Any]:
+        """The metadata filter and exact terms retrieve() applies to this question (for traces)."""
+        info = self.index_info()
+        older = wants_older_version(question, info.current_policy_year)
+        return {"where": None if older else {"superseded": False},
+                "exact_terms": exact_terms(question, self.settings.exact_term_limit)}
+
     # ---------------------------------------------------------------- the query
     def retrieve(self, question: str, k: int) -> list[Passage]:
         vector = self.embed_query(question)
@@ -143,5 +150,6 @@ class ChromaRetriever:
                 score=round(1.0 - float(dist), 4),          # cosine distance -> similarity
                 doc_version=str(meta.get("doc_version", "")) or None,
                 superseded=bool(meta.get("superseded", False)), lexical=lexical,
+                doc_id=str(meta.get("doc_id", "")),
             ))
         return out
