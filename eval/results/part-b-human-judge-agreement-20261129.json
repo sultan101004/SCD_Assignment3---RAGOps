@@ -1,0 +1,151 @@
+{
+  "review_date": "2026-11-29",
+  "source": "first Part B repetition",
+  "index_id": "20261128T165354Z-db22b336",
+  "golden_sha256": "e93e1d2d8ee6529f88d70a4c1ea8b20e15658c9488db0c0286767fbf856d4ead",
+  "judge_model": "llama3.2:3b",
+  "questions_reviewed": 8,
+  "agreement_count": 8,
+  "agreement_rate": 1.0,
+  "reviews": [
+    {
+      "id": "b01",
+      "response_sha256": "74face4ba4048690e1e80987da453a04b5623904769f4d4c9c70625ce9f63dd9",
+      "reviewer": "Sultan Shah",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The evidence clearly states the minimum CGPA required to avoid academic warning for undergraduate programs as 2.00.",
+      "agreement": true,
+      "question": "What minimum CGPA keeps an undergraduate off academic warning?",
+      "answer": "2.00 [source / section: academic-rules-handbook-jun-2026.pdf, section: Academic Warning/Probation, page: 24]",
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0028",
+        "grading-page-0003",
+        "prospectus-2026-academic-rules-and-regulations-0012",
+        "academic-rules-handbook-jun-2026-0033",
+        "student-handbook-jun-2026-0031"
+      ],
+      "reviewer_note": "The model gave correct answers for the following questions."
+    },
+    {
+      "id": "b02",
+      "response_sha256": "b7288c653a07e128ead248e1101fa9194644c6261812fe50e8f9fd0950754ac8",
+      "reviewer": "Sultan Shah",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The evidence clearly states that if the CGPA of a student falls below the acceptable threshold of 2.00 for three consecutive semesters, then their admission is closed.",
+      "agreement": true,
+      "question": "What happens to admission after three consecutive semesters below the minimum CGPA?",
+      "answer": "The admission of student at the University is automatically closed.",
+      "evidence_ids": [
+        "grading-page-0003",
+        "academic-rules-handbook-jun-2026-0028",
+        "prospectus-2026-academic-rules-and-regulations-0023",
+        "academic-rules-handbook-jun-2026-0018",
+        "grading-page-0004"
+      ],
+      "reviewer_note": "Model gave answers correclty grounding them with sources where it got from Corpus."
+    },
+    {
+      "id": "b03",
+      "response_sha256": "2f0a5ef97def612fb51ec2bae08cdab97aaab29961df439d35fb10340076f181",
+      "reviewer": "Sultan Shah",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The evidence supports the claim that 100% of tuition is refunded up to the tenth day of classes.",
+      "agreement": true,
+      "question": "What percentage of tuition is refunded up to the tenth day of classes?",
+      "answer": "100% [source/section 1 page 1]",
+      "evidence_ids": [
+        "fee-structure-page-0006"
+      ],
+      "reviewer_note": "Model gave the correct answers with supporting documents."
+    },
+    {
+      "id": "b04",
+      "response_sha256": "96dba965fddea6e406fb039849cfde80e43db10914992a449449ee44814c18f4",
+      "reviewer": "Sultan Shah",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer directly states the one-time university admission fee as Rs 30,000, which is supported by the evidence.",
+      "agreement": true,
+      "question": "What is the one-time university admission fee?",
+      "answer": "The one-time university admission fee is Rs 30,000.[1 / Admission Fee]",
+      "evidence_ids": [
+        "fee-structure-page-0001"
+      ],
+      "reviewer_note": null
+    },
+    {
+      "id": "b05",
+      "response_sha256": "d0d61bc45cdb0e8d50fc66a46c29fd6d9b661d11aaa966e80398b2224d5eb282",
+      "reviewer": "Sultan Shah",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The evidence clearly states that 'Fee is not refunded for a withdrawn course.' in section 4.22 of the academic-rules-handbook-jun-2026.pdf, which is a reliable source.",
+      "agreement": true,
+      "question": "Is the fee refunded for a withdrawn course?",
+      "answer": "Fee is not refunded for a withdrawn course.[source / section: academic-rules-handbook-jun-2026.pdf, section: Withdrawal from a Course, page: 22]",
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015",
+        "student-handbook-jun-2026-0014"
+      ],
+      "reviewer_note": "Correct answer with supported evidence."
+    },
+    {
+      "id": "b06",
+      "response_sha256": "d606f274efecf6ef07f561849f561982131c9bd16d75532fb32f47b1cdb90627",
+      "reviewer": "Ammar Yasir",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The minimum SGPA required for the Dean's List of Honors is 3.50.",
+      "agreement": true,
+      "question": "What minimum SGPA is required for the Dean's List of Honors?",
+      "answer": "3.50 [source / section: prospectus-2026-academic-rules-and-regulations.pdf, section: 8. Dean's List of Honors, page: 2]",
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0010",
+        "academic-rules-handbook-jun-2026-0034",
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "academic-rules-handbook-jun-2026-0033",
+        "prospectus-2026-academic-rules-and-regulations-0009"
+      ],
+      "reviewer_note": "correct answer with supported evidence."
+    },
+    {
+      "id": "b08",
+      "response_sha256": "55d373121b922d53115fc05785f23d2505e69e42be83b1b4b733bba16a564216",
+      "reviewer": "Ammar Yasir",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The evidence clearly states that a student may request freezing of their admission for up to 2 semesters.",
+      "agreement": true,
+      "question": "For how many semesters can a student request an admission freeze?",
+      "answer": "A student may request freezing of his/her admission for up to 2 semesters [source / section: academic-rules-handbook-jun-2026.pdf, Freezing of Semester, page: 22].",
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0024",
+        "prospectus-2026-academic-rules-and-regulations-0019",
+        "prospectus-2026-academic-rules-and-regulations-0022",
+        "prospectus-2026-academic-rules-and-regulations-0013",
+        "grading-page-0003"
+      ],
+      "reviewer_note": "Anser is correct as retrieved from passage but it needs clarity of freezing for a specific degree."
+    },
+    {
+      "id": "b09",
+      "response_sha256": "5ba621cd89e34e95cef8be2fd26227b46cf8260577b0d6d120909187b341b7dd",
+      "reviewer": "Ammar Yasir",
+      "faithful": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer is supported by the evidence, which directly states that B+ is worth 3.33 grade points.",
+      "agreement": true,
+      "question": "How many grade points is a B+ worth?",
+      "answer": "B+ is worth 3.33 grade points.[prospectus-2026-academic-rules-and-regulations.pdf section 6 page 1]",
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0005"
+      ],
+      "reviewer_note": "Correct answer with supporting source document."
+    }
+  ]
+}
