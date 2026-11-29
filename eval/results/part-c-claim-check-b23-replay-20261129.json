@@ -1,0 +1,39 @@
+{
+  "scope": "One real Ollama replay using the first baseline run's saved passages",
+  "prompt_variant": "claim-check",
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "index_id": "20261128T165354Z-db22b336",
+  "id": "b23",
+  "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+  "evidence_ids": [
+    "grading-page-0005",
+    "academic-rules-handbook-jun-2026-0010"
+  ],
+  "expected_source": {
+    "source": "academic-rules-handbook-jun-2026.pdf",
+    "page": 10
+  },
+  "baseline_answer": "Four academic years (8 regular semesters) [source / section: 1.23 Bachelor's Degree Requirements, page 10, version 2026]",
+  "baseline_citations": [
+    {
+      "source": "grading-page.html",
+      "section": "Incomplete Course",
+      "page": 1
+    }
+  ],
+  "candidate": {
+    "answer": "The minimum duration is 4 years, and the maximum time limit is 6 years. [source/section 1.23]",
+    "citations": [
+      {
+        "source": "grading-page.html",
+        "section": "Incomplete Course",
+        "page": 1
+      }
+    ],
+    "answered_from_context": true,
+    "confidence": "high"
+  },
+  "candidate_mentions_six_years": true,
+  "candidate_cites_expected_page": false
+}
