@@ -47,6 +47,7 @@ data:
   # --- generation: facts and JSON belong at 0-0.3; 0.1 keeps wording stable without
   # pretending temperature fixes hallucination (it does not; the floor and citations do)
   TEMPERATURE: "0.1"
+  PROMPT_VARIANT: "baseline"
   LLM_MODEL: "llama3.2:3b"
   LLM_TIMEOUT_S: "150"
   LLM_CONNECT_TIMEOUT_S: "5"

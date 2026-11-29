@@ -110,6 +110,7 @@ def collect(
     questions: list[dict], collection: Any, api: str, ollama_url: str, judge_model: str,
     seed: int, timeout_s: float, *, include_context: bool = False,
     completed: list[dict] | None = None, on_progress: Callable[[], None] | None = None,
+    prompt_variant: str | None = None,
 ) -> list[dict]:
     rows = [] if completed is None else completed
     expected = [question["id"] for question in questions]
@@ -130,6 +131,8 @@ def collect(
                     or response.headers.get("X-Cache") != "MISS"):
                 raise RuntimeError("Use an Ollama API with EVAL_MODE enabled and matching seed "
                                    "and Chroma collection settings")
+            if prompt_variant and response.headers.get("X-RAHBAR-Prompt") != prompt_variant:
+                raise RuntimeError(f"The evaluation API is not serving prompt variant {prompt_variant}")
             ids = json.loads(response.headers["X-RAHBAR-Evidence"])
             evidence = evidence_for(collection, ids)
             body = response.json()
@@ -220,6 +223,7 @@ def main() -> None:
     parser.add_argument("--rescore", type=Path, help="add team labels to an existing saved run")
     parser.add_argument("--include-context", action="store_true")
     parser.add_argument("--checkpoint", type=Path, help="save and resume completed questions")
+    parser.add_argument("--prompt-variant", default=os.environ.get("PROMPT_VARIANT"))
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     labels = load_human_labels(args.human_labels)
@@ -258,6 +262,8 @@ def main() -> None:
         "judge_model": args.judge_model, "seed": args.seed, "timeout": args.timeout,
         "include_context": args.include_context,
     }
+    if args.prompt_variant:
+        inputs["prompt_variant"] = args.prompt_variant
     checkpoint = args.checkpoint
     if checkpoint and args.out and checkpoint.resolve() == args.out.resolve():
         parser.error("the checkpoint and result must use different paths")
@@ -267,7 +273,8 @@ def main() -> None:
         rows = collect(questions, collection, args.api, judge_url, args.judge_model,
                        args.seed, args.timeout, include_context=args.include_context,
                        completed=state["questions"],
-                       on_progress=(lambda: checkpoints.save(checkpoint, state)) if checkpoint else None)
+                       on_progress=(lambda: checkpoints.save(checkpoint, state)) if checkpoint else None,
+                       prompt_variant=args.prompt_variant)
     after = current_collection(chroma, settings.collection)
     after_metadata = (after.metadata or {}) if after is not None else {}
     if after is None or str(after.id) != str(collection.id) or (
@@ -281,6 +288,8 @@ def main() -> None:
               "seed": args.seed, "judge_model": args.judge_model,
               "question_count": len(rows), "subset": bool(args.ids),
               "metrics": metrics, "questions": rows}
+    if args.prompt_variant:
+        result["prompt_variant"] = args.prompt_variant
     write_result(result, args.out)
 
 

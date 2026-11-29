@@ -24,6 +24,7 @@ def ask(body: AskRequest, request: Request, response: Response) -> AskResponse:
         response.headers["X-RAHBAR-Evidence"] = json.dumps(outcome.evidence_ids, separators=(",", ":"))
         response.headers["X-RAHBAR-Collection"] = settings.collection
         response.headers["X-RAHBAR-Model"] = settings.llm_model
+        response.headers["X-RAHBAR-Prompt"] = settings.prompt_variant
         if state.provider.name == "ollama" and settings.llm_seed is not None:
             response.headers["X-RAHBAR-Seed"] = str(settings.llm_seed)
     return outcome.response

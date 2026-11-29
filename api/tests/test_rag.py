@@ -142,6 +142,18 @@ def test_invalid_json_is_retried_once_then_succeeds() -> None:
     assert len(calls) == 2 and "not valid JSON" in calls[1][-1]["content"]
 
 
+def test_claim_check_adds_rules_without_changing_evidence() -> None:
+    question = "How long do I have to finish my undergraduate degree?"
+    passages = [passage("c1", "Degree requirements", 0.9)]
+    baseline = build_messages(question, passages)
+    candidate = build_messages(question, passages, prompt_variant="claim-check")
+    assert candidate[1] == baseline[1]
+    assert candidate[0]["content"].startswith(baseline[0]["content"])
+    assert "a minimum, a maximum" in candidate[0]["content"]
+    with pytest.raises(ValueError, match="PROMPT_VARIANT"):
+        Settings(prompt_variant="unknown")
+
+
 def test_two_invalid_replies_raise_generation_error() -> None:
     with pytest.raises(GenerationError):
         generate_validated(lambda m: '{"answer": "missing fields"}', "q?", [])

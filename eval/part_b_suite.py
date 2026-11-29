@@ -50,6 +50,7 @@ def main() -> None:
     parser.add_argument("--api", required=True)
     parser.add_argument("--collection", required=True)
     parser.add_argument("--judge-model", required=True)
+    parser.add_argument("--prompt-variant", default=os.environ.get("PROMPT_VARIANT"))
     parser.add_argument("--golden", type=Path, default=HERE / "golden.jsonl")
     parser.add_argument("--pairs", type=Path, default=HERE / "embedding_pairs.jsonl")
     parser.add_argument("--seed", type=int, default=42)
@@ -89,12 +90,16 @@ def run_suite(args: argparse.Namespace, result_dir: Path, start: datetime) -> No
             "LLM_TIMEOUT_S", "QUERY_EMBED_TIMEOUT_S",
         )},
     }
+    if args.prompt_variant:
+        inputs["prompt_variant"] = args.prompt_variant
     manifest = result_dir / "run.json"
     state = checkpoints.load(manifest, inputs)
     if not manifest.exists():
         state = {"inputs": inputs, "timestamp": start.isoformat()}
         checkpoints.save(manifest, state)
     answer_args = [*golden, *seed, "--api", args.api, "--judge-model", args.judge_model]
+    if args.prompt_variant:
+        answer_args.extend(["--prompt-variant", args.prompt_variant])
     if args.human_labels:
         answer_args.extend(["--human-labels", str(args.human_labels)])
     if args.include_context:
@@ -118,6 +123,7 @@ def run_suite(args: argparse.Namespace, result_dir: Path, start: datetime) -> No
             *answer_args, "--checkpoint", str(result_dir / f"answers-{number}.checkpoint.json"),
         ], result_dir / f"answers-{number}.json", env)
         if (answers["index_id"] != index_id or answers["golden_sha256"] != gold_hash
+                or (args.prompt_variant and answers.get("prompt_variant") != args.prompt_variant)
                 or hashlib.sha256(args.golden.read_bytes()).hexdigest() != gold_hash):
             raise RuntimeError("The golden set or Chroma index changed during the suite")
         runs.append(summary({"embedding": embedding, "retrieval": retrieval, "answers": answers}))
@@ -139,6 +145,8 @@ def run_suite(args: argparse.Namespace, result_dir: Path, start: datetime) -> No
         "golden_sha256": gold_hash, "pairs_sha256": pair_hash,
         "golden_audit": retrieval["golden_audit"], "runs": runs, "difference": changes,
     }
+    if args.prompt_variant:
+        result["prompt_variant"] = args.prompt_variant
     output = result_dir / "summary.json"
     checkpoints.save(output, result)
     print(f"Results: {output}")

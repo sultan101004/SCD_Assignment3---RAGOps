@@ -47,4 +47,5 @@ class OllamaProvider:
         return str(body.get("message", {}).get("content", ""))
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages, self.settings.corpus_label)
+        return generate_validated(self._chat, question, passages, self.settings.corpus_label,
+                                  prompt_variant=self.settings.prompt_variant)

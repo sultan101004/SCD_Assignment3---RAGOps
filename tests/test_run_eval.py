@@ -18,6 +18,27 @@ run_eval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_eval)
 
 
+def test_gate_rejects_regression_in_either_repetition(monkeypatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from release_gate import compare
+
+    identity = dict(seed=42, top_k=5, collection="fixed", index_id="v1", judge_model="judge",
+                    golden_sha256="golden", pairs_sha256="pairs", golden_audit={"remaining": {}})
+    run = {"retrieval_clean": {"recall@5": 0.8},
+           "answers": {"faithfulness": 0.95, "abstention_correctness": 1,
+                       "citation_validity": 0.52, "latency_p95_s": 143, "factual_answers_judged": 21}}
+    baseline = dict(identity, runs=[run, run])
+    candidate = dict(identity, prompt_variant="claim-check", runs=[run, run])
+    config = {"max_recall_at_5_drop": 0.02, "min_faithfulness": 0.9, "max_latency_p95_s": 180,
+              "max_citation_validity_drop": 0}
+    assert compare(baseline, candidate, config)["passed"]
+    candidate["runs"][1] = {**run, "answers": {**run["answers"], "citation_validity": 0.5}}
+    failures = [row for row in compare(baseline, candidate, config)["checks"] if not row["passed"]]
+    assert [(row["run"], row["metric"]) for row in failures] == [(2, "citation_validity")]
+    with pytest.raises(ValueError, match="same seed"):
+        compare(baseline, dict(candidate, index_id="different"), config)
+
+
 def test_answer_checkpoint_resumes_after_failed_request(tmp_path, monkeypatch) -> None:
     monkeypatch.syspath_prepend(str(ROOT / "eval"))
     from answer_eval import collect

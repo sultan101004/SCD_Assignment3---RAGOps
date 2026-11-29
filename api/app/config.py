@@ -14,6 +14,7 @@ from math import isfinite
 
 DEFAULT_CORPUS = "FAST-NUCES"
 DEFAULT_CONTACT = "the Academic Office"
+PROMPT_VARIANTS = ("baseline", "claim-check")
 
 
 def _int(name: str, default: int) -> int:
@@ -42,6 +43,7 @@ class Settings:
     top_k: int = 5
     temperature: float = 0.2
     llm_model: str = "llama3.2:3b"
+    prompt_variant: str = "baseline"
     ollama_url: str = "http://host.minikube.internal:11434"
     hosted_base_url: str = ""        # e.g. an OpenAI-compatible endpoint
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never log it
@@ -73,6 +75,8 @@ class Settings:
     log_level: str = "INFO"
 
     def __post_init__(self) -> None:
+        if self.prompt_variant not in PROMPT_VARIANTS:
+            raise ValueError(f"PROMPT_VARIANT must be one of {', '.join(PROMPT_VARIANTS)}")
         if self.llm_seed is not None and self.llm_seed < 0:
             raise ValueError("LLM_SEED must be non-negative")
         for name, value in (
@@ -104,6 +108,7 @@ def get_settings() -> Settings:
         top_k=_int("TOP_K", 5),
         temperature=_float("TEMPERATURE", 0.2),
         llm_model=os.environ.get("LLM_MODEL", "llama3.2:3b"),
+        prompt_variant=os.environ.get("PROMPT_VARIANT", "baseline"),
         ollama_url=os.environ.get("OLLAMA_URL", "http://host.minikube.internal:11434"),
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
         llm_api_key=os.environ.get("LLM_API_KEY", ""),

@@ -51,7 +51,8 @@ def test_eval_mode_reports_only_evidence_sent_to_the_model(monkeypatch: pytest.M
     from app.main import app
 
     for name, value in {"EVAL_MODE": "true", "RETRIEVER": "stub", "LLM_PROVIDER": "stub",
-                        "REDIS_URL": "", "RELEVANCE_FLOOR": "0.90"}.items():
+                        "REDIS_URL": "", "RELEVANCE_FLOOR": "0.90",
+                        "PROMPT_VARIANT": "claim-check"}.items():
         monkeypatch.setenv(name, value)
     with TestClient(app) as client:
         response = client.post("/api/ask", json={"question": "What is the attendance requirement?"})
@@ -60,6 +61,7 @@ def test_eval_mode_reports_only_evidence_sent_to_the_model(monkeypatch: pytest.M
         [hit["chunk_id"] for hit in hits if hit["score"] >= 0.90], separators=(",", ":"),
     )
     assert response.headers["X-Cache"] == "MISS"
+    assert response.headers["X-RAHBAR-Prompt"] == "claim-check"
 
 
 def test_request_id_is_echoed(client: TestClient) -> None:

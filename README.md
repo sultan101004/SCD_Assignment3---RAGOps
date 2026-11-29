@@ -269,6 +269,31 @@ printed at startup and repeat the original arguments. Use the same writable
 volume across Kubernetes Job retries. Each completed question is saved before
 the next question starts.
 
+## Part C prompt experiment
+
+The API reads `PROMPT_VARIANT` from its environment. Use `baseline` for the
+original prompt or `claim-check` for the candidate. The candidate asks the model
+to identify which bound the question requests and copy the citation of the passage
+that supports each claim. Compare the variants with the same corpus index,
+retrieval settings, model, seed, and golden set. Use `EVAL_MODE=true` and
+`QUERY_EMBED_CACHE_SIZE=0` on both evaluation APIs.
+
+```bash
+python eval/part_b_suite.py --api "$RAHBAR_CANDIDATE_API_URL" \
+  --collection "$CHROMA_COLLECTION" --judge-model "$LLM_MODEL" --seed 42 \
+  --prompt-variant claim-check --run-dir "$CANDIDATE_DIR"
+
+python eval/release_gate.py --baseline "$BASELINE_DIR/summary.json" \
+  --candidate "$CANDIDATE_DIR/summary.json" --out "$CANDIDATE_DIR/gate.json"
+```
+
+The gate checks each repetition against its baseline and saves the measurements
+and limits. It exits 1 on a failed check. The configured recall budget is two
+percentage points. The candidate must preserve citation validity, abstention
+correctness and the number of factual answers judged. Faithfulness must reach
+90%. The 180-second p95 limit gives the local CPU run room above the first
+baseline's 143-second p95. The golden pages define the citation metric.
+
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):
