@@ -1,6 +1,6 @@
 # Part D/F additions: trace volume, evaluation results volume, release-gate ConfigMap,
 # the evaluation Job (exits non-zero when the gate fails) and the candidate Deployment.
-# NOT applied on a live cluster in this submission: see docs/REPORT.md section 8.
+# Applied on minikube; evidence is in docs/evidence/ragops/. The eval Job needs the candidate collection.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata: {name: rahbar-traces, namespace: rahbar}

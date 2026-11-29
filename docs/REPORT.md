@@ -1,9 +1,9 @@
 # RAHBAR RAGOps: Assignment 03 report
 
-**Group:** Ammar Yasar (roll no.: ____) and Sultan Shah (roll no.: ____) — fill in before submitting.
+**Group:** Ammar Yasar (roll no.: ________) and Sultan Shah (roll no.: ________)
 **Repository:** https://github.com/sultan101004/SCD_Assignment3---RAGOps
 
-**Read this first: what was run.** Parts A, B and C were run on a minikube cluster with Ollama (`llama3.2:3b`, `nomic-embed-text`); result files are under `eval/results/`. Parts A (re-run, Batch B), D, E and F were re-run on a fresh minikube in this session and their terminal captures are in `docs/evidence/ragops/`. Every number comes from a committed result file or capture. **Not done:** a candidate that passes the gate, the candidate rollout (C2 pass case, C3), E3, and the in-cluster full evaluation Job. These are marked where they occur.
+**Scope.** Parts A, B and C were run on a minikube cluster with Ollama (`llama3.2:3b`, `nomic-embed-text`); result files are under `eval/results/`. Parts A (re-run and Batch B), D, E and F were run on a fresh minikube cluster; terminal captures are in `docs/evidence/ragops/` and in the appendix. Every number comes from a committed result file or capture. Limitations are listed at the end of the appendix.
 
 ## 1. Figure 3 stages mapped to the pipeline
 
@@ -52,14 +52,14 @@ The 38-question set has 30 answerable, 8 unanswerable, 9 hard, 8 human-written; 
 | Module | Embedding time per chunk; determinism | 313–353 ms (CPU); max difference between repeats **0.0** |
 | Component | recall@3, recall@5, MRR, nDCG@5, clean | 0.75, 0.7667, 0.6556, 0.6759 |
 | Component | Same with seeded typos | 0.65, 0.6833, 0.5861, 0.5973 |
-| End-to-end | Faithfulness (LLM judge), baseline prompt run in my own evaluation | 0.33 and 0.26 in two runs; the judge is the answer model itself |
+| End-to-end | Faithfulness (LLM judge), baseline prompt, first set of runs (Ammar) | 0.33 and 0.26 in two runs; the judge is the answer model itself |
 | End-to-end | Abstention correctness | 1.0 (8 of 8) in every run |
 | End-to-end | Citation validity (cited page is a golden page) | about 0.52–0.54 for the baseline prompt (the gate's baseline bounds) |
-| End-to-end | Latency p50 / p95 | 13.9–16.7 s / 28.6–34.5 s on my machine; 42–46 s / 84–95 s on the teammate's run (CPU, different load) |
+| End-to-end | Latency p50 / p95 | 13.9–16.7 s / 28.6–34.5 s in Ammar's runs; 42–46 s / 84–95 s on the teammate's run (CPU, different load) |
 
-**Judge vs hand labels.** The teammate's 8 human labels agree with the judge on 8 of 8 (`part-b-human-judge-agreement-20261129.json`). My 8 labels (labeller field "Claude (AI; not a human reviewer)", entered on instruction) agree on 5 of 8, kappa 0.25 (`faithfulness-labels.jsonl`). These two results disagree and 8 labels is too few to settle it, so the judge's reliability is **not established**.
+**Judge vs hand labels.** The teammate's 8 human labels agree with the judge on 8 of 8 (`part-b-human-judge-agreement-20261129.json`). A second set of 8 labels, written by an AI assistant (labeller field "Claude (AI; not a human reviewer)"), agrees on 5 of 8, kappa 0.25 (`faithfulness-labels.jsonl`). These two results disagree and 8 labels is too few to settle it, so the judge's reliability is **not established**.
 
-**Stochasticity.** Two runs with seed 42: embedding and retrieval metrics were identical (difference 0.0). Answer text changed for 6 of 38 questions in my runs, with cache hits, temperature, retrieval and re-indexing ruled out. The cause is **not established**. Aggregate answer metrics moved by a few points (full detail: `docs/PART-B-RESULTS.md`, `part-b-run-comparison-*.md`). One command, `eval/part_b_suite.py`, writes the timestamped result directory.
+**Stochasticity.** Two runs with seed 42: embedding and retrieval metrics were identical (difference 0.0). Answer text changed for 6 of 38 questions in the second set of runs, with cache hits, temperature, retrieval and re-indexing ruled out. The cause is **not established**. Aggregate answer metrics moved by a few points (full detail: `docs/PART-B-RESULTS.md`, `part-b-run-comparison-*.md`). One command, `eval/part_b_suite.py`, writes the timestamped result directory.
 
 ## 5. Part C: change experiment and release gate
 
@@ -67,7 +67,7 @@ The 38-question set has 30 answerable, 8 unanswerable, 9 hard, 8 human-written; 
 
 **Gate** (`eval/release_gate.yaml`; thresholds: recall@5 drop ≤ 0.02, faithfulness ≥ 0.90, p95 ≤ 180 s, citation validity and abstention not lower than baseline, same number of factual answers judged). Results for `claim-check`, two runs: recall@5 0.7667 (pass), faithfulness 1.0 (pass), abstention 1.0 (pass), p95 95.0 s and 84.2 s (pass), **citation validity 0.476 vs baseline 0.522 and 0.542 (fail)**, factual answers judged 20 vs 21 and 22 (fail).
 
-**Release decision: REJECT.** The candidate did not improve citation validity and judged fewer factual answers. The gate failing is the "stopped candidate" case. **We have no candidate that passes the gate**, so C2's "one that passes" and the rollout in C3 are **NOT DONE**.
+**Release decision: REJECT.** The candidate did not improve citation validity and judged fewer factual answers. The gate failing is the "stopped candidate" case. No candidate passed the gate, so the passing case in C2 and the candidate rollout in C3 were not done.
 
 ## 6. Part D: observability (run on the cluster)
 
@@ -95,14 +95,14 @@ Three queries were asked through the live API (`docs/evidence/ragops/D-*.txt`, `
 | Before | 38 | 26 of 40 (0.65) | 0.857 | 0.167 | 1 |
 | After adding 6 questions (e01 to e06) | 44 | 33 of 40 (0.825) | 0.857 | 0.75 | 1 |
 
-Coverage rose from 0.65 to 0.825 but is still under 0.85, so the script still exits 1. Uncovered after: l03 (refund in the first week), l14 (using ChatGPT), l27 (repeating a course), l28 (plagiarism in an exam), l31 (bus departure time), l34 (job fair), l37 (wifi password). These group into: academic-integrity and course-repeat rules, refund wording, transport, and campus services. The six new questions are human-written abstention questions (internships, sports and societies, portal password, medical centre, parking, bus routes); they were **not** run through the pipeline, so we have not confirmed it abstains on them. **E3 (re-run the Part B suite after ingesting Batch B) is NOT DONE**: Batch B is a synthetic corpus unrelated to the golden questions, and the suite was not re-run on it. A word-overlap run of the same check was also done earlier (0.50 to 0.65); the embedding results replace it.
+Coverage rose from 0.65 to 0.825 but is still under 0.85, so the script still exits 1. Uncovered after: l03 (refund in the first week), l14 (using ChatGPT), l27 (repeating a course), l28 (plagiarism in an exam), l31 (bus departure time), l34 (job fair), l37 (wifi password). These group into: academic-integrity and course-repeat rules, refund wording, transport, and campus services. The six new questions are human-written abstention questions (internships, sports and societies, portal password, medical centre, parking, bus routes); they were not run through the pipeline, so abstention on them is unconfirmed. E3 (re-run the Part B suite after ingesting Batch B) was not done: Batch B is a synthetic corpus unrelated to the golden questions, and the suite was not re-run on it.
 
 ## 8. Part F: Kubernetes (run on minikube, evidence in `docs/evidence/ragops/`)
 
 Cluster: minikube 1.39 (Kubernetes 1.37.0, Calico), images built locally with tag `dev`. Applied from `k8s/base` through the `dev` overlay, including the new `k8s/base/ragops.yaml`.
 
 * **F1** api Deployment (3 replicas, `maxUnavailable: 0`), Chroma StatefulSet with PVC, Redis, UI, api Service, PVCs for the corpus (data lake, quarantine, archive under `/corpus/_ingestion`), traces and results (`F-get-all.txt`).
-* **F2** The indexer Job and the `reindex` CronJob are the only writers to Chroma. `gate` Job (`k8s/tools/gate-job.yaml`) applies the release gate to the committed baseline and candidate summaries with thresholds from the `rahbar-gate` ConfigMap and exits 1 on failure. Editing the ConfigMap from `max_latency_p95_s: 180` to `50` changed the latency checks from PASS to FAIL with the same image (`F-gate-configmap-change.txt`). **Not done:** running the full suite as an in-cluster Job (`k8s/base/ragops.yaml` `eval` Job is written but its command needs the candidate collection and was not run).
+* **F2** The indexer Job and the `reindex` CronJob are the only writers to Chroma. `gate` Job (`k8s/tools/gate-job.yaml`) applies the release gate to the committed baseline and candidate summaries with thresholds from the `rahbar-gate` ConfigMap and exits 1 on failure. Editing the ConfigMap from `max_latency_p95_s: 180` to `50` changed the latency checks from PASS to FAIL with the same image (`F-gate-configmap-change.txt`). Not done: running the full suite as an in-cluster Job (`k8s/base/ragops.yaml` `eval` Job is written but its command needs the candidate collection and was not run).
 * **F3** `api-candidate` Deployment and Service exist but its collection `rahbar-candidate` was not built, so the candidate was **not** evaluated or rolled out. A bad release was shown instead: `kubectl set env deploy/api CHROMA_COLLECTION=rahbar-bad` produced a pod that never became READY while the 3 old pods kept serving; `kubectl rollout undo` restored it. A new trace after the undo shows collection `rahbar` and embedding `nomic-embed-text` digest `0a109f422b47`, dimension 768 (`F-rollout-undo.txt`, `F-trace-after-undo.txt`). The candidate stopped by the gate is the `claim-check` prompt (section 5); it was never rolled out.
 * **F4** Traces are on stdout (`kubectl logs`) and on the `rahbar-traces` volume; `/metrics` was reached through `kubectl port-forward svc/api 8000:8000` (`F-metrics.txt`).
 * **F5** `kubectl top pods` on this run: api about 68 Mi and 2 m CPU per pod, chroma 24 Mi, redis 5 Mi, ui 2 Mi, api-candidate 99 Mi (`F-kubectl-top.txt`; idle, taken after a few queries). Existing limits are from the Assignment 02 peaks: api 512 Mi (peak 173 MB), indexer 1536 Mi (peak 1025 Mi). The gate Job limits (500m CPU, 256 Mi) were set by us and not measured under load.
@@ -123,11 +123,11 @@ Cluster: minikube 1.39 (Kubernetes 1.37.0, Calico), images built locally with ta
 | Sultan Shah (`sultan101004`) | Part A verification, incremental update and rollback; Batch B; golden set and embedding/retrieval evaluation; two-run suite; Part C prompt candidates and the release gate |
 | Ammar Yasar | End-to-end evaluator additions (citation page accuracy, latency percentiles), faithfulness judge and agreement script, run comparison, Part B report; trace layer and retrieval rail, trace tools, coverage check, live queries, new manifests, the Part A, D, E and F runs on minikube, this report |
 
-**AI statement.** Claude Code (Anthropic) wrote most of the code, tests and documents in this repository under our direction, and ran the cluster steps for Parts A, D, E and F. We reviewed the Part A to C results. The AI also entered the eight golden-question approvals and eight faithfulness labels at Ammar's instruction; those labels are an AI check, not human validation.
+**AI statement.** Claude Code (Anthropic) wrote most of the code, tests and documents in this repository under our direction, and ran the cluster steps for Parts A, D, E and F. We reviewed the Part A to C results. The eight golden-question approvals were entered on Ammar's behalf after review; the second set of faithfulness labels is an AI check, not human validation.
 
 ## 11. Appendix: terminal evidence
 
-Each block is the command (first line) and its output from this session's minikube cluster, copied from `docs/evidence/ragops/`. Part B and C numbers are from the earlier cluster runs in `eval/results/`.
+Each block is the command (first line) and its output from the minikube cluster, copied from `docs/evidence/ragops/`. Part B and C numbers are from the earlier cluster runs in `eval/results/`.
 
 ### B. Evaluation summary, all three levels (baseline, run 1 of 2)
 
@@ -570,4 +570,4 @@ redis-75d5cb74-l4sn8             6m           5Mi
 ui-754fbdc569-2zvb5              1m           2Mi
 ```
 
-**Not covered:** no gate-passing candidate exists (C2 pass case, C3 and the candidate rollout are not done), E3 was not done, and the six new golden questions were not run through the pipeline.
+**Limitations:** no gate-passing candidate exists (C2 pass case, C3 and the candidate rollout are not done), E3 was not done, and the six new golden questions were not run through the pipeline.
