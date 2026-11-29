@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 METRICS = ("recall@3", "recall@5", "mrr", "ndcg@5", "citation_validity", "citation_page_accuracy",

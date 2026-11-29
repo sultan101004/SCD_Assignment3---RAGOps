@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from app.config import Settings
-from app.schemas import Answer, Citation, Passage
+from app.schemas import Passage
 from app.services import guardrail
 from app.services.answer import run
 
