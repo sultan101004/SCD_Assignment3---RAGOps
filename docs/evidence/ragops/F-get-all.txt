@@ -1,0 +1,72 @@
+$ kubectl get all,pvc,configmap,cronjob,job -n rahbar
+NAME                                 READY   STATUS      RESTARTS   AGE
+pod/api-76865bc757-h42tx             1/1     Running     0          9m54s
+pod/api-76865bc757-v8tk4             1/1     Running     0          9m54s
+pod/api-76865bc757-w5rkg             1/1     Running     0          9m54s
+pod/api-candidate-667698f999-s6b7s   0/1     Running     0          9m54s
+pod/batch-b-4bk7f                    0/1     Completed   0          8m27s
+pod/chroma-0                         1/1     Running     0          9m54s
+pod/gate-w74w6                       0/1     Error       0          107s
+pod/indexer-kjxf2                    0/1     Completed   0          9m54s
+pod/redis-75d5cb74-l4sn8             1/1     Running     0          9m54s
+pod/rerun-unchanged-jvhb8            0/1     Completed   0          8m40s
+pod/ui-754fbdc569-2zvb5              1/1     Running     0          9m54s
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api               ClusterIP   10.98.11.221     <none>        8000/TCP   9m54s
+service/api-candidate     ClusterIP   10.96.167.21     <none>        8000/TCP   9m54s
+service/chroma            ClusterIP   10.96.31.114     <none>        8000/TCP   9m54s
+service/chroma-headless   ClusterIP   None             <none>        8000/TCP   9m54s
+service/redis             ClusterIP   10.104.94.97     <none>        6379/TCP   9m54s
+service/ui                ClusterIP   10.107.123.154   <none>        80/TCP     9m54s
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api             3/3     3            3           9m54s
+deployment.apps/api-candidate   0/1     1            0           9m54s
+deployment.apps/redis           1/1     1            1           9m54s
+deployment.apps/ui              1/1     1            1           9m54s
+
+NAME                                       DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-74f95c7f89             0         0         0       96s
+replicaset.apps/api-76865bc757             3         3         3       9m54s
+replicaset.apps/api-candidate-667698f999   1         1         0       9m54s
+replicaset.apps/redis-75d5cb74             1         1         1       9m54s
+replicaset.apps/ui-754fbdc569              1         1         1       9m54s
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     9m54s
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 2%/70%   3         8         3          9m54s
+
+NAME                    SCHEDULE    TIMEZONE       SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/reindex   0 3 * * 1   Asia/Karachi   False     0        <none>          9m54s
+
+NAME                        STATUS     COMPLETIONS   DURATION   AGE
+job.batch/batch-b           Complete   1/1           7s         8m27s
+job.batch/gate              Failed     0/1           107s       107s
+job.batch/indexer           Complete   1/1           68s        9m54s
+job.batch/rerun-unchanged   Complete   1/1           6s         8m40s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/cache-data             Bound    pvc-3cdacc2c-9a89-43cc-a588-090f0d4e7eff   1Gi        RWO            standard       <unset>                 9m54s
+persistentvolumeclaim/chroma-data-chroma-0   Bound    pvc-28a64033-17f5-4889-befd-39cebe0bbea9   2Gi        RWO            standard       <unset>                 9m54s
+persistentvolumeclaim/rahbar-corpus          Bound    pvc-77268cb2-401c-43c9-b218-5e9feb6033f4   1Gi        RWO            standard       <unset>                 9m54s
+persistentvolumeclaim/rahbar-results         Bound    pvc-5d96c01c-35e6-4ba9-9c98-a4783610009a   1Gi        RWO            standard       <unset>                 9m54s
+persistentvolumeclaim/rahbar-traces          Bound    pvc-73543d51-69ee-42f0-9be7-5ad2ce72f479   1Gi        RWO            standard       <unset>                 9m54s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      9m54s
+configmap/rahbar-config      44     9m54s
+configmap/rahbar-gate        1      9m54s
+
+$ kubectl logs job/indexer -n rahbar | tail -3
+{"logger": "rahbar.indexer.store", "msg": "index published", "collection": "rahbar", "chunks": 3, "index_id": "20261129T170033Z-e9251386", "embed_model": "nomic-embed-text", "dimension": 768}
+{"ts": "2026-11-29T17:00:33Z", "logger": "rahbar.indexer", "msg": "incremental indexing", "collection": "rahbar", "unchanged": false, "chunks_embedded": 3, "chunks_reused": 0}
+{"ts": "2026-11-29T17:00:33Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 3, "seconds": 52.6}
+
+$ kubectl logs job/gate -n rahbar | tail -4
+ failed: latency_p95_s run 1 value 94.958 <= 50.0
+ failed: citation_validity run 2 value 0.476 >= 0.542
+ failed: factual_answers_judged run 2 value 20.0 >= 22.0
+ failed: latency_p95_s run 2 value 84.18 <= 50.0

@@ -1,0 +1,9 @@
+$ kubectl logs job/indexer -n rahbar   # first ingestion, Batch A
+Defaulted container "indexer" out of: indexer, wait-for-corpus (init), wait-for-chroma (init)
+{"ts": "2026-11-29T17:00:33Z", "logger": "rahbar.indexer", "msg": "incremental indexing", "collection": "rahbar", "unchanged": false, "chunks_embedded": 3, "chunks_reused": 0}
+{"ts": "2026-11-29T17:00:33Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 3, "seconds": 52.6}
+
+$ kubectl logs job/rerun-unchanged -n rahbar   # second run, unchanged corpus
+Defaulted container "indexer" out of: indexer, wait-for-chroma (init)
+{"ts": "2026-11-29T17:00:45Z", "logger": "rahbar.indexer", "msg": "incremental indexing", "collection": "rahbar", "unchanged": true, "chunks_embedded": 0, "chunks_reused": 3, "index_id": "20261129T170033Z-e9251386"}
+{"ts": "2026-11-29T17:00:45Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 3, "seconds": 0.9}

@@ -1,0 +1,37 @@
+# Applies the release gate to the committed Part B baseline and the Part C claim-check candidate,
+# reading thresholds from the rahbar-gate ConfigMap (no image rebuild to change them).
+# The Job fails (exit 1) when the gate fails.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: gate, namespace: rahbar, labels: {app: eval}}
+spec:
+  backoffLimit: 0
+  template:
+    metadata: {labels: {app: eval}}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: gate
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c"]
+          args:
+            - >
+              python eval/release_gate.py
+              --baseline eval/results/part-b-resume-20261129002457/summary.json
+              --candidate eval/results/part-c-claim-check-20261129090127/summary.json
+              --config /gate/release_gate.yaml --out /tmp/gate.json;
+              rc=$?;
+              python -c "import json;g=json.load(open('/tmp/gate.json'));print('thresholds',g['thresholds']);print('GATE','PASS' if g['passed'] else 'FAIL');[print(' failed:',c['metric'],'run',c['run'],'value',round(c['value'],3),c['operator'],round(c['bound'],3)) for c in g['checks'] if not c['passed']]";
+              exit $rc
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - {name: gate, mountPath: /gate}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: gate
+          configMap: {name: rahbar-gate}
+        - name: tmp
+          emptyDir: {}

@@ -1,0 +1,5 @@
+$ kubectl port-forward svc/api 8000:8000 -n rahbar  &&  curl localhost:8000/metrics | grep -E "rahbar_(top1|injection|cache|abstentions)"
+rahbar_cache_lookups_total{result="miss"} 4.0
+rahbar_abstentions_total{reason="below_floor"} 1.0
+rahbar_injection_flags_total{where="retrieval"} 1.0
+rahbar_top1_similarity_count 4.0

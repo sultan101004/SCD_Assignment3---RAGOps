@@ -37,7 +37,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: eval
-          image: rahbar-eval
+          image: rahbar-eval:dev
           imagePullPolicy: IfNotPresent
           command: ["sh", "-c"]
           args:

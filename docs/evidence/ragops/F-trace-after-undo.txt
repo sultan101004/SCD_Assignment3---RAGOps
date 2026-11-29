@@ -1,0 +1,5 @@
+$ python scripts/trace_tool.py f46e8c3f   # trace AFTER rollout undo
+trace f46e8c3fcd9d41529fb654e463123afa  2026-11-29T17:09:17.132+00:00  cache=MISS  decision=generated
+collection=rahbar index=20261129T170059Z-fdaaa61e embedding={'model': 'nomic-embed-text', 'model_digest': '0a109f422b47', 'dimension': 768, 'index_embed_model': 'nomic-embed-text', 'query_prefix': 'search_query: '}
+filters={'where': {'superseded': False}, 'exact_terms': []}  guardrails=[]
+
