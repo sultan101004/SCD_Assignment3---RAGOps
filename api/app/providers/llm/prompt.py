@@ -41,6 +41,23 @@ evidence block states the answer directly.
 
 Reply with a single JSON object matching the required schema, and nothing else."""
 
+CLAIM_CHECK = (
+    "Before answering, match each requested fact to the wording in its evidence block. "
+    "For limits and deadlines, identify whether the question asks for a minimum, "
+    "a maximum, a typical value, or an exception. If the source gives a minimum and a "
+    "maximum, use the bound requested and label it explicitly. For a multi-part question, "
+    "verify each part separately. Cite the block that states each claim, copying its "
+    "source, section and page into citations. A related topic alone is insufficient evidence."
+)
+
+SOURCE_CHECK = (
+    "Build citations from your supporting block before writing the answer. In reasoning, "
+    "name the numbered evidence block and quote the words that directly give each requested "
+    "fact. Copy that same block's source, section and page into citations. Use those same "
+    "source and section values in the answer's inline reference. If an earlier block covers "
+    "a related topic, leave it out unless its text actually states the claim."
+)
+
 RETRY_MESSAGE = ("Your previous reply was not valid JSON for the required schema ({error}). "
                  "Reply again with ONLY a JSON object with the keys reasoning, answer, "
                  "citations, answered_from_context and confidence.")
@@ -64,12 +81,18 @@ def render_evidence(passages: list[Passage]) -> str:
 
 
 def build_messages(question: str, passages: list[Passage],
-                   corpus_label: str = DEFAULT_CORPUS) -> list[dict[str, str]]:
+                   corpus_label: str = DEFAULT_CORPUS, *,
+                   prompt_variant: str = "baseline") -> list[dict[str, str]]:
     safe_q = question.replace("</question>", "</ question>")
     user = (f"Context, numbered evidence blocks:\n\n{render_evidence(passages)}\n\n"
             f"Answer the question below using only the evidence above.\n"
             f"<question>\n{safe_q}\n</question>")
-    return [{"role": "system", "content": SYSTEM_PROMPT.format(corpus_label=corpus_label)},
+    system = SYSTEM_PROMPT.format(corpus_label=corpus_label)
+    if prompt_variant in {"claim-check", "claim-source-check"}:
+        system += "\n\n" + CLAIM_CHECK
+    if prompt_variant == "claim-source-check":
+        system += "\n\n" + SOURCE_CHECK
+    return [{"role": "system", "content": system},
             {"role": "user", "content": user}]
 
 
@@ -88,10 +111,11 @@ def parse_answer(raw: str) -> Answer:
 
 def generate_validated(call: Callable[[list[dict[str, str]]], str],
                        question: str, passages: list[Passage],
-                       corpus_label: str = DEFAULT_CORPUS) -> Answer:
+                       corpus_label: str = DEFAULT_CORPUS, *,
+                       prompt_variant: str = "baseline") -> Answer:
     """Enforce, then validate: parse; on a validation failure retry once with the error
     appended; if that fails too, raise GenerationError for the caller's fallback."""
-    messages = build_messages(question, passages, corpus_label)
+    messages = build_messages(question, passages, corpus_label, prompt_variant=prompt_variant)
     last_error = ""
     for attempt in (1, 2):
         raw = call(messages)

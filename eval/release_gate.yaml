@@ -1,0 +1,4 @@
+max_recall_at_5_drop: 0.02
+min_faithfulness: 0.90
+max_latency_p95_s: 180
+max_citation_validity_drop: 0.0

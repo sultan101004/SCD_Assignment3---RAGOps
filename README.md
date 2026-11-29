@@ -227,6 +227,75 @@ recall@3, recall@5, MRR, and nDCG@5 to a timestamped file:
 CHROMA_COLLECTION=rahbar-part-b-baseline python eval/retrieval_eval.py --seed 42
 ```
 
+For the end-to-end check, run an isolated Ollama-backed API with `EVAL_MODE=true`,
+`LLM_SEED=42`, and `QUERY_EMBED_CACHE_SIZE=0`. Evaluation mode bypasses the
+semantic answer cache and includes the selected evidence IDs on each response.
+Point the evaluator at the same Chroma collection as that API:
+
+```bash
+CHROMA_COLLECTION=rahbar-part-b-baseline python eval/answer_eval.py \
+  --api "$RAHBAR_API_URL" --judge-model llama3.2:3b --seed 42
+```
+
+The report measures answer faithfulness against the evidence sent to the model,
+abstention correctness, citation agreement with golden pages, and response
+latency (p50 and p95). It also reports citation agreement with retrieved chunk
+metadata so we can spot page-label errors. A generation failure does not count
+as a correct abstention.
+
+Use `--include-context` for a team review packet. Each reviewer can record
+`{"response_sha256": "<hash from the result>", "faithful": true, "reviewer": "<name>"}`
+in a JSONL file, using `false` for unsupported answers. Run
+`python eval/answer_eval.py --rescore <run.json> --human-labels <labels.jsonl>`
+to compare those labels with the judge without sending the questions again.
+Review at least eight judged answers.
+
+To run all three checks twice on the same baseline, use the same API evaluation
+settings as above and point the suite at its Chroma collection. Set `OLLAMA_URL`,
+`CHROMA_HOST`, and `CHROMA_PORT` for the environment running the suite.
+
+```bash
+python eval/part_b_suite.py --api "$RAHBAR_API_URL" \
+  --collection rahbar-part-b-baseline --judge-model llama3.2:3b --seed 42
+```
+
+The command prints run 1, run 2, and their difference for every metric. It saves
+each check's detailed results and `summary.json` in a timestamped directory
+under `eval/results/`. The suite checks that both runs used the same Chroma
+index and input files. Use `--include-context` for a local answer review or
+`--human-labels` to include completed reviews in the scores.
+To resume after an interruption, pass `--run-dir` with the result directory
+printed at startup and repeat the original arguments. Use the same writable
+volume across Kubernetes Job retries. Each completed question is saved before
+the next question starts.
+
+## Part C prompt experiment
+
+The API reads `PROMPT_VARIANT` from its environment. Use `baseline` for the
+original prompt or `claim-check` for the candidate. The candidate asks the model
+to identify which bound the question requests and copy the citation of the passage
+that supports each claim. The `claim-source-check` revision asks the model to
+name its supporting block and keep the citations consistent with that block.
+Compare the variants with the same corpus index,
+retrieval settings, model, seed, and golden set. Use `EVAL_MODE=true` and
+`QUERY_EMBED_CACHE_SIZE=0` on both evaluation APIs.
+
+```bash
+python eval/part_b_suite.py --api "$RAHBAR_CANDIDATE_API_URL" \
+  --collection "$CHROMA_COLLECTION" --judge-model "$LLM_MODEL" --seed 42 \
+  --prompt-variant claim-check --run-dir "$CANDIDATE_DIR"
+
+python eval/release_gate.py --baseline "$BASELINE_DIR/summary.json" \
+  --candidate "$CANDIDATE_DIR/summary.json" --out "$CANDIDATE_DIR/gate.json"
+```
+
+The gate checks each repetition against its baseline and saves the measurements
+and limits. It exits 1 on a failed check. The configured recall budget is two
+percentage points. The candidate must preserve citation validity, abstention
+correctness and the number of factual answers judged. Faithfulness must reach
+90%. The 180-second p95 limit gives the local CPU run room above the first
+baseline's 143-second p95. The golden pages define the citation metric.
+
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):

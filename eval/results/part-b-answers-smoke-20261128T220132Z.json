@@ -1,0 +1,252 @@
+{
+  "golden": "golden.jsonl",
+  "golden_sha256": "428dccee55aef21d41add5e841eca9f9d087704211a829852f5c78e2d90f1c6a",
+  "collection": "rahbar-part-b-baseline",
+  "index_id": "20261128T165354Z-db22b336",
+  "seed": 42,
+  "judge_model": "llama3.2:3b",
+  "question_count": 3,
+  "subset": true,
+  "metrics": {
+    "faithfulness": 1.0,
+    "factual_answers_judged": 2,
+    "judge_human_agreement": null,
+    "human_labels_matched": 0,
+    "human_label_minimum_met": false,
+    "abstention_correctness": 1.0,
+    "citation_validity": 0.0,
+    "retrieved_citation_validity": 1.0,
+    "citations_total": 2,
+    "latency_p50_s": 53.08994873200572,
+    "latency_p95_s": 85.42835301000014
+  },
+  "questions": [
+    {
+      "id": "team-direct-01",
+      "question": "What is the last date of course withdrawl?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "response": {
+        "request_id": "5153069717364315a1e4cf9a58789c4d",
+        "answer": "The last day of course withdrawal is the last day of the makeup week of every semester.[1/4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7358
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.6964
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6292
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6266
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6164
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 85.42835301000014,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer directly quotes the evidence and provides a specific date."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025"
+      ],
+      "response_sha256": "fc0b42d51dfb145ef1559d969738ddb1868c622d1ecae8449d5d3fc5f2bcdb51",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "team-hard-01",
+      "question": "What is fee for 1 credit hour and how much credits can we take at max in 1 semester?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 9
+        }
+      ],
+      "response": {
+        "request_id": "d867d9e24ea6459d854bd8a90f43ecee",
+        "answer": "The fee for 1 credit hour is Rs. 12,000. The maximum credits a student can take in a semester is not specified, but the normal course load for undergraduate students is as prescribed in the study plan.[source / section: prospectus-2026-academic-rules-and-regulations.pdf, 4. Semester Course Load page 1]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.7858
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.7593
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7564
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6831
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6819
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 53.08994873200572,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The fee for 1 credit hour is Rs. 12,000, and the normal course load for undergraduate students is as prescribed in the study plan, but the maximum credits a student can take in a semester is not specified."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0003",
+        "academic-rules-handbook-jun-2026-0007",
+        "fee-structure-page-0003"
+      ],
+      "response_sha256": "27a05ef7eae3f30915de66128735d58233adfbe91e116c382508a78edcbca009",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "team-abstain-01",
+      "question": "Will i get free coupons for cheezious if i do assignments on time?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "082c050f21f3465fabbb876951cc9132",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0050",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 49,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0066",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 56,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.57
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5517
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5406
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.3492383909979253,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "dfd2141941093d369acd8575c127be811993b9c9d4ce77ed927fa931f5c96fc5",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    }
+  ],
+  "timestamp": "2026-11-28T22:05:01.007769+00:00",
+  "kubernetes": {
+    "context": "rahbar-a3-verify",
+    "namespace": "rahbar",
+    "pod": "part-b-answers-1837aaaf"
+  }
+}

@@ -6,7 +6,9 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+from types import SimpleNamespace
 
+import httpx
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,75 @@ spec = importlib.util.spec_from_file_location("run_eval", ROOT / "eval" / "run_e
 assert spec and spec.loader
 run_eval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_eval)
+
+
+def test_gate_rejects_regression_in_either_repetition(monkeypatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from release_gate import compare
+
+    identity = dict(seed=42, top_k=5, collection="fixed", index_id="v1", judge_model="judge",
+                    golden_sha256="golden", pairs_sha256="pairs", golden_audit={"remaining": {}})
+    run = {"retrieval_clean": {"recall@5": 0.8},
+           "answers": {"faithfulness": 0.95, "abstention_correctness": 1,
+                       "citation_validity": 0.52, "latency_p95_s": 143, "factual_answers_judged": 21}}
+    baseline = dict(identity, runs=[run, run])
+    candidate = dict(identity, prompt_variant="claim-check", runs=[run, run])
+    config = {"max_recall_at_5_drop": 0.02, "min_faithfulness": 0.9, "max_latency_p95_s": 180,
+              "max_citation_validity_drop": 0}
+    assert compare(baseline, candidate, config)["passed"]
+    candidate["runs"][1] = {**run, "answers": {**run["answers"], "citation_validity": 0.5}}
+    failures = [row for row in compare(baseline, candidate, config)["checks"] if not row["passed"]]
+    assert [(row["run"], row["metric"]) for row in failures] == [(2, "citation_validity")]
+    with pytest.raises(ValueError, match="same seed"):
+        compare(baseline, dict(candidate, index_id="different"), config)
+
+
+def test_answer_checkpoint_resumes_after_failed_request(tmp_path, monkeypatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from answer_eval import collect
+    from checkpoints import load, save
+
+    requests = []
+    interrupted = True
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        question = json.loads(request.content)["question"]
+        requests.append(question)
+        if question == "Second question" and interrupted:
+            raise httpx.ConnectError("interrupted", request=request)
+        return httpx.Response(200, json={"answer": "Insufficient evidence", "citations": []},
+                              headers={"X-RAHBAR-Decision": "below_floor",
+                                       "X-RAHBAR-Collection": "baseline", "X-RAHBAR-Seed": "42",
+                                       "X-Cache": "MISS", "X-RAHBAR-Evidence": "[]",
+                                       "X-RAHBAR-Model": "test"})
+
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs:
+                        client(transport=httpx.MockTransport(respond), **kwargs))
+    checkpoint = tmp_path / "answers.checkpoint.json"
+    inputs = {"index_id": "original"}
+    questions = [
+        {"id": "first", "question": "First question", "must_abstain": True, "relevant": []},
+        {"id": "second", "question": "Second question", "must_abstain": True, "relevant": []},
+    ]
+
+    def run():
+        state = load(checkpoint, inputs)
+        return collect(questions, SimpleNamespace(name="baseline"), "http://test", "http://judge",
+                       "test-judge", 42, 3, completed=state["questions"],
+                       on_progress=lambda: save(checkpoint, state))
+
+    with pytest.raises(httpx.ConnectError):
+        run()
+    first = load(checkpoint, inputs)["questions"]
+    assert [row["id"] for row in first] == ["first"]
+    interrupted = False
+    result = run()
+    assert result[:1] == first
+    assert [row["id"] for row in result] == ["first", "second"]
+    assert requests == ["First question", "Second question", "Second question"]
+    with pytest.raises(ValueError, match="different evaluation inputs"):
+        load(checkpoint, {"index_id": "replacement"})
 
 RETRIEVED = [
     {"chunk_id": "a", "source": "rules.pdf", "section": "Attendance Requirements", "score": 0.8},
@@ -108,3 +179,25 @@ def test_jsonl_requires_ground_truth_page_and_preserves_human_review(tmp_path: P
     path.write_text(json.dumps(row) + "\n")
     with pytest.raises(ValueError, match="positive page"):
         run_eval.load_golden(path)
+
+
+def test_answer_scoring_marks_wrong_page_and_generation_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from answer_eval import score
+
+    hit = {"source": "rules.pdf", "page": 22, "section": "Course withdrawal"}
+    rows = [
+        {"judgment": {"kind": "answer", "faithful": True}, "must_abstain": False,
+         "response_sha256": "first", "relevant": [{"source": "rules.pdf", "page": 23}],
+         "response": {"citations": [hit], "retrieved": [hit]}, "seconds": 2.0},
+        {"judgment": {"kind": "failure", "faithful": None}, "must_abstain": True,
+         "response_sha256": "second", "relevant": [], "response": {}, "seconds": 4.0},
+    ]
+    result = score(rows, {"first": True})
+    assert result["faithfulness"] == 1.0
+    assert result["retrieved_citation_validity"] == 1.0 and result["citation_validity"] == 0.0
+    assert result["abstention_correctness"] == 0.0
+    assert result["judge_human_agreement"] == 1.0 and not result["human_label_minimum_met"]
+    assert result["latency_p50_s"] == 3.0 and result["latency_p95_s"] == 4.0

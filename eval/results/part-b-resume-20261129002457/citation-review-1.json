@@ -1,0 +1,202 @@
+{
+  "source": "First Part B repetition, manual source check",
+  "index_id": "20261128T165354Z-db22b336",
+  "golden_sha256": "e93e1d2d8ee6529f88d70a4c1ea8b20e15658c9488db0c0286767fbf856d4ead",
+  "citations": 23,
+  "matched_golden": 12,
+  "mismatch_counts": {
+    "alternate_support": 7,
+    "cross_page_label": 2,
+    "unsupported_citation": 2
+  },
+  "findings": [
+    {
+      "id": "b06",
+      "citation": {
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "section": "8. Dean's List of Honors",
+        "page": 2
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Prospectus page 2 gives the same 3.50 minimum SGPA."
+    },
+    {
+      "id": "b09",
+      "citation": {
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "section": "6. Letter Grades and Grade Points",
+        "page": 1
+      },
+      "expected_sources": [
+        {
+          "source": "grading-page.html",
+          "page": 1
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Prospectus page 1 lists a B+ as 3.33 grade points for BS and BBA."
+    },
+    {
+      "id": "b13",
+      "citation": {
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "section": "19. Rules for Summer Semester",
+        "page": 3
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 28
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Prospectus page 3 states the eight-week summer semester."
+    },
+    {
+      "id": "b20",
+      "citation": {
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "section": "8. Dean's List of Honors",
+        "page": 2
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Prospectus page 2 gives the Dean’s List minimum of 3.50."
+    },
+    {
+      "id": "b20",
+      "citation": {
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "section": "9. Rector's List of Honours",
+        "page": 2
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Prospectus page 2 gives the Rector’s List threshold of 4.00."
+    },
+    {
+      "id": "b22",
+      "citation": {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "Closure of Admission",
+        "page": 17
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "Rule 3.28 on handbook page 17 also gives the admission closure rule."
+    },
+    {
+      "id": "b23",
+      "citation": {
+        "source": "grading-page.html",
+        "section": "Incomplete Course",
+        "page": 1
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "category": "unsupported_citation",
+      "finding": "The cited grading page is about incomplete courses. Handbook page 10 sets six years as the maximum without an extension. The answer used four years, the minimum, and the AI judge marked it faithful."
+    },
+    {
+      "id": "b24",
+      "citation": {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "Rechecking of Final Exams",
+        "page": 26
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 27
+        }
+      ],
+      "category": "cross_page_label",
+      "finding": "The cited passage starts on page 26. The seven-day deadline is in rule 5.21 on physical page 27."
+    },
+    {
+      "id": "team-direct-01",
+      "citation": {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "Withdrawal from a Course",
+        "page": 22
+      },
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "category": "cross_page_label",
+      "finding": "The cited passage starts on page 22. The deadline is in rule 4.25 on physical page 23."
+    },
+    {
+      "id": "team-hard-01",
+      "citation": {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "Credit Hour",
+        "page": 7
+      },
+      "expected_sources": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 9
+        }
+      ],
+      "category": "unsupported_citation",
+      "finding": "The cited passage defines credit hours. The fee amount is in the fee schedule, and the semester load rule is in the prospectus."
+    },
+    {
+      "id": "team-direct-07",
+      "citation": {
+        "source": "student-handbook-jun-2026.pdf",
+        "section": "Rules for Internal Scholarships",
+        "page": 20
+      },
+      "expected_sources": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 19
+        }
+      ],
+      "category": "alternate_support",
+      "finding": "The cited page covers internal scholarships and supports the answer that a scholarship policy exists. The golden reference is the previous page, which describes merit scholarship eligibility."
+    }
+  ]
+}

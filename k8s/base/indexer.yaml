@@ -5,17 +5,6 @@
 # The documents reach the Job on the rahbar-corpus PVC, loaded by `make corpus-load`
 # (k8s/tools/corpus-loader.yaml). The init containers make the Job wait for both the
 # corpus and Chroma instead of burning its backoffLimit on a race at first apply.
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: rahbar-corpus
-  namespace: rahbar
-spec:
-  accessModes: ["ReadWriteOnce"]
-  resources:
-    requests:
-      storage: 1Gi
----
 apiVersion: batch/v1
 kind: Job
 metadata:

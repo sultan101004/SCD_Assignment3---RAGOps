@@ -1,0 +1,46 @@
+{
+  "review_date": "2026-11-29",
+  "method": "Team worksheet comparing golden questions with corpus pages and recording observations from live RAHBAR. Benchmark faithfulness labels use the exact generated response hash.",
+  "observations": [
+    {
+      "id": "b01",
+      "reviewer": "Sultan Shah",
+      "live_observation": "Correct answer and correct citation."
+    },
+    {
+      "id": "b05",
+      "reviewer": "Sultan Shah",
+      "live_observation": "Correct answer and correct citation."
+    },
+    {
+      "id": "b06",
+      "reviewer": "Sultan Shah",
+      "live_observation": "Correct answer and correct citation."
+    },
+    {
+      "id": "b07",
+      "reviewer": "Ammar Yasir",
+      "live_observation": "The reviewer described the response as honest and wrote ‘answer not in databank’."
+    },
+    {
+      "id": "b10",
+      "reviewer": "Ammar Yasir",
+      "live_observation": "Approved."
+    },
+    {
+      "id": "b11",
+      "reviewer": "Ammar Yasir",
+      "live_observation": "Wrong answer despite the source containing the rule."
+    },
+    {
+      "id": "b12",
+      "reviewer": "Ammar Yasir",
+      "live_observation": "RAHBAR failed to give the answer present in the source."
+    },
+    {
+      "id": "b16",
+      "reviewer": "Ammar Yasir",
+      "live_observation": "RAHBAR declined to answer, saying it had no evidence."
+    }
+  ]
+}

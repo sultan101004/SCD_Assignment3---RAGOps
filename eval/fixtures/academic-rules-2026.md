@@ -2,6 +2,7 @@
 source: academic-rules-2026.md
 title: Academic Rules (2026 edition)
 page_count: 1
+doc_id: academic-rules
 doc_version: 2026
 superseded: false
 ---

@@ -24,14 +24,17 @@ class OllamaProvider:
         ))
 
     def _chat(self, messages: list[dict[str, str]]) -> str:
+        options = {"temperature": self.settings.temperature,
+                   "num_predict": self.settings.max_output_tokens}
+        if self.settings.llm_seed is not None:
+            options["seed"] = self.settings.llm_seed
         payload = {
             "model": self.settings.llm_model,
             "messages": messages,
             "stream": False,
             # constrained decoding: Ollama restricts sampling to this JSON schema
             "format": answer_schema(),
-            "options": {"temperature": self.settings.temperature,
-                        "num_predict": self.settings.max_output_tokens},
+            "options": options,
         }
         try:
             r = self.client.post(f"{self.settings.ollama_url.rstrip('/')}/api/chat", json=payload)
@@ -44,4 +47,5 @@ class OllamaProvider:
         return str(body.get("message", {}).get("content", ""))
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages, self.settings.corpus_label)
+        return generate_validated(self._chat, question, passages, self.settings.corpus_label,
+                                  prompt_variant=self.settings.prompt_variant)

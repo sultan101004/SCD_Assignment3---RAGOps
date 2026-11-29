@@ -1,0 +1,110 @@
+{
+  "candidate": "claim-check",
+  "baseline": "baseline",
+  "index_id": "20261128T165354Z-db22b336",
+  "passed": false,
+  "thresholds": {
+    "max_recall_at_5_drop": 0.02,
+    "min_faithfulness": 0.9,
+    "max_latency_p95_s": 180,
+    "max_citation_validity_drop": 0.0
+  },
+  "checks": [
+    {
+      "run": 1,
+      "metric": "recall@5",
+      "value": 0.7667,
+      "operator": ">=",
+      "bound": 0.7467,
+      "passed": true
+    },
+    {
+      "run": 1,
+      "metric": "faithfulness",
+      "value": 1.0,
+      "operator": ">=",
+      "bound": 0.9,
+      "passed": true
+    },
+    {
+      "run": 1,
+      "metric": "citation_validity",
+      "value": 0.47619047619047616,
+      "operator": ">=",
+      "bound": 0.5217391304347826,
+      "passed": false
+    },
+    {
+      "run": 1,
+      "metric": "abstention_correctness",
+      "value": 1.0,
+      "operator": ">=",
+      "bound": 1.0,
+      "passed": true
+    },
+    {
+      "run": 1,
+      "metric": "factual_answers_judged",
+      "value": 20.0,
+      "operator": ">=",
+      "bound": 21.0,
+      "passed": false
+    },
+    {
+      "run": 1,
+      "metric": "latency_p95_s",
+      "value": 94.95765181599563,
+      "operator": "<=",
+      "bound": 180.0,
+      "passed": true
+    },
+    {
+      "run": 2,
+      "metric": "recall@5",
+      "value": 0.7667,
+      "operator": ">=",
+      "bound": 0.7467,
+      "passed": true
+    },
+    {
+      "run": 2,
+      "metric": "faithfulness",
+      "value": 1.0,
+      "operator": ">=",
+      "bound": 0.9,
+      "passed": true
+    },
+    {
+      "run": 2,
+      "metric": "citation_validity",
+      "value": 0.47619047619047616,
+      "operator": ">=",
+      "bound": 0.5416666666666666,
+      "passed": false
+    },
+    {
+      "run": 2,
+      "metric": "abstention_correctness",
+      "value": 1.0,
+      "operator": ">=",
+      "bound": 1.0,
+      "passed": true
+    },
+    {
+      "run": 2,
+      "metric": "factual_answers_judged",
+      "value": 20.0,
+      "operator": ">=",
+      "bound": 22.0,
+      "passed": false
+    },
+    {
+      "run": 2,
+      "metric": "latency_p95_s",
+      "value": 84.18019990799803,
+      "operator": "<=",
+      "bound": 180.0,
+      "passed": true
+    }
+  ]
+}
