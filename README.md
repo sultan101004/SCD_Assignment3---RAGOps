@@ -264,6 +264,10 @@ each check's detailed results and `summary.json` in a timestamped directory
 under `eval/results/`. The suite checks that both runs used the same Chroma
 index and input files. Use `--include-context` for a local answer review or
 `--human-labels` to include completed reviews in the scores.
+To resume after an interruption, pass `--run-dir` with the result directory
+printed at startup and repeat the original arguments. Use the same writable
+volume across Kubernetes Job retries. Each completed question is saved before
+the next question starts.
 
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 

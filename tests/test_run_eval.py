@@ -6,7 +6,9 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+from types import SimpleNamespace
 
+import httpx
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,54 @@ spec = importlib.util.spec_from_file_location("run_eval", ROOT / "eval" / "run_e
 assert spec and spec.loader
 run_eval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_eval)
+
+
+def test_answer_checkpoint_resumes_after_failed_request(tmp_path, monkeypatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "eval"))
+    from answer_eval import collect
+    from checkpoints import load, save
+
+    requests = []
+    interrupted = True
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        question = json.loads(request.content)["question"]
+        requests.append(question)
+        if question == "Second question" and interrupted:
+            raise httpx.ConnectError("interrupted", request=request)
+        return httpx.Response(200, json={"answer": "Insufficient evidence", "citations": []},
+                              headers={"X-RAHBAR-Decision": "below_floor",
+                                       "X-RAHBAR-Collection": "baseline", "X-RAHBAR-Seed": "42",
+                                       "X-Cache": "MISS", "X-RAHBAR-Evidence": "[]",
+                                       "X-RAHBAR-Model": "test"})
+
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs:
+                        client(transport=httpx.MockTransport(respond), **kwargs))
+    checkpoint = tmp_path / "answers.checkpoint.json"
+    inputs = {"index_id": "original"}
+    questions = [
+        {"id": "first", "question": "First question", "must_abstain": True, "relevant": []},
+        {"id": "second", "question": "Second question", "must_abstain": True, "relevant": []},
+    ]
+
+    def run():
+        state = load(checkpoint, inputs)
+        return collect(questions, SimpleNamespace(name="baseline"), "http://test", "http://judge",
+                       "test-judge", 42, 3, completed=state["questions"],
+                       on_progress=lambda: save(checkpoint, state))
+
+    with pytest.raises(httpx.ConnectError):
+        run()
+    first = load(checkpoint, inputs)["questions"]
+    assert [row["id"] for row in first] == ["first"]
+    interrupted = False
+    result = run()
+    assert result[:1] == first
+    assert [row["id"] for row in result] == ["first", "second"]
+    assert requests == ["First question", "Second question", "Second question"]
+    with pytest.raises(ValueError, match="different evaluation inputs"):
+        load(checkpoint, {"index_id": "replacement"})
 
 RETRIEVED = [
     {"chunk_id": "a", "source": "rules.pdf", "section": "Attendance Requirements", "score": 0.8},

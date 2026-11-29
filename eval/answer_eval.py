@@ -10,12 +10,15 @@ import os
 import statistics
 import sys
 import time
+from collections.abc import Callable
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import httpx
 
+import checkpoints
 from run_eval import citation_validity, load_golden, matches
 
 HERE = Path(__file__).resolve().parent
@@ -106,10 +109,16 @@ def evidence_for(collection: Any, ids: list[str]) -> list[dict]:
 def collect(
     questions: list[dict], collection: Any, api: str, ollama_url: str, judge_model: str,
     seed: int, timeout_s: float, *, include_context: bool = False,
+    completed: list[dict] | None = None, on_progress: Callable[[], None] | None = None,
 ) -> list[dict]:
-    rows = []
+    rows = [] if completed is None else completed
+    expected = [question["id"] for question in questions]
+    if [row["id"] for row in rows] != expected[:len(rows)]:
+        raise ValueError("Checkpoint questions must be a prefix of this evaluation")
+    if rows:
+        print(f"Resuming with {len(rows)}/{len(questions)} answers saved", flush=True)
     with httpx.Client(timeout=timeout_s) as client:
-        for question in questions:
+        for question in questions[len(rows):]:
             started = time.perf_counter()
             response = client.post(f"{api.rstrip('/')}/api/ask",
                                    json={"question": question["question"]})
@@ -139,6 +148,8 @@ def collect(
             if include_context:
                 row["evidence"] = evidence
             rows.append(row)
+            if on_progress:
+                on_progress()
             print(f"{row['id']:<18} {seconds:>6.2f}s  {judgment['kind']:<10} {decision}", flush=True)
     return rows
 
@@ -189,8 +200,7 @@ def write_result(result: dict, output: Path | None) -> None:
     now = datetime.now(timezone.utc)
     result.setdefault("timestamp", now.isoformat())
     path = output or HERE / "results" / f"part-b-answers-{now:%Y%m%dT%H%M%SZ}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    checkpoints.save(path, result)
     for key, value in result["metrics"].items():
         rendered = f"{value:.4f}" if isinstance(value, float) else value
         print(f"{key:<30} {rendered}")
@@ -209,6 +219,7 @@ def main() -> None:
     parser.add_argument("--human-labels", type=Path)
     parser.add_argument("--rescore", type=Path, help="add team labels to an existing saved run")
     parser.add_argument("--include-context", action="store_true")
+    parser.add_argument("--checkpoint", type=Path, help="save and resume completed questions")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     labels = load_human_labels(args.human_labels)
@@ -239,8 +250,24 @@ def main() -> None:
         parser.error("Choose a populated Chroma collection")
     metadata = collection.metadata or {}
     index_id = metadata.get("index_id") or str(collection.id)
-    rows = collect(questions, collection, args.api, args.judge_url or settings.ollama_url,
-                   args.judge_model, args.seed, args.timeout, include_context=args.include_context)
+    judge_url = args.judge_url or settings.ollama_url
+    gold_hash = hashlib.sha256(args.golden.read_bytes()).hexdigest()
+    inputs = {
+        "golden_sha256": gold_hash, "collection_uuid": str(collection.id), "index_id": index_id,
+        "question_ids": [row["id"] for row in questions], "api": args.api, "judge_url": judge_url,
+        "judge_model": args.judge_model, "seed": args.seed, "timeout": args.timeout,
+        "include_context": args.include_context,
+    }
+    checkpoint = args.checkpoint
+    if checkpoint and args.out and checkpoint.resolve() == args.out.resolve():
+        parser.error("the checkpoint and result must use different paths")
+    lock = checkpoints.lock(checkpoint.with_suffix(checkpoint.suffix + ".lock")) if checkpoint else nullcontext()
+    with lock:
+        state = checkpoints.load(checkpoint, inputs) if checkpoint else {"questions": []}
+        rows = collect(questions, collection, args.api, judge_url, args.judge_model,
+                       args.seed, args.timeout, include_context=args.include_context,
+                       completed=state["questions"],
+                       on_progress=(lambda: checkpoints.save(checkpoint, state)) if checkpoint else None)
     after = current_collection(chroma, settings.collection)
     after_metadata = (after.metadata or {}) if after is not None else {}
     if after is None or str(after.id) != str(collection.id) or (
@@ -249,7 +276,7 @@ def main() -> None:
         raise RuntimeError("The live Chroma index changed during evaluation")
     metrics = score(rows, labels)
     result = {"golden": args.golden.name,
-              "golden_sha256": hashlib.sha256(args.golden.read_bytes()).hexdigest(),
+              "golden_sha256": gold_hash,
               "collection": settings.collection, "index_id": index_id,
               "seed": args.seed, "judge_model": args.judge_model,
               "question_count": len(rows), "subset": bool(args.ids),
