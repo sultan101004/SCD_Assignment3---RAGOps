@@ -16,9 +16,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -112,6 +114,40 @@ def ask(client: httpx.Client, api: str, question: str) -> dict:
     return response.json()
 
 
+def ask_timed(client: httpx.Client, api: str, question: str) -> tuple[dict, str | None, float]:
+    """Like ask(), but also return the X-Cache header (HIT or MISS) and the seconds taken."""
+    started = time.perf_counter()
+    response = client.post(f"{api.rstrip('/')}/api/ask", json={"question": question})
+    response.raise_for_status()
+    return response.json(), response.headers.get("X-Cache"), round(time.perf_counter() - started, 2)
+
+
+def percentile(values: list[float], pct: float) -> float | None:
+    """Nearest-rank percentile: the smallest value with at least pct percent of the values
+    at or below it. None for an empty list."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, math.ceil(pct / 100 * len(ordered)))
+    return ordered[rank - 1]
+
+
+# The wording the API itself uses when it declines (api/app/services/grounding.py). A reply
+# that carries this wording but sets answered_from_context=true, or the reverse, is suspect.
+# A model-written refusal in other words is not recognised, so this is a prompt for review,
+# not a verdict.
+_CANNED_PHRASES = (
+    "i could not find this in the",
+    "i could not produce an answer whose sources",
+    "i could not produce a verified answer",
+)
+
+
+def canned_abstention(answer: object) -> bool:
+    text = " ".join(str(answer or "").lower().split())
+    return any(phrase in text for phrase in _CANNED_PHRASES)
+
+
 def _norm(text: object) -> str:
     return re.sub(r"[^a-z0-9.%]+", " ", str(text or "").lower()).strip()
 
@@ -177,6 +213,20 @@ def citation_validity(response: dict) -> float | None:
     return sum(1 for c in citations if _valid(c, retrieved)) / len(citations)
 
 
+def citation_pages(response: dict) -> list[tuple[str, int | None]]:
+    """The (source, page) of each citation in a response."""
+    return [(_norm(c.get("source")), c.get("page")) for c in response.get("citations") or []]
+
+
+def citation_page_correct(response: dict, relevant: list[dict]) -> list[bool]:
+    """For each citation, whether its (source, page) is one of the golden pages. This is a
+    different question from citation_validity, which only asks whether the citation matches
+    a passage that was retrieved."""
+    gold = {(_norm(ref.get("source")), ref.get("page")) for ref in relevant
+            if ref.get("page") is not None and not isinstance(ref.get("source"), list)}
+    return [pair in gold for pair in citation_pages(response)]
+
+
 def _mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 
@@ -193,6 +243,9 @@ def summarise(rows: list[dict]) -> dict:
     cited = valid = 0
     abstain_total = abstain_ok = 0
     answerable = answered = expect_total = expect_hit = 0
+    page_cited = page_right = 0
+    answers_cited = answers_all_right = 0
+    disagree: list[str] = []
     for row in rows:
         resp = row["response"]
         retrieved = resp.get("retrieved") or []
@@ -210,6 +263,15 @@ def summarise(rows: list[dict]) -> dict:
         cited += len(citations)
         valid += sum(1 for c in citations if _valid(c, retrieved))
         declined = not resp.get("answered_from_context")
+        if bool(resp.get("answered_from_context")) == canned_abstention(resp.get("answer")):
+            disagree.append(row["id"])
+        page_flags = citation_page_correct(resp, row["relevant"]) \
+            if not row["must_abstain"] and row["relevant"] else []
+        page_cited += len(page_flags)
+        page_right += sum(page_flags)
+        if page_flags:
+            answers_cited += 1
+            answers_all_right += int(all(page_flags))
         if row["must_abstain"]:
             abstain_total += 1
             abstain_ok += int(declined)
@@ -224,12 +286,16 @@ def summarise(rows: list[dict]) -> dict:
             "reciprocal_rank": reciprocal, "ndcg@5": gain,
             "answered_from_context": not declined, "must_abstain": row["must_abstain"],
             "citations": len(citations), "citation_validity": citation_validity(resp),
+            "citation_pages_correct": page_flags or None,
+            "cache": row.get("cache"),
             "expect_found": (_norm(row["expect"]) in _norm(resp.get("answer")))
             if row.get("expect") else None,
             "top_scores": [r.get("score") for r in retrieved[:5]],
             "seconds": row.get("seconds"),
         })
-    seconds = sorted(r.get("seconds") or 0 for r in rows)
+    hits = [r for r in rows if r.get("cache") == "HIT"]
+    seconds = [r["seconds"] for r in rows
+               if r.get("cache") != "HIT" and r.get("seconds") is not None]
     return {
         "recall@3": _mean(r3),
         "recall@5": _mean(r5),
@@ -241,7 +307,14 @@ def summarise(rows: list[dict]) -> dict:
         "abstention_correctness": round(abstain_ok / abstain_total, 4) if abstain_total else None,
         "answer_rate_on_answerable": round(answered / answerable, 4) if answerable else None,
         "expect_hit_rate": round(expect_hit / expect_total, 4) if expect_total else None,
-        "latency_p50_s": seconds[len(seconds) // 2] if seconds else None,
+        "citation_page_accuracy": round(page_right / page_cited, 4) if page_cited else None,
+        "citation_pages_total": page_cited,
+        "answers_with_all_citation_pages_correct":
+            round(answers_all_right / answers_cited, 4) if answers_cited else None,
+        "flag_and_wording_disagree": disagree,
+        "latency_p50_s": percentile(seconds, 50),
+        "latency_p95_s": percentile(seconds, 95),
+        "cache_hits_excluded_from_latency": len(hits),
         "per_question": per_question,
     }
 
@@ -296,6 +369,11 @@ def main() -> int:
     parser.add_argument("--request-timeout", type=float, default=120.0)
     parser.add_argument("--pace", type=float, default=0.0,
                         help="seconds to wait between questions (hosted free-tier rate limits)")
+    parser.add_argument("--seed", type=int,
+                        help="shuffle the question order with this seed and record it; "
+                             "this does not seed the model")
+    parser.add_argument("--results-dir", type=Path,
+                        help="also write part-b-e2e-<UTC>.json here, with the raw responses")
     parser.add_argument("--update-baseline", action="store_true",
                         help="write these results as the new baseline")
     args = parser.parse_args()
@@ -316,19 +394,20 @@ def main() -> int:
         parser.error(str(exc))
 
     questions = load_golden(args.golden)
+    if args.seed is not None:
+        random.Random(args.seed).shuffle(questions)
     rows = []
     headers = {"Host": args.host} if args.host else {}
     with httpx.Client(timeout=args.request_timeout, headers=headers) as client:
         for q in questions:
-            started = time.perf_counter()
-            response = ask(client, args.api, q["question"])
+            response, cache, elapsed = ask_timed(client, args.api, q["question"])
             rows.append({
-                "id": q["id"], "type": q.get("type", "ordinary"),
+                "id": q["id"], "question": q["question"], "type": q.get("type", "ordinary"),
                 "must_abstain": bool(q.get("must_abstain", False)),
                 "relevant": q.get("relevant") or [],
                 "expect": q.get("expect"),
                 "response": response,
-                "seconds": round(time.perf_counter() - started, 2),
+                "seconds": elapsed, "cache": cache,
             })
             print(f"  {q['id']:<5} {rows[-1]['seconds']:>6.2f}s  {q['question'][:60]}")
             if args.pace:
@@ -346,12 +425,24 @@ def main() -> int:
     results["questions"] = len(rows)
     results["gate_thresholds"] = gate_settings
     results["gate_failures"] = failures
+    results["seed"] = args.seed
     for key in ("recall@3", "recall@5", "mrr", "ndcg@5", "recall@5_by_type", "citation_validity",
-                "abstention_correctness", "answer_rate_on_answerable", "expect_hit_rate"):
+                "citation_page_accuracy", "answers_with_all_citation_pages_correct",
+                "abstention_correctness", "answer_rate_on_answerable", "expect_hit_rate",
+                "latency_p50_s", "latency_p95_s", "cache_hits_excluded_from_latency",
+                "flag_and_wording_disagree"):
         print(f"  {key:<26} {results[key]}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nresults written to {args.out}")
+    if args.results_dir:
+        now = datetime.now(timezone.utc)
+        full = args.results_dir / f"part-b-e2e-{now:%Y%m%dT%H%M%SZ}.json"
+        full.parent.mkdir(parents=True, exist_ok=True)
+        full.write_text(json.dumps({**results, "timestamp": now.isoformat(), "api": args.api,
+                                    "responses": rows}, indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+        print(f"full run written to {full}")
     if args.update_baseline:
         args.baseline.write_text(json.dumps(results, indent=2), encoding="utf-8")
         print(f"baseline updated: {args.baseline}")

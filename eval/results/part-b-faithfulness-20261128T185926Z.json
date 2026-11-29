@@ -1,0 +1,268 @@
+{
+  "judged": [
+    {
+      "id": "team-hard-05",
+      "question": "Can i pay all my degree fee in one go in 1st semester?",
+      "answer": "No, you cannot pay all your degree fee in one go in 1st semester. Tuition Fee is payable in full before the start of each semester.[source / section: 2 / Tuition Fee (w.e.f. Fall 2026 semester)]",
+      "chunk_ids": [
+        "student-handbook-jun-2026-0014",
+        "fee-structure-page-0003",
+        "prospectus-2026-academic-rules-and-regulations-0019"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "No, you cannot pay all your degree fee in one go in 1st semester."
+      ]
+    },
+    {
+      "id": "b13",
+      "question": "How long is a summer semester under the current academic rules?",
+      "answer": "An 8-week semester.[1/section 19. Rules for Summer Semester / page 3]",
+      "chunk_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0017",
+        "academic-rules-handbook-jun-2026-0032",
+        "prospectus-2026-academic-rules-and-regulations-0018",
+        "prospectus-2026-academic-rules-and-regulations-0002",
+        "academic-rules-handbook-jun-2026-0006"
+      ],
+      "supported": true,
+      "unsupported_claims": []
+    },
+    {
+      "id": "b06",
+      "question": "What minimum SGPA is required for the Dean's List of Honors?",
+      "answer": "3.50 [source / section]",
+      "chunk_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0010",
+        "academic-rules-handbook-jun-2026-0034",
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "academic-rules-handbook-jun-2026-0033",
+        "prospectus-2026-academic-rules-and-regulations-0009"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "3.50"
+      ]
+    },
+    {
+      "id": "team-direct-01",
+      "question": "What is the last date of course withdrawl?",
+      "answer": "The last day of the makeup week of every semester.[1/4.25]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0025"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "last day of the makeup week of every semester"
+      ]
+    },
+    {
+      "id": "b05",
+      "question": "Is the fee refunded for a withdrawn course?",
+      "answer": "Fee is not refunded for a withdrawn course.[1 / 4.25]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015",
+        "student-handbook-jun-2026-0014"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "31st day onwards of commencement of classes",
+        "after declaration of FSc/A Level/Equivalent result",
+        "the fee refund is calculated from the date of his/her result announcement"
+      ]
+    },
+    {
+      "id": "b10",
+      "question": "Are shorts allowed under the student dress code?",
+      "answer": "No, shorts are not allowed under the student dress code.[1 / 20.1]",
+      "chunk_ids": [
+        "student-handbook-jun-2026-0009"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "No",
+        "shorts are not allowed under the student dress code"
+      ]
+    },
+    {
+      "id": "b20",
+      "question": "What are the minimum SGPA thresholds for the Dean's List and the Rector's List, respectively?",
+      "answer": "3.50 [prospectus-2026-academic-rules-and-regulations.pdf, section 8], 4.00 [prospectus-2026-academic-rules-and-regulations.pdf, section 9]",
+      "chunk_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "prospectus-2026-academic-rules-and-regulations-0010",
+        "academic-rules-handbook-jun-2026-0034"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "3.50",
+        "4.00"
+      ]
+    },
+    {
+      "id": "b04",
+      "question": "What is the one-time university admission fee?",
+      "answer": "The one-time university admission fee is Rs 30,000.[1 / Admission Fee]",
+      "chunk_ids": [
+        "fee-structure-page-0001"
+      ],
+      "supported": true,
+      "unsupported_claims": []
+    },
+    {
+      "id": "b21",
+      "question": "Can I get back the admission fee if I leave, and is the fee for an individual withdrawn course refundable?",
+      "answer": "The admission fee is not refundable. The fee for a withdrawn course is not refundable.[Evidence 2, section 1; Evidence 1, section 4.26]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "31st day onwards of commencement of classes",
+        "Note: Days shall be counted including working days and holidays.",
+        "After declaration of FSc/A Level/Equivalent result, admission of a student stands cancelled if he/she fails to meet the required eligibility requirement for admission."
+      ]
+    },
+    {
+      "id": "b23",
+      "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+      "answer": "Four academic years (8 regular semesters) and a maximum of 6 years, [source / section: grading-page.html, section: Incomplete Course, page: 1, version: 2026, status: current]",
+      "chunk_ids": [
+        "grading-page-0005",
+        "academic-rules-handbook-jun-2026-0010"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "maximum time limit of 6 years"
+      ]
+    },
+    {
+      "id": "b17",
+      "question": "May I turn in an entire assessment written by a generative AI tool and claim I wrote it?",
+      "answer": "No [source / section]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0046",
+        "student-handbook-jun-2026-0062",
+        "student-handbook-jun-2026-0069",
+        "academic-rules-handbook-jun-2026-0053",
+        "student-handbook-jun-2026-0061"
+      ],
+      "supported": false,
+      "unsupported_claims": []
+    },
+    {
+      "id": "team-direct-07",
+      "question": "Is there any scholarship policy?",
+      "answer": "Yes [1/section Rules for Internal Scholarships]",
+      "chunk_ids": [
+        "student-handbook-jun-2026-0019"
+      ],
+      "supported": true,
+      "unsupported_claims": []
+    },
+    {
+      "id": "b03",
+      "question": "What percentage of tuition is refunded up to the tenth day of classes?",
+      "answer": "100% [source/section 1 page 1]",
+      "chunk_ids": [
+        "fee-structure-page-0006"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "100%"
+      ]
+    },
+    {
+      "id": "b24",
+      "question": "I think my final exam was marked incorrectly. How much time do I have to request another look once the result comes out?",
+      "answer": "seven days [section 5.21 of academic-rules-handbook-jun-2026.pdf]",
+      "chunk_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0016",
+        "academic-rules-handbook-jun-2026-0031",
+        "grading-page-0005",
+        "academic-rules-handbook-jun-2026-0030"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "seven days"
+      ]
+    },
+    {
+      "id": "b22",
+      "question": "I have been under a 2.00 CGPA for three terms in a row. Am I still enrolled?",
+      "answer": "No, admission is closed.[3.28]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0028"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "three terms in a row"
+      ]
+    },
+    {
+      "id": "b07",
+      "question": "How soon after the result announcement must a final exam rechecking request be submitted?",
+      "answer": "Within seven days of the result announcement.",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0031",
+        "academic-rules-handbook-jun-2026-0030",
+        "prospectus-2026-academic-rules-and-regulations-0016"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "Within seven days of the result announcement"
+      ]
+    },
+    {
+      "id": "b09",
+      "question": "How many grade points is a B+ worth?",
+      "answer": "A B+ is worth 3.33 grade points.[prospectus-2026-academic-rules-and-regulations.pdf / 6]",
+      "chunk_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0005"
+      ],
+      "supported": true,
+      "unsupported_claims": []
+    },
+    {
+      "id": "b18",
+      "question": "How much is the refundable security deposit paid at admission?",
+      "answer": "A refundable security deposit of Rs 20,000 is payable at the time of admission.[1 / 1]",
+      "chunk_ids": [
+        "fee-structure-page-0002",
+        "fee-structure-page-0006"
+      ],
+      "supported": false,
+      "unsupported_claims": [
+        "Rs 20,000"
+      ]
+    },
+    {
+      "id": "b08",
+      "question": "For how many semesters can a student request an admission freeze?",
+      "answer": "A student may request freezing of his/her admission for up to 2 semesters along with prescribed 'Semester Freeze' charges.[1 / 4.18]",
+      "chunk_ids": [
+        "academic-rules-handbook-jun-2026-0024",
+        "prospectus-2026-academic-rules-and-regulations-0019",
+        "prospectus-2026-academic-rules-and-regulations-0022",
+        "prospectus-2026-academic-rules-and-regulations-0013",
+        "grading-page-0003"
+      ],
+      "supported": true,
+      "unsupported_claims": []
+    }
+  ],
+  "answers_judged": 19,
+  "judge_errors": 0,
+  "supported": 5,
+  "faithfulness_rate": 0.2632,
+  "timestamp": "2026-11-28T18:59:26.138105+00:00",
+  "run": "part-b-e2e-20261128T185821Z.json",
+  "model": "llama3.2:3b",
+  "floor": 0.7,
+  "seed": 42,
+  "collection": "rahbar"
+}
