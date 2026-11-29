@@ -181,7 +181,6 @@ def test_jsonl_requires_ground_truth_page_and_preserves_human_review(tmp_path: P
         run_eval.load_golden(path)
 
 
-<<<<<<< HEAD
 def test_percentile_is_nearest_rank() -> None:
     values = [5.0, 1.0, 3.0, 2.0, 4.0]
     assert run_eval.percentile(values, 50) == 3.0
@@ -230,7 +229,6 @@ def test_flag_and_wording_disagreement_is_reported() -> None:
     assert results["flag_and_wording_disagree"] == ["a"]
     assert run_eval.canned_abstention("I found related passages, but I could not produce an "
                                       "answer whose sources I can verify")
-=======
 def test_answer_scoring_marks_wrong_page_and_generation_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -251,4 +249,3 @@ def test_answer_scoring_marks_wrong_page_and_generation_failure(
     assert result["abstention_correctness"] == 0.0
     assert result["judge_human_agreement"] == 1.0 and not result["human_label_minimum_met"]
     assert result["latency_p50_s"] == 3.0 and result["latency_p95_s"] == 4.0
->>>>>>> origin/main

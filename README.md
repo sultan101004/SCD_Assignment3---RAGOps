@@ -227,7 +227,6 @@ recall@3, recall@5, MRR, and nDCG@5 to a timestamped file:
 CHROMA_COLLECTION=rahbar-part-b-baseline python eval/retrieval_eval.py --seed 42
 ```
 
-<<<<<<< HEAD
 ### End-to-end evaluation
 
 `run_eval.py` sends every golden question to the running API and scores the answers. It
@@ -257,7 +256,6 @@ What is reported, besides recall, MRR and nDCG:
 - `--seed` shuffles the question order and is recorded; it does not seed the model.
   `faithfulness.py` has the subcommands `judge`, `sheet` (a sample for hand labelling) and
   `agree` (agreement and kappa against the hand labels).
-=======
 For the end-to-end check, run an isolated Ollama-backed API with `EVAL_MODE=true`,
 `LLM_SEED=42`, and `QUERY_EMBED_CACHE_SIZE=0`. Evaluation mode bypasses the
 semantic answer cache and includes the selected evidence IDs on each response.
@@ -326,8 +324,6 @@ percentage points. The candidate must preserve citation validity, abstention
 correctness and the number of factual answers judged. Faithfulness must reach
 90%. The 180-second p95 limit gives the local CPU run room above the first
 baseline's 143-second p95. The golden pages define the citation metric.
->>>>>>> origin/main
-
 ## Assignment 02 baseline results (21 questions, `eval/results.json`)
 
 Measured on 8 Nov 2026 against the local stack (llama3.2:3b on CPU, nomic-embed-text, top_k 5, floor 0.70):
