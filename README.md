@@ -272,10 +272,13 @@ the next question starts.
 ## Part C prompt experiment
 
 The API reads `PROMPT_VARIANT` from its environment. Use `baseline` for the
-original prompt or `claim-check` for the candidate. The candidate asks the model
-to identify which bound the question requests and copy the citation of the passage
-that supports each claim. The `claim-source-check` revision asks the model to
-name its supporting block and keep the citations consistent with that block.
+original prompt. The `claim-check` variant asks the model to identify which bound
+the question requests and copy the citation of the passage that supports each
+claim. The `claim-source-check` revision asks the model to name its supporting
+block and keep the citations consistent with that block.
+The `evidence-id` candidate changes the model-facing answer format. The model
+selects numbered passages and the API resolves their exact source, section and
+page from the retrieved evidence. The public response format stays the same.
 Compare the variants with the same corpus index,
 retrieval settings, model, seed, and golden set. Use `EVAL_MODE=true` and
 `QUERY_EMBED_CACHE_SIZE=0` on both evaluation APIs.
@@ -283,7 +286,7 @@ retrieval settings, model, seed, and golden set. Use `EVAL_MODE=true` and
 ```bash
 python eval/part_b_suite.py --api "$RAHBAR_CANDIDATE_API_URL" \
   --collection "$CHROMA_COLLECTION" --judge-model "$LLM_MODEL" --seed 42 \
-  --prompt-variant claim-check --run-dir "$CANDIDATE_DIR"
+  --prompt-variant "$PROMPT_VARIANT" --run-dir "$CANDIDATE_DIR"
 
 python eval/release_gate.py --baseline "$BASELINE_DIR/summary.json" \
   --candidate "$CANDIDATE_DIR/summary.json" --out "$CANDIDATE_DIR/gate.json"

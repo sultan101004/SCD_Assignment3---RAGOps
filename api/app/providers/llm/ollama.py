@@ -6,6 +6,8 @@ http://host.minikube.internal:11434 (host) or http://ollama:11434 (in-cluster).
 
 from __future__ import annotations
 
+from functools import partial
+
 import httpx
 
 from ...config import Settings
@@ -23,7 +25,7 @@ class OllamaProvider:
             settings.llm_timeout_s, connect=settings.llm_connect_timeout_s,
         ))
 
-    def _chat(self, messages: list[dict[str, str]]) -> str:
+    def _chat(self, messages: list[dict[str, str]], *, passage_count: int) -> str:
         options = {"temperature": self.settings.temperature,
                    "num_predict": self.settings.max_output_tokens}
         if self.settings.llm_seed is not None:
@@ -33,7 +35,7 @@ class OllamaProvider:
             "messages": messages,
             "stream": False,
             # constrained decoding: Ollama restricts sampling to this JSON schema
-            "format": answer_schema(),
+            "format": answer_schema(self.settings.prompt_variant, passage_count),
             "options": options,
         }
         try:
@@ -47,5 +49,6 @@ class OllamaProvider:
         return str(body.get("message", {}).get("content", ""))
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages, self.settings.corpus_label,
+        return generate_validated(partial(self._chat, passage_count=len(passages)),
+                                  question, passages, self.settings.corpus_label,
                                   prompt_variant=self.settings.prompt_variant)

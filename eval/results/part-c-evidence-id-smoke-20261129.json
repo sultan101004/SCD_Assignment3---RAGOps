@@ -1,0 +1,180 @@
+{
+  "recorded_at": "2026-11-29T12:49:45.479586+00:00",
+  "scope": "Four-question regression check through /api/ask inside Kubernetes with real Chroma and Ollama.",
+  "release_gate": "pending_full_two_repetition_suite",
+  "job": "part-c-evidence-id-smoke-20261129124458",
+  "passed": true,
+  "initial_draft": [
+    {
+      "id": "b23",
+      "decision": "generated",
+      "answer": "4 years",
+      "citations": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "Bachelor's Degree Requirements",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "decision": "generated",
+      "answer": "Fee is not refunded for a withdrawn course [academic-rules-handbook-jun-2026.pdf / Withdrawal from a Course]",
+      "citations": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "Withdrawal from a Course",
+          "page": 22
+        }
+      ]
+    }
+  ],
+  "degree_question_replay": {
+    "scope": "Real Ollama replay with the first baseline repetition's saved evidence",
+    "prompt_variant": "evidence-id",
+    "draft": 2,
+    "id": "b23",
+    "model": "llama3.2:3b",
+    "seed": 42,
+    "index_id": "20261128T165354Z-db22b336",
+    "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+    "evidence_ids": [
+      "grading-page-0005",
+      "academic-rules-handbook-jun-2026-0010"
+    ],
+    "expected_sources": [
+      {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "page": 10
+      }
+    ],
+    "answer": "The maximum time limit for completing a Bachelor's degree is 6 years.",
+    "citations": [
+      {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "Bachelor's Degree Requirements",
+        "page": 10
+      }
+    ],
+    "answered_from_context": true,
+    "mentions_six_years": true,
+    "matches_expected_citation": true
+  },
+  "revised_candidate": [
+    {
+      "id": "b23",
+      "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+      "collection": "rahbar-part-b-baseline",
+      "index_id": "20261128T165354Z-db22b336",
+      "model": "llama3.2:3b",
+      "seed": 42,
+      "prompt_variant": "evidence-id",
+      "evidence_ids": [
+        "grading-page-0005",
+        "academic-rules-handbook-jun-2026-0010"
+      ],
+      "decision": "generated",
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "must_abstain": false,
+      "answer": "The maximum time limit for completing a Bachelor's degree is 6 years.",
+      "citations": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "Bachelor's Degree Requirements",
+          "page": 10
+        }
+      ],
+      "answered_from_context": true,
+      "expected_answer_text": "6 years",
+      "passed": true
+    },
+    {
+      "id": "b05",
+      "question": "Is the fee refunded for a withdrawn course?",
+      "collection": "rahbar-part-b-baseline",
+      "index_id": "20261128T165354Z-db22b336",
+      "model": "llama3.2:3b",
+      "seed": 42,
+      "prompt_variant": "evidence-id",
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015",
+        "student-handbook-jun-2026-0014"
+      ],
+      "decision": "generated",
+      "expected_sources": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "must_abstain": false,
+      "answer": "The fee is not refunded for a withdrawn course.[academic-rules-handbook-jun-2026.pdf / Withdrawal from a Course]",
+      "citations": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "Withdrawal from a Course",
+          "page": 22
+        }
+      ],
+      "answered_from_context": true,
+      "expected_answer_text": "not refunded",
+      "passed": true
+    },
+    {
+      "id": "b15",
+      "question": "What is the campus transfer fee?",
+      "collection": "rahbar-part-b-baseline",
+      "index_id": "20261128T165354Z-db22b336",
+      "model": "llama3.2:3b",
+      "seed": 42,
+      "prompt_variant": "evidence-id",
+      "evidence_ids": [
+        "fee-structure-page-0005"
+      ],
+      "decision": "generated",
+      "expected_sources": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "must_abstain": false,
+      "answer": "The campus transfer fee is Rs. 5,000 [fee-structure-page.html / Miscellaneous Fees].",
+      "citations": [
+        {
+          "source": "fee-structure-page.html",
+          "section": "Miscellaneous Fees",
+          "page": 1
+        }
+      ],
+      "answered_from_context": true,
+      "expected_answer_text": "5,000",
+      "passed": true
+    },
+    {
+      "id": "b25",
+      "question": "How do I book a university hostel room, and what would it cost per month?",
+      "collection": "rahbar-part-b-baseline",
+      "index_id": "20261128T165354Z-db22b336",
+      "model": "llama3.2:3b",
+      "seed": 42,
+      "prompt_variant": "evidence-id",
+      "evidence_ids": [],
+      "decision": "below_floor",
+      "expected_sources": [],
+      "must_abstain": true,
+      "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+      "citations": [],
+      "answered_from_context": false,
+      "passed": true
+    }
+  ]
+}

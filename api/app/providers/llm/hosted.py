@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import time
+from functools import partial
 
 import httpx
 
@@ -40,11 +41,12 @@ class HostedProvider:
             settings.llm_timeout_s, connect=settings.llm_connect_timeout_s,
         ))
 
-    def _chat(self, messages: list[dict[str, str]]) -> str:
+    def _chat(self, messages: list[dict[str, str]], *, passage_count: int) -> str:
         # JSON mode is the most widely supported enforcement on free tiers; the schema
         # itself travels in the system message, and Pydantic validates the result.
         messages = [{"role": messages[0]["role"],
-                     "content": messages[0]["content"] + "\n\nJSON schema:\n" + dumps_schema()},
+                     "content": messages[0]["content"] + "\n\nJSON schema:\n"
+                     + dumps_schema(self.settings.prompt_variant, passage_count)},
                     *messages[1:]]
         payload: dict = {"model": self.settings.llm_model, "messages": messages,
                          "temperature": self.settings.temperature,
@@ -83,5 +85,6 @@ class HostedProvider:
         return str(body["choices"][0]["message"]["content"] or "")
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        return generate_validated(self._chat, question, passages, self.settings.corpus_label,
+        return generate_validated(partial(self._chat, passage_count=len(passages)),
+                                  question, passages, self.settings.corpus_label,
                                   prompt_variant=self.settings.prompt_variant)

@@ -16,7 +16,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..config import Settings
+from ..config import EVIDENCE_ID_PROMPT, Settings
 from ..logjson import request_id_var
 from ..providers.llm.base import LLMProvider
 from ..providers.llm.prompt import GenerationError
@@ -116,7 +116,10 @@ def run(question: str, retriever: Retriever, provider: LLMProvider, settings: Se
         metrics.GENERATION_LATENCY.observe(time.perf_counter() - started)
         # cite only what was retrieved for THIS request
         model_answered = answer.answered_from_context
-        answer, dropped = grounding.enforce_citations(answer, evidence, settings.corpus_contact)
+        answer, dropped = grounding.enforce_citations(
+            answer, evidence, settings.corpus_contact,
+            exact=settings.prompt_variant == EVIDENCE_ID_PROMPT,
+        )
         if model_answered and not answer.answered_from_context:
             decision = "invalid_citations"
         if dropped:

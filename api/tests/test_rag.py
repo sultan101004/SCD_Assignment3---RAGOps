@@ -412,6 +412,52 @@ def test_ollama_timeout_becomes_generation_error() -> None:
         provider.generate("q?", [passage("c1", "x", 0.9)])
 
 
+def test_ollama_evidence_ids_use_the_exact_passage_and_page() -> None:
+    first = passage("c1", "Degree Requirements", 0.9, text="The minimum duration is four years.")
+    second = first.model_copy(update={
+        "chunk_id": "c2", "page": 10, "text": "The maximum time limit is six years.",
+    })
+    payloads: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        payloads.append(json.loads(request.content))
+        reply = dict(reasoning="The second passage contains the limit.", evidence_ids=[2, 2],
+                     answer="The maximum is six years [evidence 2].",
+                     answered_from_context=True, confidence="high")
+        return httpx.Response(200, json={"message": {"content": json.dumps(reply)}})
+
+    settings = Settings(prompt_variant="evidence-id")
+    provider = OllamaProvider(settings)
+    provider.client = httpx.Client(transport=httpx.MockTransport(handler))
+    result = run("What is the maximum time?", FakeRetriever([first, second]), provider, settings)
+    assert result.response.citations == [Citation(source=second.source, section=second.section, page=10)]
+    assert result.response.answer == f"The maximum is six years [{second.source} / {second.section}]."
+    assert payloads[0]["format"]["properties"]["evidence_ids"]["items"]["enum"] == [1, 2]
+    assert "evidence_ids" in payloads[0]["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("evidence_ids", [[], [0], [2], ["1"], [True]])
+def test_invalid_model_evidence_ids_are_retried(evidence_ids: list[Any]) -> None:
+    replies: list[list[dict[str, str]]] = []
+
+    def call(messages: list[dict[str, str]]) -> str:
+        replies.append(messages)
+        return json.dumps(dict(reasoning="", evidence_ids=evidence_ids, answer="Unsupported.",
+                               answered_from_context=True, confidence="low"))
+
+    with pytest.raises(GenerationError):
+        generate_validated(call, "What is the time limit?", [passage("c1", "Degree", 0.9)],
+                           prompt_variant="evidence-id")
+    assert len(replies) == 2 and "evidence_ids" in replies[1][-1]["content"]
+
+
+def test_abstaining_evidence_reply_returns_no_citations() -> None:
+    reply = dict(reasoning="", evidence_ids=[1], answer="The evidence does not say [evidence 1].",
+                 answered_from_context=False, confidence="low")
+    answer = prompt_mod.parse_evidence_answer(json.dumps(reply), [passage("c1", "Degree", 0.9)])
+    assert answer.citations == [] and "[evidence 1]" not in answer.answer
+
+
 def test_hosted_provider_needs_a_key() -> None:
     from app.providers.llm.hosted import HostedProvider
 

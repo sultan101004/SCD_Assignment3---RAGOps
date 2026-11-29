@@ -34,11 +34,15 @@ def _norm(s: str | None) -> str:
     return re.sub(r"[^a-z0-9.]+", " ", (s or "").lower()).strip()
 
 
-def match_citation(c: Citation, passages: list[Passage]) -> Passage | None:
+def match_citation(c: Citation, passages: list[Passage], *, exact: bool = False) -> Passage | None:
     """The retrieved passage a citation refers to, or None if it was never retrieved.
     Source must match exactly (case-insensitive); section must match exactly or one must
     contain the other (models sometimes shorten '1. Attendance' to 'Attendance')."""
     for p in passages:
+        if exact:
+            if (c.source, c.section, c.page) == (p.source, p.section, p.page):
+                return p
+            continue
         if _norm(c.source) != _norm(p.source):
             continue
         cs, ps = _norm(c.section), _norm(p.section)
@@ -48,7 +52,7 @@ def match_citation(c: Citation, passages: list[Passage]) -> Passage | None:
 
 
 def enforce_citations(answer: Answer, passages: list[Passage],
-                      contact: str = DEFAULT_CONTACT) -> tuple[Answer, int]:
+                      contact: str = DEFAULT_CONTACT, *, exact: bool = False) -> tuple[Answer, int]:
     """Keep only citations that match a passage retrieved for THIS request, rewritten to
     that passage's exact source/section/page. Returns (answer, citations dropped).
 
@@ -58,12 +62,14 @@ def enforce_citations(answer: Answer, passages: list[Passage],
     if not answer.answered_from_context:
         return answer.model_copy(update={"citations": []}), len(answer.citations)
     valid: list[Citation] = []
-    seen: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str, int | None]] = set()
     for c in answer.citations:
-        p = match_citation(c, passages)
-        if p and (p.source, p.section) not in seen:
-            seen.add((p.source, p.section))
-            valid.append(Citation(source=p.source, section=p.section, page=p.page))
+        p = match_citation(c, passages, exact=exact)
+        if p:
+            key = (p.source, p.section, p.page if exact else None)
+            if key not in seen:
+                seen.add(key)
+                valid.append(Citation(source=p.source, section=p.section, page=p.page))
     dropped = len(answer.citations) - len(valid)
     if not valid:
         return abstention("no citation matched a retrieved passage",

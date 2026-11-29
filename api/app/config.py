@@ -14,7 +14,8 @@ from math import isfinite
 
 DEFAULT_CORPUS = "FAST-NUCES"
 DEFAULT_CONTACT = "the Academic Office"
-PROMPT_VARIANTS = ("baseline", "claim-check", "claim-source-check")
+EVIDENCE_ID_PROMPT = "evidence-id"
+PROMPT_VARIANTS = ("baseline", "claim-check", "claim-source-check", EVIDENCE_ID_PROMPT)
 
 
 def _int(name: str, default: int) -> int:
