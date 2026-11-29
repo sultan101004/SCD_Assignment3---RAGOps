@@ -150,6 +150,10 @@ def test_claim_check_adds_rules_without_changing_evidence() -> None:
     assert candidate[1] == baseline[1]
     assert candidate[0]["content"].startswith(baseline[0]["content"])
     assert "a minimum, a maximum" in candidate[0]["content"]
+    source_check = build_messages(question, passages, prompt_variant="claim-source-check")
+    assert source_check[1] == candidate[1]
+    assert source_check[0]["content"].startswith(candidate[0]["content"])
+    assert "that same block's source, section and page" in source_check[0]["content"]
     with pytest.raises(ValueError, match="PROMPT_VARIANT"):
         Settings(prompt_variant="unknown")
 

@@ -274,7 +274,9 @@ the next question starts.
 The API reads `PROMPT_VARIANT` from its environment. Use `baseline` for the
 original prompt or `claim-check` for the candidate. The candidate asks the model
 to identify which bound the question requests and copy the citation of the passage
-that supports each claim. Compare the variants with the same corpus index,
+that supports each claim. The `claim-source-check` revision asks the model to
+name its supporting block and keep the citations consistent with that block.
+Compare the variants with the same corpus index,
 retrieval settings, model, seed, and golden set. Use `EVAL_MODE=true` and
 `QUERY_EMBED_CACHE_SIZE=0` on both evaluation APIs.
 

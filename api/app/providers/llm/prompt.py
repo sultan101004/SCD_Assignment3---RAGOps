@@ -50,6 +50,14 @@ CLAIM_CHECK = (
     "source, section and page into citations. A related topic alone is insufficient evidence."
 )
 
+SOURCE_CHECK = (
+    "Build citations from your supporting block before writing the answer. In reasoning, "
+    "name the numbered evidence block and quote the words that directly give each requested "
+    "fact. Copy that same block's source, section and page into citations. Use those same "
+    "source and section values in the answer's inline reference. If an earlier block covers "
+    "a related topic, leave it out unless its text actually states the claim."
+)
+
 RETRY_MESSAGE = ("Your previous reply was not valid JSON for the required schema ({error}). "
                  "Reply again with ONLY a JSON object with the keys reasoning, answer, "
                  "citations, answered_from_context and confidence.")
@@ -80,8 +88,10 @@ def build_messages(question: str, passages: list[Passage],
             f"Answer the question below using only the evidence above.\n"
             f"<question>\n{safe_q}\n</question>")
     system = SYSTEM_PROMPT.format(corpus_label=corpus_label)
-    if prompt_variant == "claim-check":
+    if prompt_variant in {"claim-check", "claim-source-check"}:
         system += "\n\n" + CLAIM_CHECK
+    if prompt_variant == "claim-source-check":
+        system += "\n\n" + SOURCE_CHECK
     return [{"role": "system", "content": system},
             {"role": "user", "content": user}]
 
