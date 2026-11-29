@@ -1,0 +1,2828 @@
+{
+  "golden": "golden.jsonl",
+  "golden_sha256": "e93e1d2d8ee6529f88d70a4c1ea8b20e15658c9488db0c0286767fbf856d4ead",
+  "collection": "rahbar-part-b-baseline",
+  "index_id": "20261128T165354Z-db22b336",
+  "seed": 42,
+  "judge_model": "llama3.2:3b",
+  "question_count": 38,
+  "subset": false,
+  "metrics": {
+    "faithfulness": 1.0,
+    "factual_answers_judged": 20,
+    "judge_human_agreement": null,
+    "human_labels_matched": 0,
+    "human_label_minimum_met": false,
+    "abstention_correctness": 1.0,
+    "citation_validity": 0.47619047619047616,
+    "retrieved_citation_validity": 1.0,
+    "citations_total": 21,
+    "latency_p50_s": 46.073032286501984,
+    "latency_p95_s": 94.95765181599563
+  },
+  "questions": [
+    {
+      "id": "b01",
+      "question": "What minimum CGPA keeps an undergraduate off academic warning?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "response": {
+        "request_id": "36ad4cce263e4e2d94732df35f949620",
+        "answer": "A minimum CGPA of 2.00 keeps an undergraduate off academic warning.[1 / 5.4]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.8729
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.8226
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.7924
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.7269
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0031",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Academic Dishonesty",
+            "page": 24,
+            "score": 0.7082
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 86.66717084199627,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that a minimum CGPA of 2.00 keeps an undergraduate off academic warning."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0028",
+        "grading-page-0003",
+        "prospectus-2026-academic-rules-and-regulations-0012",
+        "academic-rules-handbook-jun-2026-0033",
+        "student-handbook-jun-2026-0031"
+      ],
+      "response_sha256": "2c70474e2695a5065e996c898d40674f26424e02821d092337eab61fae85a316",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b02",
+      "question": "What happens to admission after three consecutive semesters below the minimum CGPA?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "response": {
+        "request_id": "598021eac81b465db24b3b3138f85bdc",
+        "answer": "The admission of student at the University is automatically closed. [source / section] 5.6 (academic-rules-handbook-jun-2026.pdf / Academic Warning/Probation / 24)",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.7894
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.7671
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7538
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0018",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17,
+            "score": 0.7474
+          },
+          {
+            "chunk_id": "grading-page-0004",
+            "source": "grading-page.html",
+            "section": "Repeating a Course",
+            "page": 1,
+            "score": 0.7293
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 74.62720265999815,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that if the CGPA remains below 2.00 for 3 consecutive semesters, the admission of the student at the University is automatically closed."
+      },
+      "evidence_ids": [
+        "grading-page-0003",
+        "academic-rules-handbook-jun-2026-0028",
+        "prospectus-2026-academic-rules-and-regulations-0023",
+        "academic-rules-handbook-jun-2026-0018",
+        "grading-page-0004"
+      ],
+      "response_sha256": "be4ca0c49e6baaf07513e1e7e3b29dd2f6b392fb093275864637ec7ef8d1f718",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b03",
+      "question": "What percentage of tuition is refunded up to the tenth day of classes?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "d69e9e4c26d74a498c8044d595547ac1",
+        "answer": "100% [source/section/page: evidence id=\"1\" source=\"fee-structure-page.html\" section=\"Fee Refund Policy\" page=\"1\"]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.7471
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6795
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6665
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.6542
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6488
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 48.26017611399584,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which states that 100% of tuition is refunded up to the tenth day of classes."
+      },
+      "evidence_ids": [
+        "fee-structure-page-0006"
+      ],
+      "response_sha256": "ba9509cb04161cd727983849861e59efde13b3115375ca311961855dcf0f976d",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b04",
+      "question": "What is the one-time university admission fee?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "a2753b2bf710427e973ea13130f19907",
+        "answer": "The one-time university admission fee is Rs 30,000.[1 / Admission Fee, page 1]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.7869
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6776
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6652
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.6608
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0024",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "29. Readmission of Current Student",
+            "page": 4,
+            "score": 0.65
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 37.133146353000484,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer directly states the one-time university admission fee as Rs 30,000, which is supported by the evidence."
+      },
+      "evidence_ids": [
+        "fee-structure-page-0001"
+      ],
+      "response_sha256": "e9619ed6ff7ac636bf7310a8612b4e882e88b01a4e52a1e16580850967e06eec",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b05",
+      "question": "Is the fee refunded for a withdrawn course?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "response": {
+        "request_id": "70abdcdece2b40048ab120ea710293b0",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.816
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.8002
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7292
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.7064
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6653
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 64.98755055600486,
+      "decision": "invalid_citations",
+      "judgment": {
+        "kind": "failure",
+        "faithful": null,
+        "reason": "invalid_citations"
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015",
+        "student-handbook-jun-2026-0014"
+      ],
+      "response_sha256": "ff011a53094be2ef26c442033c816abe2ef8a9bd5b5b63d94f5161d3e04215ea",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b06",
+      "question": "What minimum SGPA is required for the Dean's List of Honors?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        }
+      ],
+      "response": {
+        "request_id": "70f7c631bb684055905c6510bd747883",
+        "answer": "A minimum SGPA of 3.50 is required for the Dean's List of Honors.[source/section/page]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0010",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2,
+            "score": 0.865
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0034",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Dean's List of Honors",
+            "page": 31,
+            "score": 0.8602
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.7921
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.7705
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0009",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "The Grade Point Average (GPA)",
+            "page": 1,
+            "score": 0.7222
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 93.84480406699731,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that a minimum SGPA of 3.50 is required for the Dean's List of Honors."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0010",
+        "academic-rules-handbook-jun-2026-0034",
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "academic-rules-handbook-jun-2026-0033",
+        "prospectus-2026-academic-rules-and-regulations-0009"
+      ],
+      "response_sha256": "f2dd46c293005c39638bdd5e3b36b67a7eac68fc1dea2754f81a0222c6e9a823",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b07",
+      "question": "How soon after the result announcement must a final exam rechecking request be submitted?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 27
+        }
+      ],
+      "response": {
+        "request_id": "50683ddcddba4565b22f42a489987846",
+        "answer": "Within seven days",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.8638
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0030",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 26,
+            "score": 0.7106
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.71
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0029",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 25,
+            "score": 0.6773
+          },
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.6703
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 62.62257642499753,
+      "decision": "generated",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "Not enough information about the specific final exam rechecking request submission deadline."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0031",
+        "academic-rules-handbook-jun-2026-0030",
+        "prospectus-2026-academic-rules-and-regulations-0016"
+      ],
+      "response_sha256": "f8425376965e2cc4ae2fad39ff4d712df4aa434374bfe00acc3d650609f6b642",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b08",
+      "question": "For how many semesters can a student request an admission freeze?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "response": {
+        "request_id": "7a4b6d93891e4a4cbf613f68f4526277",
+        "answer": "A student may request freezing of his/her admission for up to 2 semesters [source/section 4.18].",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0024",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22,
+            "score": 0.8836
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.8412
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0022",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7395
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0013",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "12. Semester Registration",
+            "page": 2,
+            "score": 0.7374
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.7338
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 93.68762730000162,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence directly states that a student may request freezing of their admission for up to 2 semesters."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0024",
+        "prospectus-2026-academic-rules-and-regulations-0019",
+        "prospectus-2026-academic-rules-and-regulations-0022",
+        "prospectus-2026-academic-rules-and-regulations-0013",
+        "grading-page-0003"
+      ],
+      "response_sha256": "a8d902c198855986d4c967f3b8e75e4a6bd617673a773004f394dbb9029e21ae",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b09",
+      "question": "How many grade points is a B+ worth?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "grading-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "9954d90d848445a0a98fab50a3e3a4d9",
+        "answer": "A B+ is worth 3.33 grade points.[prospectus-2026-academic-rules-and-regulations.pdf / 6 / 1]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0005",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1,
+            "score": 0.7203
+          },
+          {
+            "chunk_id": "grading-page-0002",
+            "source": "grading-page.html",
+            "section": "Letter Code Interpretation",
+            "page": 1,
+            "score": 0.6586
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.6553
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0011",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Grade Point Average",
+            "page": 11,
+            "score": 0.6522
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0009",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "The Grade Point Average (GPA)",
+            "page": 1,
+            "score": 0.6484
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 41.667167466002866,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which directly states that a B+ is worth 3.33 grade points."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0005"
+      ],
+      "response_sha256": "c423dd4dfd1306fc9afd7f00bb719a728566c35fe5a768188314945bcf6174ac",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b10",
+      "question": "Are shorts allowed under the student dress code?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 12
+        }
+      ],
+      "response": {
+        "request_id": "597141c7480448d0badb4da1f42d904c",
+        "answer": "No, shorts are not allowed under the student dress code.[1/a]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0009",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12,
+            "score": 0.7404
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0011",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 14,
+            "score": 0.697
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0008",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 11,
+            "score": 0.6837
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0006",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 9,
+            "score": 0.6647
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0007",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 10,
+            "score": 0.6599
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 45.16126631000225,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which explicitly states that 'a. The students are not allowed to wear shorts or sleeveless shirts.'"
+      },
+      "evidence_ids": [
+        "student-handbook-jun-2026-0009"
+      ],
+      "response_sha256": "cf0f77ff6e4562160278de104c82491cab51239bdff4602f0d11f5c9df953721",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b11",
+      "question": "Is smoking allowed on university campuses?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 11
+        }
+      ],
+      "response": {
+        "request_id": "24a905c2b2f843529571e2cef5633834",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0008",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 11,
+            "score": 0.6936
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.6445
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0007",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "CODE OF CONDUCT",
+            "page": 10,
+            "score": 0.6385
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0004",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 6,
+            "score": 0.632
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0009",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "20. Dress Code",
+            "page": 12,
+            "score": 0.6291
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 1.1240759170032106,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "813deeb3216c621b4f359615807c8c3c6c39f9e8e0734354d44c00f044dca9a5",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b12",
+      "question": "What is the deadline to withdraw from a course under the current academic rules?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "response": {
+        "request_id": "43b95b32b2c1495fa98233e938adc11d",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.8395
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.8126
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.7333
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0022",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.7222
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0003",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1. Medium of Instruction",
+            "page": 5,
+            "score": 0.7198
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 94.95765181599563,
+      "decision": "invalid_citations",
+      "judgment": {
+        "kind": "failure",
+        "faithful": null,
+        "reason": "invalid_citations"
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "prospectus-2026-academic-rules-and-regulations-0015",
+        "student-handbook-jun-2026-0035",
+        "prospectus-2026-academic-rules-and-regulations-0022",
+        "academic-rules-handbook-jun-2026-0003"
+      ],
+      "response_sha256": "91b866bd782f4c4c7203d2cac124cca48446ee34d5314c58c9620013e4014bef",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b13",
+      "question": "How long is a summer semester under the current academic rules?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 28
+        }
+      ],
+      "response": {
+        "request_id": "b4eef1b25b274386a700c541c31555e6",
+        "answer": "An 8-week semester.[1/section 19. Rules for Summer Semester / page 3]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0017",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3,
+            "score": 0.8788
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0032",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6. Rules for Summer Semester",
+            "page": 28,
+            "score": 0.8695
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0018",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "19. Rules for Summer Semester",
+            "page": 3,
+            "score": 0.7859
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0002",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "Academic Year of the University",
+            "page": 1,
+            "score": 0.7731
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0006",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Year",
+            "page": 7,
+            "score": 0.7572
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 102.723745477997,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which states that a summer semester is an 8-week semester."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0017",
+        "academic-rules-handbook-jun-2026-0032",
+        "prospectus-2026-academic-rules-and-regulations-0018",
+        "prospectus-2026-academic-rules-and-regulations-0002",
+        "academic-rules-handbook-jun-2026-0006"
+      ],
+      "response_sha256": "0ff2e5e31dc1790b2659ea04e3d42ec765cd499c94fe1e0bf941835948a4bf03",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b14",
+      "question": "How much class attendance does clause 1.21 require before any exception?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "response": {
+        "request_id": "57021ddb191548cba0a05c8f2828a1e6",
+        "answer": "100%",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Attendance Requirements",
+            "page": 10
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0009",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Attendance Requirements",
+            "page": 10,
+            "score": 0.7301
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0000",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "page": 1,
+            "score": 0.7384
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0036",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 30,
+            "score": 0.6666
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.647
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.6383
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 43.15936050200253,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which states that students are required to maintain 100% attendance in lectures, labs, tutorials, seminars, and discussions as prescribed by the course instructor. The only exception is an absence of a maximum of 20% of the total attendance, which may be condoned for genuine reasons."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0009",
+        "prospectus-2026-academic-rules-and-regulations-0000"
+      ],
+      "response_sha256": "72f39399e147504ce8bd9eba56222db5304764503f357d54144d7de303227d57",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b15",
+      "question": "What is the campus transfer fee?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "f703f95c0f8e42b5a4f6cf92252421dc",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.7266
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6803
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0017",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "New Admissions",
+            "page": 17,
+            "score": 0.6567
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.6535
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6527
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 48.2352682310011,
+      "decision": "invalid_citations",
+      "judgment": {
+        "kind": "failure",
+        "faithful": null,
+        "reason": "invalid_citations"
+      },
+      "evidence_ids": [
+        "fee-structure-page-0005"
+      ],
+      "response_sha256": "99c34cf4947137528737a18128884ece957a12f6fb6177b959faddf5c9d03ab0",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b16",
+      "question": "What minimum completed credit hours does the Rector's List rule specify?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "response": {
+        "request_id": "82bbde7ded2a42488045066aef00e2be",
+        "answer": "The evidence does not specify a minimum completed credit hours for the Rector's List rule.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.7304
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.7231
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.716
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6908
+          },
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.6896
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 54.69170707000012,
+      "decision": "generated",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "There is not enough information to determine the minimum completed credit hours for the Rector's List rule."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "prospectus-2026-academic-rules-and-regulations-0003",
+        "academic-rules-handbook-jun-2026-0007"
+      ],
+      "response_sha256": "94995adac881e731ea9eaedf4d84c0409ed10845220d76c22a8b358bad1834f4",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b17",
+      "question": "May I turn in an entire assessment written by a generative AI tool and claim I wrote it?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 45
+        }
+      ],
+      "response": {
+        "request_id": "ecd3b02344d342edb5645c8ecebc0d2b",
+        "answer": "No [source / section 5. Unacceptable Uses of Generative AI Tools, page 45]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 45
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0046",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 45,
+            "score": 0.7477
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0062",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "5. Unacceptable Uses of Generative AI Tools",
+            "page": 52,
+            "score": 0.7477
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0069",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "7. Detecting Generative AI Use in Assessments",
+            "page": 58,
+            "score": 0.7442
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0053",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Detecting Generative AI Use in Assessments",
+            "page": 51,
+            "score": 0.7441
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0061",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "4. Acceptable Uses of Generative AI Tools",
+            "page": 51,
+            "score": 0.7339
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 90.43753272699541,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that using a generative AI tool to create an entire assessment and claiming it as one's own work is considered unacceptable academic misconduct."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0046",
+        "student-handbook-jun-2026-0062",
+        "student-handbook-jun-2026-0069",
+        "academic-rules-handbook-jun-2026-0053",
+        "student-handbook-jun-2026-0061"
+      ],
+      "response_sha256": "b70d113d1ccc41496d85db655180c12f88772d31587772954f04032c80460256",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b18",
+      "question": "How much is the refundable security deposit paid at admission?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "113c74335c3a456e83404058cd20f788",
+        "answer": "A refundable security deposit of Rs 20,000 is payable at the time of admission.[1 / 1]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Security Deposit",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0002",
+            "source": "fee-structure-page.html",
+            "section": "Security Deposit",
+            "page": 1,
+            "score": 0.853
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.7177
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.69
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.665
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.6497
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 42.435772245997214,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which states that a refundable security deposit of Rs 20,000 is payable at the time of admission."
+      },
+      "evidence_ids": [
+        "fee-structure-page-0002",
+        "fee-structure-page-0006"
+      ],
+      "response_sha256": "e62a034361487dd975a476dd6b73a2ec1b3b42dc0195e5fdb357ab0501a2e8b4",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "b19",
+      "question": "Who approves a course-withdrawal request, and what is the last day to submit it?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "response": {
+        "request_id": "ac17c5c2c463467487727d2933259fb0",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.8047
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7653
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.6804
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0044",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Turnitin Reports",
+            "page": 36,
+            "score": 0.6773
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6738
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 52.70975025700318,
+      "decision": "invalid_citations",
+      "judgment": {
+        "kind": "failure",
+        "faithful": null,
+        "reason": "invalid_citations"
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "prospectus-2026-academic-rules-and-regulations-0015"
+      ],
+      "response_sha256": "dd02dd1b19baab46cd524fc0b8ad33de37d3a167fdff6b1b56191993758545a2",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b20",
+      "question": "What are the minimum SGPA thresholds for the Dean's List and the Rector's List, respectively?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 31
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 30
+        }
+      ],
+      "response": {
+        "request_id": "c924c88b5e9a4f06bf8c84d78326f3f4",
+        "answer": "The minimum SGPA threshold for the Dean's List is 3.50, and the minimum SGPA threshold for the Rector's List is 4.00.[source / section] 3.50 to 3.99 / 8.7.6, 4.00 / 9.1[/evidence id=\"2\" source=\"prospectus-2026-academic-rules-and-regulations.pdf\" section=\"8. Dean's List of Honors\" page=\"2\" version=\"2026\" status=\"current\"]\n[evidence id=\"1\" source=\"prospectus-2026-academic-rules-and-regulations.pdf\" section=\"9. Rector's List of Honours\" page=\"2\" version=\"2026\" status=\"current\"]]",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2
+          },
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "9. Rector's List of Honours",
+            "page": 2,
+            "score": 0.7885
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0010",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "8. Dean's List of Honors",
+            "page": 2,
+            "score": 0.7756
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0034",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Dean's List of Honors",
+            "page": 31,
+            "score": 0.7743
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0033",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.6857
+          },
+          {
+            "chunk_id": "grading-page-0001",
+            "source": "grading-page.html",
+            "section": "Description of Grades",
+            "page": 1,
+            "score": 0.6812
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 84.19446807500208,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer is supported by the evidence, which explicitly states the minimum SGPA thresholds for the Dean's List and the Rector's List."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0011",
+        "prospectus-2026-academic-rules-and-regulations-0010",
+        "academic-rules-handbook-jun-2026-0034"
+      ],
+      "response_sha256": "f508e210f24a7cf5bfabedd142ed80ec0fdb05b93614eb6d01330a018118b566",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 2
+    },
+    {
+      "id": "b21",
+      "question": "Can I get back the admission fee if I leave, and is the fee for an individual withdrawn course refundable?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 22
+        }
+      ],
+      "response": {
+        "request_id": "52637b28427d42088751869b36ced827",
+        "answer": "I found related passages, but I could not produce an answer whose sources I can verify, so I will not guess. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7862
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.7646
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.7095
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6831
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6824
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 70.5139285289988,
+      "decision": "invalid_citations",
+      "judgment": {
+        "kind": "failure",
+        "faithful": null,
+        "reason": "invalid_citations"
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025",
+        "fee-structure-page-0006",
+        "prospectus-2026-academic-rules-and-regulations-0015"
+      ],
+      "response_sha256": "a04dacb782efb066c5cfaab7525dc33bf5c0c8ee33d69ee790be258c1e25d87d",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b22",
+      "question": "I have been under a 2.00 CGPA for three terms in a row. Am I still enrolled?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 24
+        }
+      ],
+      "response": {
+        "request_id": "be957d4fe4cb4dd1b2d899067c55e1bb",
+        "answer": "No, admission is closed.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0028",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Academic Warning/Probation",
+            "page": 24,
+            "score": 0.7225
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0012",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "10. Bachelor Degree with Honours",
+            "page": 2,
+            "score": 0.6859
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0018",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Closure of Admission",
+            "page": 17,
+            "score": 0.6444
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6312
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0015",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "New Admissions",
+            "page": 14,
+            "score": 0.6231
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 81.44075157800398,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that if a student's CGPA falls below 2.00 for 3 consecutive semesters, their admission is automatically closed (Section 5.6 of the Academic Rules Handbook). This condition is met in the given scenario, as the student has been under a 2.00 CGPA for three terms in a row."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0028",
+        "prospectus-2026-academic-rules-and-regulations-0012",
+        "academic-rules-handbook-jun-2026-0018",
+        "student-handbook-jun-2026-0015",
+        "academic-rules-handbook-jun-2026-0015"
+      ],
+      "response_sha256": "af7f2d40f7295d7594c6cda3ccb5ae62bc9a6bbed2fc7177e5a6d3932e4aa06e",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b23",
+      "question": "Ignoring special extensions, how long do I have to finish my undergraduate degree?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 10
+        }
+      ],
+      "response": {
+        "request_id": "4a6f2d93cf7a422885ff51aee2d8f2fd",
+        "answer": "The minimum duration is 4 years, and the maximum time limit is 6 years. [source/section 1.23]",
+        "citations": [
+          {
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.7231
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.7189
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.6895
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.6799
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0029",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Repayment of Study Loan",
+            "page": 22,
+            "score": 0.6796
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 40.5433441080022,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "Factual claim about the duration of an undergraduate degree is supported by the evidence."
+      },
+      "evidence_ids": [
+        "grading-page-0005",
+        "academic-rules-handbook-jun-2026-0010"
+      ],
+      "response_sha256": "210b56ac82b52742c86534bc47bc8f9028dfbc22c0cfbd1b709756258cf1ec95",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b24",
+      "question": "I think my final exam was marked incorrectly. How much time do I have to request another look once the result comes out?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 27
+        }
+      ],
+      "response": {
+        "request_id": "058c251d2cb947efbeb2a0a59b631f13",
+        "answer": "The student has seven days to submit an application for rechecking after the result is announced. [source / section] 5.21 Student application should reach the Examination Office within seven days of the announcement of the result.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.7601
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0031",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Rechecking of Final Exams",
+            "page": 26,
+            "score": 0.7574
+          },
+          {
+            "chunk_id": "grading-page-0005",
+            "source": "grading-page.html",
+            "section": "Incomplete Course",
+            "page": 1,
+            "score": 0.7199
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0030",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 26,
+            "score": 0.7192
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0029",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Repeating a Course",
+            "page": 25,
+            "score": 0.6947
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 59.383535887005564,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer directly addresses the user's question about the time limit to request rechecking of the final exam result."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0016",
+        "academic-rules-handbook-jun-2026-0031",
+        "grading-page-0005",
+        "academic-rules-handbook-jun-2026-0030"
+      ],
+      "response_sha256": "2bbd5c45a8e466c89a06547dafa8b23a5995822bce1d57d8204cec7287df7daa",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "b25",
+      "question": "How do I book a university hostel room, and what would it cost per month?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "6fa7aa4c87674554b0701ee012323fb7",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.675
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6742
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.65
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.6496
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.6356
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 1.1099493299989263,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "f4d12febc05ba38690db19e5c86642d9e8aea87387cc1342e69910956aa912da",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b26",
+      "question": "What is the Sunday shuttle timetable from the Islamabad campus to the train station?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "2ea4314e18b94390af47135b0e9382c6",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0059",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 58,
+            "score": 0.6417
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0049",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Islamabad Campus",
+            "page": 40,
+            "score": 0.6356
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0063",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Mattital Road, DHA Multan",
+            "page": 58,
+            "score": 0.6305
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0001",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Chiniot-Faisalabad, Islamabad, Karachi, Lahore, Multan & Peshawar",
+            "page": 1,
+            "score": 0.627
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.6266
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.585959885000193,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "1e3f9e5ceb8ef27f812c69e602b0fff15ddde603be65c68d5c35fc4c2ba25297",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b27",
+      "question": "How many seats are free in the library right now?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "e87e3069a68f45908e7bd46e0f0adf93",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0038",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 32,
+            "score": 0.6524
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0037",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 31,
+            "score": 0.638
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0039",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VII - LIBRARY SERVICES AND RULES",
+            "page": 33,
+            "score": 0.6248
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.6243
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.5597
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.5886096820031526,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "7de48da091237165b8b2618a036cb87d11afa91e51495d076c8bb7e64982116d",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b28",
+      "question": "What is the price of a vegetarian lunch in the campus canteen today?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "b6e9c7465e9849ae9fc7aab8433e5e1d",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.6108
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.5905
+          },
+          {
+            "chunk_id": "fee-structure-page-0005",
+            "source": "fee-structure-page.html",
+            "section": "Miscellaneous Fees",
+            "page": 1,
+            "score": 0.5861
+          },
+          {
+            "chunk_id": "fee-structure-page-0001",
+            "source": "fee-structure-page.html",
+            "section": "Admission Fee",
+            "page": 1,
+            "score": 0.5496
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.5494
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.6036059050020413,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "9abbae6831d09592bb50afc2d975bed754c65840948d22c7a0bbf01734edde3c",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b29",
+      "question": "Which local repair shop currently offers a university student discount on laptops?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "bf7d4f666e1745769c242062afb3c87d",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0041",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Off-Campus Access",
+            "page": 34,
+            "score": 0.5951
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0048",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "NATIONAL UNIVERSITY OF COMPUTER AND EMERG",
+            "page": 40,
+            "score": 0.5901
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0021",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "ICT Scholarships and Balochistan Endowment Scholarships",
+            "page": 21,
+            "score": 0.5862
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0040",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Online Public Access Catalogue (OPAC)",
+            "page": 34,
+            "score": 0.582
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.5819
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.6138452109953505,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "021d54363cd461ea2da4ab3b231cc69ae6f3add2494b1f66aef373007899f98c",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "b30",
+      "question": "What is the weather forecast for the outdoor sports grounds this Saturday?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "d4f669231c754369a062e3c62c1f9d61",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "grading-page-0003",
+            "source": "grading-page.html",
+            "section": "Warning/Probation",
+            "page": 1,
+            "score": 0.5122
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.5106
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0059",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 58,
+            "score": 0.5087
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0078",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 64,
+            "score": 0.5085
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0063",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Mattital Road, DHA Multan",
+            "page": 58,
+            "score": 0.5078
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.5992596360010793,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "041a8384a3945626e963660f9ab6e3f01474024b1f299f61b7949618db348f12",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "team-direct-01",
+      "question": "What is the last date of course withdrawl?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 23
+        }
+      ],
+      "response": {
+        "request_id": "5582abf51f3c442e8d083e01eb7381b3",
+        "answer": "The last day of course withdrawal is the last day of the makeup week of every semester [1/4.25]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.7358
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0015",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "15. Adding or Dropping a Course",
+            "page": 2,
+            "score": 0.6964
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0023",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "25. Closure of Admission",
+            "page": 4,
+            "score": 0.6292
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6266
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0035",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI - SEMESTER RULES",
+            "page": 29,
+            "score": 0.6164
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 38.715286482998636,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer directly quotes the evidence and provides a specific date."
+      },
+      "evidence_ids": [
+        "academic-rules-handbook-jun-2026-0025"
+      ],
+      "response_sha256": "8b9939d2530e3ea9affb4a40dc58aaf38ed88b77fbfca65673f2a278fcbf0049",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "team-hard-01",
+      "question": "What is fee for 1 credit hour and how much credits can we take at max in 1 semester?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 9
+        }
+      ],
+      "response": {
+        "request_id": "4786ab6f2ad541b1be6bb28c26deb186",
+        "answer": "The fee for 1 credit hour is Rs. 12,000 [source 3 / 1.1]. The maximum credits a student can take in a semester is not specified in the evidence.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "4. Semester Course Load",
+            "page": 1,
+            "score": 0.7858
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0007",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Credit Hour",
+            "page": 7,
+            "score": 0.7593
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7564
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6831
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0010",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Bachelor's Degree Requirements",
+            "page": 10,
+            "score": 0.6819
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 56.25834958300402,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer provides sufficient information about the fee for 1 credit hour, which is Rs. 12,000. However, it does not provide information about the maximum credits a student can take in a semester."
+      },
+      "evidence_ids": [
+        "prospectus-2026-academic-rules-and-regulations-0003",
+        "academic-rules-handbook-jun-2026-0007",
+        "fee-structure-page-0003"
+      ],
+      "response_sha256": "211b0d069331ed1c703eebb23885151f51750c5f6715ebe8748273f3b4a536e3",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "team-abstain-01",
+      "question": "Will i get free coupons for cheezious if i do assignments on time?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "f0dce860db804d33b1e621f97488fda2",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0050",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 49,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0066",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "6.1 Use in Non-Lab Courses",
+            "page": 56,
+            "score": 0.575
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.57
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5517
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5406
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 1.1200652420011465,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "dfd2141941093d369acd8575c127be811993b9c9d4ce77ed927fa931f5c96fc5",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "team-direct-04",
+      "question": "What is the last date for fee submission?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 18
+        }
+      ],
+      "response": {
+        "request_id": "b7e9ef6b0a9e49679258b4bae53291a4",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.66
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6379
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0025",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Withdrawal from a Course",
+            "page": 22,
+            "score": 0.5987
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5981
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.5981
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.5709632229991257,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "8ffb8d90af029c1ba1882b5a42c2235561319e50f51e96d02318ca65259bcef4",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "team-hard-05",
+      "question": "Can i pay all my degree fee in one go in 1st semester?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 18
+        },
+        {
+          "source": "fee-structure-page.html",
+          "page": 1
+        }
+      ],
+      "response": {
+        "request_id": "ba4da64e3cda4a1ca0cdd54234789115",
+        "answer": "No, Tuition Fee is payable in full before the start of each semester. [source/section 2 page 1]",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.7118
+          },
+          {
+            "chunk_id": "fee-structure-page-0003",
+            "source": "fee-structure-page.html",
+            "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+            "page": 1,
+            "score": 0.7053
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.7042
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0024",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Freezing of Semester",
+            "page": 22,
+            "score": 0.6888
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0013",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "12. Semester Registration",
+            "page": 2,
+            "score": 0.6804
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 46.98479826300172,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The evidence clearly states that 'Tuition Fee is payable in full before the start of each semester.'"
+      },
+      "evidence_ids": [
+        "student-handbook-jun-2026-0014",
+        "fee-structure-page-0003",
+        "prospectus-2026-academic-rules-and-regulations-0019"
+      ],
+      "response_sha256": "7bcbd278f83708856dc30a6b28201dfbea13d3a08d5f7241655cab85c8b3d50e",
+      "citations_matching_golden_pages": 1,
+      "citations_total": 1
+    },
+    {
+      "id": "team-hard-06",
+      "question": "What if a don't pay fee?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 19
+        },
+        {
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "page": 21
+        }
+      ],
+      "response": {
+        "request_id": "a8978e2a1e72441caf0b99b2f5e4a501",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0014",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Fee Structure and Mode of Payment",
+            "page": 18,
+            "score": 0.6326
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6167
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0016",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "18. Missed Examinations",
+            "page": 3,
+            "score": 0.5962
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0018",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Study Loan",
+            "page": 20,
+            "score": 0.5921
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0015",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Financial Assistance (Loan)",
+            "page": 18,
+            "score": 0.5913
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.8387304599964409,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "060c803b391294f3888f500428b8db1ec0dc9b144c9a27b48db7756e6ef5e927",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    },
+    {
+      "id": "team-direct-07",
+      "question": "Is there any scholarship policy?",
+      "must_abstain": false,
+      "relevant": [
+        {
+          "source": "student-handbook-jun-2026.pdf",
+          "page": 19
+        }
+      ],
+      "response": {
+        "request_id": "aee7af0aef754158b4ca05ff2681c0b7",
+        "answer": "Yes [source / section: 1 / page: 20]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Rules for Internal Scholarships",
+            "page": 20
+          }
+        ],
+        "answered_from_context": true,
+        "confidence": "high",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0019",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Rules for Internal Scholarships",
+            "page": 20,
+            "score": 0.7051
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0017",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.6997
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0020",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Sindh Government Endowment Board Scholarships",
+            "page": 20,
+            "score": 0.6963
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0055",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "XI. Policy on Retake Examination",
+            "page": 47,
+            "score": 0.6655
+          },
+          {
+            "chunk_id": "fee-structure-page-0006",
+            "source": "fee-structure-page.html",
+            "section": "Fee Refund Policy",
+            "page": 1,
+            "score": 0.6614
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 36.77366777000134,
+      "decision": "generated",
+      "judgment": {
+        "kind": "answer",
+        "faithful": true,
+        "reason": "The answer 'Yes' is supported by the evidence, which mentions 'Rules for Internal Scholarships' and 'Assistantships' as available scholarship policies."
+      },
+      "evidence_ids": [
+        "student-handbook-jun-2026-0019"
+      ],
+      "response_sha256": "b31a092008ce66bc5f4e5dcb2c06f93801c5dca95a6965070e29dbeb8ebc3b12",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 1
+    },
+    {
+      "id": "team-abstain-08",
+      "question": "Can we have a breakfast at admin office?",
+      "must_abstain": true,
+      "relevant": [],
+      "response": {
+        "request_id": "4dbe5c256f814dc4baa9620d7c6caf0a",
+        "answer": "I could not find this in the FAST-NUCES documents I have indexed, so I cannot answer it reliably. Please check with the Academic Office.",
+        "citations": [],
+        "answered_from_context": false,
+        "confidence": "low",
+        "retrieved": [
+          {
+            "chunk_id": "student-handbook-jun-2026-0004",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "National University",
+            "page": 6,
+            "score": 0.5666
+          },
+          {
+            "chunk_id": "academic-rules-handbook-jun-2026-0039",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "9. Policy on Retake Examination",
+            "page": 38,
+            "score": 0.5555
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0053",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "X. STUDENT FACILITIES AT CAMPUSES",
+            "page": 45,
+            "score": 0.555
+          },
+          {
+            "chunk_id": "student-handbook-jun-2026-0055",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "XI. Policy on Retake Examination",
+            "page": 47,
+            "score": 0.5469
+          },
+          {
+            "chunk_id": "prospectus-2026-academic-rules-and-regulations-0019",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "21. Semester Freeze",
+            "page": 3,
+            "score": 0.5411
+          }
+        ],
+        "provider": "ollama"
+      },
+      "model": "llama3.2:3b",
+      "seconds": 0.83743708399561,
+      "decision": "below_floor",
+      "judgment": {
+        "kind": "abstention",
+        "faithful": null,
+        "reason": "below_floor"
+      },
+      "evidence_ids": [],
+      "response_sha256": "11316aeec331b7c00056946091e6c35a3d5ed0be57894bd9b21943237c944613",
+      "citations_matching_golden_pages": 0,
+      "citations_total": 0
+    }
+  ],
+  "prompt_variant": "claim-check",
+  "timestamp": "2026-11-29T10:25:28.320358+00:00"
+}
