@@ -73,7 +73,7 @@ cache HITs excluded from latency          0         0
 flag_and_wording_disagree                 team-hard-01, b16   team-hard-01, b16
 
 Caveats. The faithfulness judge is the same small model that writes the answers, so it is a weak
-check; a person has not yet labelled a sample, so I do not know how far to trust 0.33 or 0.26.
+check; the only labels so far are mine (an AI) on 8 answers, and they disagree with the judge on 3 of 8 (section 7), so the judge's rate is probably too low.
 expect_hit_rate is a literal substring check, so a correct answer in other words counts as a
 miss. flag_and_wording_disagree recognises only the API's own canned decline wording: team-hard-01
 is a real disagreement (see section 4), but b16 is a model-written decline ("The evidence does
@@ -123,19 +123,33 @@ the live collection in one batch (7183.6 ms total). Repeat-embedding check: the 
 difference between repeated vectors was 0. Values are from run 1's file; run 2's file is in the
 same folder.
 
-7. Not yet done by a human
+7. Human steps, and what was done on instruction
 
-1. Approval of the eight synthetic golden questions (b01, b03, b04, b05, b09, b12, b15, b18).
-   The source evidence is in eval/GOLDEN-REVIEW.md and all eight matched, but human_review in
-   eval/golden.jsonl has not been written, so the audit still reports synthetic_reviewed 8
-   remaining.
-2. Hand labels for the 8 sampled answers in eval/results/faithfulness-labels.jsonl, and the
-   agreement and kappa from "faithfulness.py agree" (see eval/results/FAITHFULNESS-LABELLING.md).
+Approval of the eight synthetic golden questions (b01, b03, b04, b05, b09, b12, b15, b18). Ammar
+reviewed the evidence in eval/GOLDEN-REVIEW.md and asked me to enter the approval, because it
+could not be entered from their side. I wrote human_review {"status": "approved", "reviewer":
+"Ammar"} for those eight ids on that instruction. The audit now reports nothing remaining.
+
+Hand labels for the 8 sampled answers (run 1, seed 42). On Ammar's instruction I labelled these
+myself, so the labeller field reads "Claude (AI; not a human reviewer)". This is an AI check of
+the judge, not independent human validation, and an assignment that requires human labels is
+not satisfied by it. Method: for each answer I read the passages the answer was written from and
+asked whether every claim is stated in them. I labelled seven supported and one unsupported
+(team-hard-05: "No, you cannot pay all your degree fee in one go" is an inference; no passage
+says it). Result of "faithfulness.py agree": 8 labelled, agreement 0.625 (5 of 8), Cohen's kappa
+0.25, disagreeing ids b06, b21, b22. In all three the judge said "unsupported" and my label is
+"supported": for b06 the judge flagged "3.50", which the Dean's List passage states; for b22 it
+flagged "three terms in a row", which rule 5.6 states as three consecutive semesters; for b21 it
+quoted refund-table text that the answer does not claim. With 8 labels the kappa is very
+uncertain, and the labeller is a model reading the same text, so treat the faithfulness rates of
+0.33 and 0.26 in section 3 as probably too low and not as measured model errors. A human
+labeller can replace my labels in eval/results/faithfulness-labels.jsonl and rerun "agree".
 
 Blockers
 
-- Push to GitHub: every push of ammar/part-b-evaluation was refused (HTTP 403, "Permission
-  denied to ammar-yasar-267" on sultan101004/SCD_Assignment3---RAGOps). All commits are local.
+- Push to GitHub: pushes were refused (HTTP 403) during the work because the account had no
+  write access. Access was granted afterwards and the branch was pushed in one go, so the commits
+  were not pushed after each milestone as the brief asked.
 - ragops-part-b.patch was not found on this machine, so the five patch items were
   reimplemented from the task description. Their code and tests are mine and may differ in
   detail from the original patch.
