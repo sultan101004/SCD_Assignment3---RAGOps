@@ -43,3 +43,16 @@ class OllamaEmbedder:
         if len(self._cache) > self._cache_size:
             self._cache.popitem(last=False)
         return vector
+
+    def version(self) -> str | None:
+        """The model's digest as Ollama reports it (best effort, fetched once)."""
+        if not hasattr(self, "_version"):
+            self._version: str | None = None
+            try:
+                tags = self.client.get(self.url.rsplit("/api/", 1)[0] + "/api/tags", timeout=3).json()
+                for item in tags.get("models", []):
+                    if item.get("name", "").split(":")[0] == self.model.split(":")[0]:
+                        self._version = str(item.get("digest", ""))[:12] or None
+            except Exception:
+                self._version = None
+        return self._version

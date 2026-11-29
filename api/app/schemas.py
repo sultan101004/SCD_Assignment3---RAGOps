@@ -31,6 +31,7 @@ class Passage(BaseModel):
     # True when the passage was found by exact-term (lexical) match, e.g. "clause 1.21";
     # such a hit is evidence even when its embedding similarity is below the floor.
     lexical: bool = False
+    doc_id: str = ""      # the document the chunk belongs to (trace records)
 
 
 class Citation(BaseModel):

@@ -30,6 +30,10 @@ GENERATION_LATENCY = Histogram(
 CACHE = Counter("rahbar_cache_lookups_total", "Semantic cache lookups", ["result"])
 ABSTENTIONS = Counter("rahbar_abstentions_total", "Answers declined", ["reason"])
 FALLBACKS = Counter("rahbar_fallbacks_total", "Canned fallbacks served", ["reason"])
+INJECTIONS = Counter("rahbar_injection_flags_total", "Injection attempts flagged by the rails", ["where"])
+TOP1_SIMILARITY = Histogram(
+    "rahbar_top1_similarity", "Similarity of the best retrieved passage",
+    buckets=(0.3, 0.4, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0))
 TOKENS = Counter("rahbar_llm_tokens_total", "LLM tokens", ["direction"])
 CITATIONS_DROPPED = Counter("rahbar_citations_dropped_total",
                             "Model citations removed because no retrieved chunk matched them")
